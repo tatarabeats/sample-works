@@ -142,8 +142,8 @@ footer{padding:24px 0 40px;color:var(--muted);font-size:12px;text-align:center}
         <label for="name">お名前</label>
         <input id="name" name="name" type="text" placeholder="山田 花子">
         <div class="err" id="errName"></div>
-        <label for="t">メールアドレス</label>
-        <input id="t" name="mail" inputmode="email" autocomplete="off" placeholder="example@mail.com">
+        <label for="mail">メールアドレス</label>
+        <input id="mail" name="mail" type="email" autocomplete="off" placeholder="example@mail.com">
         <div class="err" id="errMail"></div>
         <label for="pref">ご相談内容</label>
         <select id="pref" name="pref">
@@ -166,7 +166,7 @@ document.getElementById('entryForm').addEventListener('submit', function(e){
   e.preventDefault();
   var ok = true;
   var name = document.getElementById('name').value.trim();
-  var mail = document.getElementById('t').value.trim();
+  var mail = document.getElementById('mail').value.trim();
   var pref = document.getElementById('pref').value;
   var errName = document.getElementById('errName');
   var errMail = document.getElementById('errMail');
