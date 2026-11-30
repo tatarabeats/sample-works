@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>クオリナ講習オンライン（架空）資格講習eラーニング販売サイト TOPページ｜自主制作の見本</title>
+<meta name="description" content="資格講習のeラーニングを販売するECサイトのTOPページ設計・デザインの自主制作見本です。サイト名・講習名・価格・数値はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#1d2b3a;--muted:#5d6b7a;--navy:#17375e;--navy-d:#0f2744;--teal:#11998e;--teal-l:#e6f6f4;--amber:#f2a516;--amber-d:#c98200;--bg:#f6f8fb;--line:#dfe5ec;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+/* header */
+.topbar{background:var(--navy-d);color:#cfe0f2;font-size:12px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--navy);font-size:18px;white-space:nowrap}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.search{flex:1;max-width:400px;display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.search input{flex:1;border:0;padding:9px 16px;font:inherit;font-size:14px;min-width:0;outline:none}
+.search button{border:0;background:var(--navy);color:#fff;padding:0 18px;font-weight:700;cursor:pointer;font-size:14px}
+.hicons{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.hicons a{text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hicons svg{width:22px;height:22px}
+nav.gnav{background:#fff;border-bottom:1px solid var(--line)}
+nav.gnav ul{display:flex;gap:28px;list-style:none;margin:0 auto;padding:10px 0;font-size:14px;font-weight:700;color:var(--navy);overflow-x:auto;white-space:nowrap}
+nav.gnav a{text-decoration:none}
+.btn{display:inline-block;white-space:nowrap;background:var(--amber);color:#2a1d00;font-weight:800;text-decoration:none;padding:13px 28px;border-radius:10px;border:0;cursor:pointer;font-size:15px;box-shadow:0 3px 0 var(--amber-d)}
+.btn.sub{background:#fff;color:var(--navy);box-shadow:none;border:1.5px solid var(--navy)}
+/* hero */
+.hero{background:linear-gradient(120deg,var(--navy-d) 0%,var(--navy) 55%,#1f5b8a 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 0}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(25px,3.6vw,40px);line-height:1.5;margin:16px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;color:#ffd36b}
+.hero p{color:#d6e4f3;margin:0 0 24px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ctas .sub{background:transparent;color:#fff;border-color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:13px;color:#cfe0f2}
+.stats b{display:block;font-size:22px;color:#fff}
+.hero-art{background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+/* banners */
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:-26px;position:relative}
+.bn{background:#fff;border-radius:14px;border:1px solid var(--line);padding:16px 18px;display:flex;gap:14px;align-items:center;text-decoration:none;box-shadow:0 6px 16px rgba(23,55,94,.08)}
+.bn svg{width:46px;height:46px;flex-shrink:0}
+.bn b{display:block;color:var(--navy);font-size:15px}
+.bn span{font-size:13px;color:var(--muted)}
+section{padding:60px 0}
+.eyebrow{color:var(--teal);font-weight:800;font-size:12px;letter-spacing:.22em}
+h2{font-size:clamp(22px,3vw,30px);margin:4px 0 8px;line-height:1.5;color:var(--navy)}
+.lead{color:var(--muted);margin:0 0 28px;font-size:15px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.head-row a.more{font-size:14px;font-weight:700;color:var(--teal);text-decoration:none;margin-bottom:28px}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:var(--navy)}
+.cat svg{width:40px;height:40px;display:block;margin:0 auto 8px}
+.cat small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+/* products */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.item .thumb{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;text-align:center;padding:10px;position:relative}
+.item .thumb .badge{position:absolute;top:8px;left:8px;background:var(--amber);color:#2a1d00;font-size:11px;padding:2px 8px;border-radius:6px}
+.item .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h3{margin:0;font-size:15px;line-height:1.5}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .price{font-size:19px;font-weight:800;color:var(--navy);margin-top:auto}
+.item .price small{font-size:12px;font-weight:500;color:var(--muted)}
+.item .btn{padding:9px 0;text-align:center;font-size:14px}
+.item[hidden]{display:none}
+/* reasons */
+.reasons{background:#fff}
+.rs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.r{background:var(--teal-l);border-radius:16px;padding:22px 18px}
+.r .n{font-size:12px;font-weight:800;color:var(--teal);letter-spacing:.12em}
+.r h3{margin:4px 0 6px;font-size:16px;color:var(--navy)}
+.r p{margin:0;font-size:14px;color:var(--muted)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 16px;position:relative}
+.step::before{counter-increment:f;content:"STEP " counter(f);display:block;font-size:12px;font-weight:800;color:var(--amber-d);letter-spacing:.1em}
+.step h3{margin:4px 0 6px;font-size:16px;color:var(--navy)}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+/* voices + news */
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.voice{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;gap:14px;margin-bottom:12px}
+.voice svg{width:48px;height:48px;flex-shrink:0}
+.voice p{margin:0;font-size:14px}
+.voice small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.news{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.news li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.news li:last-child{border-bottom:0}
+.news ul{margin:0;padding:0}
+.news time{display:block;font-size:12px;color:var(--muted)}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;color:var(--navy)}
+details p{margin:8px 0 0;color:var(--muted);font-size:14px}
+/* cta */
+.cta{background:linear-gradient(120deg,var(--teal) 0%,#0d7a8f 100%);color:#fff;border-radius:20px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta h2{color:#fff;margin:0 0 4px}
+.cta p{margin:0;color:#e0f5f2}
+/* design notes */
+.spec{background:#fff;border:2px dashed #b9c6d4;border-radius:16px;padding:26px}
+.spec h3{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw span{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted)}
+.sw i{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:4px}
+.spec ol{margin:0;padding-left:1.3em;font-size:14px;color:var(--muted)}
+.spec p{margin:0;font-size:14px;color:var(--muted)}
+footer{background:var(--navy-d);color:#b9cbe0;font-size:13px;padding:36px 0;margin-top:60px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+@media (max-width:900px){
+ .search{display:none}
+ .hero .wrap{grid-template-columns:1fr;padding:40px 0 48px}
+ .banners{grid-template-columns:1fr;margin-top:-20px}
+ .cats{grid-template-columns:repeat(3,1fr)}
+ .items{grid-template-columns:repeat(2,1fr)}
+ .rs,.flow{grid-template-columns:repeat(2,1fr)}
+ .two{grid-template-columns:1fr}
+ .spec-grid{grid-template-columns:1fr}
+ .topbar .wrap span:last-child{display:none}
+}
+@media (max-width:520px){
+ .wrap{width:calc(100% - 28px)}
+ .hicons a span{display:none}
+ .logo{font-size:16px}
+ nav.gnav ul{gap:20px}
+ .items{grid-template-columns:1fr 1fr;gap:10px}
+ .item .body{padding:10px}
+ .item h3{font-size:13px}
+ .item .price{font-size:16px}
+ .item .thumb{font-size:12px}
+ .rs,.flow{grid-template-columns:1fr}
+ .cta{padding:28px 22px}
+ .cta .btn{width:100%;text-align:center}
+ .hero .ctas .btn{flex:1;text-align:center;padding:13px 10px}
+ section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空のeラーニング講習サイト。サイト名・講習名・価格・数値・口コミはすべて架空）</div>
+
+<div class="topbar"><div class="wrap"><span>オンラインで受講・修了証まで完結する資格講習ストア</span><span>スマホ・PCで24時間受講できます</span></div></div>
+<header class="site"><div class="wrap">
+ <a class="logo" href="#">
+  <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#17375e"/><path d="M8 16 20 10l12 6-12 6z" fill="#f2a516"/><path d="M13 19v6c0 2 3.5 4 7 4s7-2 7-4v-6l-7 3.5z" fill="#fff"/></svg>
+  <span>クオリナ講習オンライン<small>QUALINA ONLINE（架空）</small></span>
+ </a>
+ <form class="search" role="search" onsubmit="return false"><input type="search" placeholder="講習名・資格名で探す" aria-label="講習を検索"><button type="submit">検索</button></form>
+ <div class="hicons">
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#17375e" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>マイページ</span></a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="#17375e" stroke-width="2"><path d="M3 4h3l2.4 11h10.2L21 8H7"/><circle cx="10" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span>カート</span></a>
+ </div>
+</div></header>
+<nav class="gnav"><ul class="wrap">
+ <li><a href="#cats">講習をさがす</a></li><li><a href="#items">人気の講習</a></li><li><a href="#flow">受講の流れ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="#">法人のお申込み</a></li>
+</ul></nav>
+
+<main>
+<section class="hero" aria-label="メインビジュアル"><div class="wrap">
+ <div>
+  <span class="tag">申込から修了証まで、すべてオンライン</span>
+  <h1>仕事に必要な資格講習を、<br><em>スマホで、すきま時間に。</em></h1>
+  <p>動画で学び、確認テストに合格すると修了証をダウンロードできます。会場へ行く日程調整はいりません。</p>
+  <div class="ctas"><a class="btn" href="#items">講習を選んで申し込む</a><a class="btn sub" href="#flow">受講の流れを見る</a></div>
+  <div class="stats"><div><b>32講習</b>取り扱い（架空）</div><div><b>24時間</b>いつでも受講</div><div><b>最短当日</b>受講開始</div></div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 400 280" role="img">
+   <rect x="0" y="0" width="400" height="280" rx="12" fill="#eef3f8"/>
+   <rect x="20" y="20" width="250" height="160" rx="10" fill="#17375e"/>
+   <polygon points="130,72 130,128 174,100" fill="#f2a516"/>
+   <rect x="20" y="190" width="250" height="8" rx="4" fill="#d6e0ea"/><rect x="20" y="190" width="150" height="8" rx="4" fill="#11998e"/>
+   <rect x="20" y="212" width="120" height="10" rx="5" fill="#c5d2df"/><rect x="20" y="232" width="190" height="10" rx="5" fill="#d6e0ea"/>
+   <rect x="290" y="20" width="92" height="170" rx="16" fill="#fff" stroke="#c5d2df" stroke-width="2"/>
+   <rect x="300" y="40" width="72" height="48" rx="6" fill="#11998e"/>
+   <polygon points="328,54 328,74 344,64" fill="#fff"/>
+   <rect x="300" y="98" width="60" height="7" rx="3" fill="#c5d2df"/><rect x="300" y="112" width="72" height="7" rx="3" fill="#d6e0ea"/>
+   <rect x="300" y="150" width="72" height="22" rx="6" fill="#f2a516"/>
+   <rect x="250" y="200" width="130" height="64" rx="8" fill="#fff" stroke="#f2a516" stroke-width="2"/>
+   <text x="315" y="226" font-size="13" font-weight="700" text-anchor="middle" fill="#17375e">修了証</text>
+   <circle cx="315" cy="246" r="9" fill="#f2a516"/>
+  </svg>
+ </div>
+</div></section>
+
+<div class="wrap banners">
+ <a class="bn" href="#"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#e6f6f4"/><path d="M14 25l7 7 13-15" stroke="#11998e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span><b>はじめての方へ</b>3分でわかる受講のしかた</span></a>
+ <a class="bn" href="#"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#fff4dc"/><path d="M12 34V16h24v18zM12 22h24M20 16v-4M28 16v-4" stroke="#c98200" stroke-width="3" fill="none"/></svg><span><b>今月の申込締切</b>12月開講分の受付中</span></a>
+ <a class="bn" href="#"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#e9eef5"/><path d="M12 34V18l12-6 12 6v16zM20 34v-8h8v8" stroke="#17375e" stroke-width="3" fill="none"/></svg><span><b>法人・団体でまとめて</b>受講者の一括登録に対応</span></a>
+</div>
+
+<section id="cats"><div class="wrap">
+ <div class="eyebrow">CATEGORY</div><h2>分野から講習をさがす</h2><p class="lead">必要な資格の分野を選ぶと、対象の講習だけが並びます。</p>
+ <div class="cats">
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e9eef5"/><path d="M10 28h20M14 28V16h12v12M12 16l8-6 8 6" stroke="#17375e" stroke-width="2.4" fill="none"/></svg>建設・安全<small>8講習</small></a>
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e6f6f4"/><path d="M20 10v20M10 20h20" stroke="#11998e" stroke-width="4" stroke-linecap="round"/></svg>介護・福祉<small>6講習</small></a>
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff4dc"/><path d="M12 26c0-6 4-12 8-12s8 6 8 12zM10 28h20" stroke="#c98200" stroke-width="2.4" fill="none"/></svg>食品衛生<small>4講習</small></a>
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e9eef5"/><path d="M12 28l4-14h8l4 14zM16 22h8" stroke="#17375e" stroke-width="2.4" fill="none"/></svg>運輸・物流<small>5講習</small></a>
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#e6f6f4"/><path d="M22 10l-8 12h7l-3 8 9-12h-7z" stroke="#11998e" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>電気・設備<small>5講習</small></a>
+  <a class="cat" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#fff4dc"/><rect x="11" y="12" width="18" height="16" rx="2" stroke="#c98200" stroke-width="2.4" fill="none"/><path d="M15 18h10M15 23h7" stroke="#c98200" stroke-width="2.4"/></svg>事務・法令<small>4講習</small></a>
+ </div>
+</div></section>
+
+<section id="items" style="padding-top:0"><div class="wrap">
+ <div class="head-row"><div><div class="eyebrow">POPULAR</div><h2>申込の多い講習</h2><p class="lead">価格は税込・受講期間内は何度でも見直せます（価格はすべて架空）。</p></div><a class="more" href="#">すべての講習を見る →</a></div>
+ <div class="tabs" role="tablist">
+  <button class="on" data-f="all" type="button">すべて</button><button data-f="new" type="button">新規取得</button><button data-f="renew" type="button">更新講習</button>
+ </div>
+ <div class="items">
+  <article class="item" data-t="new"><div class="thumb" style="background:#17375e"><span class="badge">人気No.1</span>足場まわり<br>安全教育</div><div class="body"><h3>足場まわりの安全教育（新規）</h3><div class="meta">動画 6時間・確認テストあり</div><div class="price">¥12,800<small> 税込</small></div><a class="btn" href="#">カートに入れる</a></div></article>
+  <article class="item" data-t="renew"><div class="thumb" style="background:#11998e">介護職員<br>フォロー講習</div><div class="body"><h3>介護職員フォロー講習（更新）</h3><div class="meta">動画 3時間・受講期間60日</div><div class="price">¥6,600<small> 税込</small></div><a class="btn" href="#">カートに入れる</a></div></article>
+  <article class="item" data-t="new"><div class="thumb" style="background:#c98200">食品衛生<br>責任者 準備講座</div><div class="body"><h3>食品衛生責任者 準備講座</h3><div class="meta">動画 4時間・修了証PDF</div><div class="price">¥8,800<small> 税込</small></div><a class="btn" href="#">カートに入れる</a></div></article>
+  <article class="item" data-t="renew"><div class="thumb" style="background:#1f5b8a"><span class="badge">期間限定</span>運行管理<br>定期講習</div><div class="body"><h3>運行管理の定期講習（更新）</h3><div class="meta">動画 5時間・確認テストあり</div><div class="price">¥9,900<small> 税込</small></div><a class="btn" href="#">カートに入れる</a></div></article>
+ </div>
+</div></section>
+
+<section class="reasons"><div class="wrap">
+ <div class="eyebrow">REASON</div><h2>オンライン講習が選ばれる理由</h2><p class="lead">忙しい現場の方でも、修了まで進めやすい作りにしています。</p>
+ <div class="rs">
+  <div class="r"><div class="n">01</div><h3>会場へ行かなくていい</h3><p>移動や日程調整なしで、スマホひとつで受講できます。</p></div>
+  <div class="r"><div class="n">02</div><h3>続きから再生できる</h3><p>途中で止めても、次は止めた所から始まります。</p></div>
+  <div class="r"><div class="n">03</div><h3>修了証はすぐ発行</h3><p>確認テストに合格した時点でPDFをダウンロードできます。</p></div>
+  <div class="r"><div class="n">04</div><h3>法人の一括申込</h3><p>受講者をまとめて登録し、進み具合を一覧で見られます。</p></div>
+ </div>
+</div></section>
+
+<section id="flow"><div class="wrap">
+ <div class="eyebrow">FLOW</div><h2>お申込みから修了までの流れ</h2><p class="lead">最短で、申込当日から受講を始められます。</p>
+ <div class="flow">
+  <div class="step"><h3>講習を選んでカートへ</h3><p>分野や資格名から講習を探し、カートに入れます。</p></div>
+  <div class="step"><h3>お支払い</h3><p>カード・コンビニ払いなどから選べます（見本の表記）。</p></div>
+  <div class="step"><h3>マイページで受講</h3><p>届いたログイン情報で、動画をすぐ見始められます。</p></div>
+  <div class="step"><h3>テスト合格で修了証</h3><p>確認テストに合格すると修了証を発行します。</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap two">
+ <div><div class="eyebrow">VOICE</div><h2>受講した方の声</h2>
+  <div class="voice"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#e9eef5"/><circle cx="24" cy="19" r="8" fill="#17375e"/><path d="M10 40c3-8 8-10 14-10s11 2 14 10" fill="#17375e"/></svg><div><p>夜勤明けの空き時間に少しずつ進められました。会場に行く日を空けなくて済んだのが助かりました。</p><small>介護職・40代（架空の声）</small></div></div>
+  <div class="voice"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#e6f6f4"/><circle cx="24" cy="19" r="8" fill="#11998e"/><path d="M10 40c3-8 8-10 14-10s11 2 14 10" fill="#11998e"/></svg><div><p>社員12名分をまとめて申し込み、誰がどこまで進んだかを一覧で確かめられました。</p><small>建設会社の総務・30代（架空の声）</small></div></div>
+ </div>
+ <div><div class="eyebrow">NEWS</div><h2>お知らせ</h2>
+  <div class="news"><ul>
+   <li><time>2026.12.01</time>12月開講分の受付を始めました</li>
+   <li><time>2026.11.20</time>運行管理の定期講習を追加しました</li>
+   <li><time>2026.11.05</time>年末年始のサポート窓口の休みについて</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow">FAQ</div><h2>よくある質問</h2>
+ <details><summary>パソコンが無くても受講できますか？</summary><p>はい。スマートフォンのブラウザーだけで、動画の視聴からテストまで進められます。</p></details>
+ <details><summary>受講期間はどれくらいですか？</summary><p>講習ごとに決まっています。各講習のページに受講期間を書いています。</p></details>
+ <details><summary>会社でまとめて申し込めますか？</summary><p>はい。法人のお申込みページから、受講者をまとめて登録できます。</p></details>
+</div></section>
+
+<div class="wrap"><div class="cta">
+ <div><h2>まずは講習の一覧を見てみる</h2><p>分野と資格名から、必要な講習がすぐ見つかります。</p></div>
+ <a class="btn" href="#items">講習をさがす</a>
+</div></div>
+
+<section aria-label="デザインの方針"><div class="wrap">
+ <div class="spec">
+  <div class="eyebrow">DESIGN NOTE</div><h2>このTOPページの設計メモ</h2>
+  <div class="spec-grid">
+   <div><h3>コンセプト</h3><p>「信頼できる講習を、迷わず申し込める」。資格の公的な印象を紺で、学びやすさを緑で、申込ボタンだけを黄色にして目に入りやすくしています。</p></div>
+   <div><h3>配色・フォント</h3><div class="sw"><span><i style="background:#17375e"></i>紺 #17375E</span><span><i style="background:#11998e"></i>緑 #11998E</span><span><i style="background:#f2a516"></i>黄 #F2A516</span><span><i style="background:#f6f8fb"></i>地 #F6F8FB</span></div><p style="margin-top:8px">本文は端末標準のゴシック体（見出し太字・本文16px）。</p></div>
+   <div><h3>申込までの導線</h3><ol><li>メインの「講習を選んで申し込む」</li><li>分野から絞る</li><li>人気講習から直接カートへ</li><li>流れ・よくある質問で不安を解消</li><li>最後に「講習をさがす」</li></ol></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><b style="color:#fff">クオリナ講習オンライン（架空）</b><br>資格講習eラーニングの見本サイト</div>
+ <ul><li><a href="#">特定商取引法に基づく表記</a></li><li><a href="#">プライバシーポリシー</a></li><li><a href="#">利用規約</a></li></ul>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});
+  var f=b.dataset.f;
+  document.querySelectorAll('.item').forEach(function(it){it.hidden=!(f==='all'||it.dataset.t===f)});
+ });
+});
+</script>
+</body>
+</html>
