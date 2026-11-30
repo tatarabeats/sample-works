@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>訪問はりきゅう そよみ堂（架空の鍼灸院）｜LP 自主制作の見本</title>
+<meta name="description" content="訪問鍼灸院の1ページホームページの自主制作見本です。院名・施術者・料金・エリアはすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#3f4a3c;--muted:#6f7a6a;--green:#7fa87a;--green-d:#4f7d4b;--green-l:#eef4e8;--ivory:#fbf8ef;--cream:#f4eedc;--line:#e3e4d2;--accent:#d9a35b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.9 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;white-space:nowrap;color:var(--green-d)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em;line-height:1.2}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--green-d)}
+.btn{display:inline-block;white-space:nowrap;background:var(--green-d);color:#fff;font-weight:700;text-decoration:none;padding:13px 28px;border-radius:999px;border:0;cursor:pointer;font-size:15px}
+.btn.sub{background:#fff;color:var(--green-d);border:1.5px solid var(--green-d)}
+.hero{background:linear-gradient(160deg,var(--green-l) 0%,var(--cream) 100%);border-radius:32px;padding:52px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--green-d)}
+.hero h1{font-size:clamp(26px,3.8vw,42px);line-height:1.55;margin:16px 0;word-break:keep-all;overflow-wrap:anywhere}
+.hero h1 span{background:linear-gradient(transparent 64%,#d8e8c8 64%)}
+.hero p{color:var(--muted);margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0}
+.quick a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;text-align:center;font-weight:700;color:var(--green-d);font-size:14px}
+.quick a b{display:block;font-size:12px;color:var(--muted);font-weight:600}
+section{padding:64px 0}
+.eyebrow{color:var(--green-d);font-weight:800;font-size:12px;letter-spacing:.25em}
+h2{font-size:clamp(23px,3vw,31px);margin:6px 0 26px;line-height:1.5}
+.about{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px}
+.about h3{margin:0 0 4px;font-size:19px}
+.about small{color:var(--green-d);font-weight:700}
+.about p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}
+.card svg{width:46px;height:46px;margin-bottom:8px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:f}
+.flow li{background:var(--cream);border-radius:18px;padding:18px;border:1px solid var(--line);counter-increment:f}
+.flow li::before{content:"STEP " counter(f);display:block;font-weight:800;color:var(--green-d);font-size:13px;letter-spacing:.1em}
+.flow h3{margin:4px 0;font-size:16px}
+.flow p{margin:0;font-size:13px;color:var(--muted)}
+.price{display:grid;grid-template-columns:1.2fr .8fr;gap:22px}
+table.fee{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+table.fee th,table.fee td{border:1px solid var(--line);padding:13px 14px;text-align:left}
+table.fee th{background:var(--green-l);font-weight:700}
+table.fee td.yen{text-align:right;white-space:nowrap;font-weight:700;color:var(--green-d)}
+.tablebox{overflow-x:auto}
+.area{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.area h3{margin:0 0 8px;font-size:17px}
+.area ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.online{background:linear-gradient(135deg,#fff 0%,var(--green-l) 100%);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.online ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:15px}
+.contact{background:#fff;border:1px solid var(--line);border-radius:28px;padding:42px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact p{color:var(--muted)}
+form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+form input,form select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--ivory);color:var(--ink);font-size:15px;margin-bottom:6px}
+.err{color:#b4523a;font-size:13px;min-height:1.3em;margin-bottom:8px}
+.ok{background:var(--green-l);border:1px solid var(--green);border-radius:12px;padding:14px;margin-top:8px}
+.endcta{text-align:center;background:var(--green-d);color:#fff;border-radius:28px;padding:40px 24px;margin-top:20px}
+.endcta h2{margin:0 0 8px;color:#fff}
+.endcta p{margin:0 0 18px;opacity:.9}
+.endcta .btn{background:#fff;color:var(--green-d)}
+footer{padding:30px 0 90px;color:var(--muted);font-size:13px;text-align:center}
+.spbar{display:none}
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.contact,.online{grid-template-columns:1fr;padding:28px}
+  .hero svg.illust{max-width:260px;margin:0 auto}
+  .about{grid-template-columns:1fr;text-align:center}
+  .about svg{margin:0 auto}
+  .cards{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .price{grid-template-columns:1fr}
+  section{padding:46px 0}
+  .spbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line)}
+  .spbar a{text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:12px 4px;color:var(--green-d)}
+  .spbar a.main{background:var(--green-d);color:#fff}
+}
+@media (max-width:480px){.logo{font-size:15px;gap:6px}header.site .btn{padding:9px 14px;font-size:13px}.hero h1{font-size:clamp(21px,6.4vw,26px)}.flow{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr 1fr;gap:8px}.quick a{padding:10px 4px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の鍼灸院・架空の施術者・料金・エリア。実在の院ではありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+<header class="site">
+  <a class="logo" href="#top">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#eef4e8"/><path d="M17 26c-6-3-8-9-5-15 4 2 6 7 5 15zm0 0c6-3 8-9 5-15-4 2-6 7-5 15z" fill="#7fa87a"/></svg>
+    <span>そよみ堂<small>訪問はりきゅう（架空）</small></span>
+  </a>
+  <nav><ul><li><a href="#about">院の紹介</a></li><li><a href="#menu">施術内容</a></li><li><a href="#price">料金・エリア</a></li><li><a href="#online">オンライン相談</a></li></ul></nav>
+  <a class="btn" href="#contact">ご予約・お問い合わせ</a>
+</header>
+<main id="top">
+  <section style="padding-top:12px">
+    <div class="hero">
+      <div>
+        <span class="pill">完全予約制・ご自宅へ伺います</span>
+        <h1>通院がむずかしい日も、<span>ご自宅で</span>ほっとする鍼灸を。</h1>
+        <p>鍼灸・マッサージ・指圧を、施術者がご自宅まで持って伺います。お子さまの朝の不調のご相談は、オンラインでも承ります。</p>
+        <div class="cta"><a class="btn" href="#contact">ご予約・お問い合わせ</a><a class="btn sub" href="#online">オンライン相談を見る</a></div>
+        <div class="quick">
+          <a href="#price"><b>PRICE</b>料金</a>
+          <a href="#area"><b>AREA</b>訪問エリア</a>
+          <a href="#contact"><b>CONTACT</b>お問い合わせ</a>
+        </div>
+      </div>
+      <svg class="illust" viewBox="0 0 320 300" role="img" aria-label="ご自宅での施術のイラスト（見本）">
+        <ellipse cx="160" cy="262" rx="140" ry="22" fill="#e1ead3"/>
+        <rect x="40" y="170" width="240" height="70" rx="20" fill="#f4eedc" stroke="#d9cfb2"/>
+        <rect x="58" y="150" width="70" height="34" rx="16" fill="#fff" stroke="#d9cfb2"/>
+        <path d="M120 176c30-14 90-14 130-2v20H120z" fill="#bcd6b2"/>
+        <circle cx="96" cy="160" r="18" fill="#f6dcc4"/>
+        <circle cx="214" cy="96" r="24" fill="#f6dcc4"/>
+        <path d="M190 92c2-22 44-26 48 0-10-8-34-10-48 0z" fill="#6b5a48"/>
+        <path d="M182 128c10-8 54-8 64 0l10 46h-84z" fill="#7fa87a"/>
+        <path d="M188 150c-10 6-20 14-26 22" stroke="#f6dcc4" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <circle cx="70" cy="70" r="26" fill="#fff" opacity=".8"/>
+        <path d="M58 70c8-14 18-14 24 0" stroke="#d9a35b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M268 60l6 12 12 2-9 8 2 12-11-6-11 6 2-12-9-8 12-2z" fill="#f2d39c"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="eyebrow">ABOUT</div>
+    <h2>院と施術者の紹介</h2>
+    <div class="about">
+      <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="施術者の似顔絵（見本の仮イラスト）">
+        <defs><radialGradient id="wc" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#e3eed8"/><stop offset="1" stop-color="#fbf8ef"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="url(#wc)"/>
+        <path d="M44 186c6-40 30-56 56-56s50 16 56 56z" fill="#a9c79f" opacity=".9"/>
+        <circle cx="100" cy="88" r="38" fill="#f6dcc4"/>
+        <path d="M62 86c0-34 22-48 40-48s38 12 38 44c-10-16-30-22-52-18-10 2-18 10-26 22z" fill="#5e4b3a"/>
+        <circle cx="86" cy="92" r="3.5" fill="#4a3b30"/><circle cx="114" cy="92" r="3.5" fill="#4a3b30"/>
+        <path d="M90 108c6 5 14 5 20 0" stroke="#c07a62" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="78" cy="102" r="6" fill="#f2b8a6" opacity=".6"/><circle cx="122" cy="102" r="6" fill="#f2b8a6" opacity=".6"/>
+      </svg>
+      <div>
+        <small>院長・はり師／きゅう師／あん摩マッサージ指圧師（架空）</small>
+        <h3>森野 そよ（架空の施術者）</h3>
+        <p>「体がつらいのに、出かけるのがつらい」という声から、訪問専門の院をはじめました。ご自宅の落ち着いた環境で、その日の体調をうかがいながら、刺激の弱い鍼やお灸、手技を組み合わせます。</p>
+        <p>※実際の制作では、ご用意いただく水彩風の似顔絵（PNG）をこの位置に配置します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="eyebrow">MENU</div>
+    <h2>施術内容</h2>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#eef4e8"/><path d="M23 9v22" stroke="#4f7d4b" stroke-width="2.5" stroke-linecap="round"/><circle cx="23" cy="35" r="3" fill="#d9a35b"/></svg>
+        <h3>鍼灸</h3>
+        <p>髪の毛ほどの細い鍼と、熱さを抑えたお灸で、肩・腰のこわばりや冷えに。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#eef4e8"/><path d="M13 28c4-8 16-8 20 0M16 20c3-4 11-4 14 0" stroke="#4f7d4b" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <h3>マッサージ</h3>
+        <p>むくみやだるさが気になる方に。寝たまま・座ったままでも受けられます。</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#eef4e8"/><circle cx="23" cy="20" r="7" fill="none" stroke="#4f7d4b" stroke-width="2.5"/><path d="M23 27v8" stroke="#4f7d4b" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>指圧</h3>
+        <p>指の腹でゆっくり押し、呼吸に合わせて全身をゆるめます。</p>
+      </div>
+    </div>
+    <h2 style="margin-top:48px;font-size:22px">ご利用の流れ</h2>
+    <ol class="flow">
+      <li><h3>お問い合わせ</h3><p>フォームかお電話で、ご希望の日時とお困りごとをお知らせください。</p></li>
+      <li><h3>日程の確定</h3><p>折り返しのご連絡で、訪問日時と住所を確認します。</p></li>
+      <li><h3>ご自宅で施術</h3><p>問診のあと、体調に合わせて約60分施術します。</p></li>
+      <li><h3>ふり返り</h3><p>ご自宅でできるセルフケアをお伝えし、次回をご相談します。</p></li>
+    </ol>
+  </section>
+
+  <section id="price">
+    <div class="eyebrow">PRICE &amp; AREA</div>
+    <h2>料金・訪問エリア</h2>
+    <div class="price">
+      <div class="tablebox">
+        <table class="fee">
+          <tr><th>メニュー（架空の料金）</th><th>時間</th><th>料金</th></tr>
+          <tr><td>鍼灸</td><td>60分</td><td class="yen">6,500円</td></tr>
+          <tr><td>鍼灸＋マッサージ</td><td>80分</td><td class="yen">8,800円</td></tr>
+          <tr><td>マッサージ・指圧</td><td>60分</td><td class="yen">5,800円</td></tr>
+          <tr><td>オンライン相談</td><td>30分</td><td class="yen">2,500円</td></tr>
+        </table>
+        <p class="note">※自費施術です（健康保険は使えません）。出張費はエリア内なら無料。数値はすべて見本用の架空の値です。</p>
+      </div>
+      <div class="area" id="area">
+        <h3>訪問エリア（架空の地名）</h3>
+        <ul>
+          <li>みどり台市 若葉区・こもれび町</li>
+          <li>みどり台市 ひなた区の一部</li>
+          <li>上記以外はご相談ください</li>
+        </ul>
+        <p class="note">受付 9:00〜19:00（日曜定休・完全予約制）</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="online">
+    <div class="online">
+      <div>
+        <div class="eyebrow">ONLINE</div>
+        <h2 style="margin-bottom:12px">起立性調節障害（OD）でお悩みのお子さまとご家族へ、オンライン相談</h2>
+        <p style="color:var(--muted);margin:0">朝起きられない、学校に行く前にだるくなる――。お子さまとご家族のお話をうかがい、生活の中でできる体のケアを一緒に考えます。</p>
+      </div>
+      <ul>
+        <li>ビデオ通話で30分。カメラなしでも受けられます</li>
+        <li>ご家族だけでのご相談もできます</li>
+        <li>医療機関の診断・治療に代わるものではありません</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <div class="eyebrow">CONTACT</div>
+        <h2 style="margin-top:6px">ご予約・お問い合わせ（見本）</h2>
+        <p>実際の送信は行われません。入力内容の確認表示だけをご覧いただけます。公開時はフォームの送信先を設定し、届くことを確かめてからお渡しします。</p>
+      </div>
+      <form id="contactForm" novalidate>
+        <label for="name">お名前</label>
+        <input id="name" name="name" type="text" placeholder="例）みどり 花子">
+        <div class="err" id="errName"></div>
+        <label for="t">電話番号</label>
+        <input id="t" name="tel" inputmode="tel" autocomplete="off" placeholder="090-0000-0000">
+        <div class="err" id="errTel"></div>
+        <label for="kind">ご相談の内容</label>
+        <select id="kind" name="kind">
+          <option value="">選択してください</option>
+          <option>訪問施術の予約</option>
+          <option>オンライン相談の予約</option>
+          <option>その他のお問い合わせ</option>
+        </select>
+        <div class="err" id="errKind"></div>
+        <button class="btn" type="submit" style="width:100%;margin-top:6px">見本フォームを送信</button>
+        <div class="ok" id="ok" hidden>送信内容を確認しました（見本のため実際には送信されません）。</div>
+      </form>
+    </div>
+    <div class="endcta">
+      <h2>まずはお気軽にご相談ください</h2>
+      <p>訪問日時・エリアのご相談だけでも承ります。</p>
+      <a class="btn" href="#contact">ご予約・お問い合わせへ</a>
+    </div>
+  </section>
+</main>
+<footer>※このページは自主制作の見本です。院名・施術者・料金・地名はすべて架空であり、実在の鍼灸院とは関係ありません。</footer>
+</div>
+<nav class="spbar" aria-label="スマホ用メニュー"><a href="#price">料金</a><a href="#area">エリア</a><a class="main" href="#contact">お問い合わせ</a></nav>
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  var name = document.getElementById('name').value.trim();
+  var tel = document.getElementById('t').value.trim();
+  var kind = document.getElementById('kind').value;
+  var errName = document.getElementById('errName');
+  var errTel = document.getElementById('errTel');
+  var errKind = document.getElementById('errKind');
+  errName.textContent = ''; errTel.textContent = ''; errKind.textContent = '';
+  if(!name){ errName.textContent = 'お名前を入力してください。'; ok = false; }
+  if(!tel || !/^[0-9\-]{10,13}$/.test(tel)){ errTel.textContent = '電話番号を正しい形式で入力してください。'; ok = false; }
+  if(!kind){ errKind.textContent = 'ご相談の内容を選択してください。'; ok = false; }
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>
