@@ -70,7 +70,6 @@ form input,form select{width:100%;padding:12px;border-radius:10px;border:1px sol
 .endcta p{margin:0 0 18px;opacity:.9}
 .endcta .btn{background:#fff;color:var(--green-d)}
 footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
-.spbar{display:none}
 @media (max-width:900px){
   nav ul{display:none}
   .hero,.contact,.online{grid-template-columns:1fr;padding:28px}
@@ -81,9 +80,6 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
   .flow{grid-template-columns:1fr 1fr}
   .price{grid-template-columns:1fr}
   section{padding:46px 0}
-  .spbar{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line)}
-  .spbar a{text-align:center;text-decoration:none;font-size:13px;font-weight:700;padding:12px 4px;color:var(--green-d)}
-  .spbar a.main{background:var(--green-d);color:#fff}
 }
 @media (max-width:480px){.logo{font-size:15px;gap:6px}header.site .btn{padding:9px 14px;font-size:13px}.hero h1{font-size:clamp(21px,6.4vw,26px)}.flow{grid-template-columns:1fr}.quick{grid-template-columns:1fr 1fr 1fr;gap:8px}.quick a{padding:10px 4px;font-size:13px}}
 </style>
@@ -258,7 +254,6 @@ footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
 </main>
 <footer>※このページは自主制作の見本です。院名・施術者・料金・地名はすべて架空であり、実在の鍼灸院とは関係ありません。</footer>
 </div>
-<nav class="spbar" aria-label="スマホ用メニュー"><a href="#price">料金</a><a href="#area">エリア</a><a class="main" href="#contact">お問い合わせ</a></nav>
 <script>
 document.getElementById('contactForm').addEventListener('submit', function(e){
   e.preventDefault();
