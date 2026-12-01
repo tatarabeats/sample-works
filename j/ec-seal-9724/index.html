@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>印房あかつむぎ（架空）名入れ印鑑の通販画面案｜自主制作の見本</title>
+<meta name="description" content="名入れ印鑑の通販サイトのスマートフォン向け画面案の自主制作見本です。店名・価格・文章はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#2b2420;--muted:#76685f;--red:#b3362c;--red-d:#8e2820;--red-l:#fbefec;--paper:#faf6ef;--line:#e6dccd;--gold:#a8823f;--bg:#fffdf9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+.wrap{width:min(1000px,100% - 32px);margin-inline:auto}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:12px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:17px;white-space:nowrap}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.cart-ic{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.hero{background:var(--paper);border-radius:22px;padding:34px 28px;margin:20px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(23px,3.4vw,34px);line-height:1.55;margin:8px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.hero p{margin:0;color:var(--muted)}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;color:var(--red)}
+section{padding:40px 0}
+.eyebrow{color:var(--red);font-weight:800;font-size:12px;letter-spacing:.2em}
+h2{font-size:clamp(21px,2.8vw,28px);margin:4px 0 8px;line-height:1.5}
+.lead{color:var(--muted);margin:0 0 22px;font-size:14px}
+.use{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.use a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none}
+.use a:hover{border-color:var(--red)}
+.use h3{margin:6px 0 4px;font-size:17px}
+.use p{margin:0;font-size:13px;color:var(--muted)}
+.use .price{display:block;margin-top:8px;font-weight:800;color:var(--red);font-size:15px}
+.gift{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gift article{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.gift .pic{height:120px;display:flex;align-items:center;justify-content:center}
+.gift .body{padding:14px 16px 18px}
+.gift h3{margin:0 0 6px;font-size:16px}
+.gift q{display:block;font-size:14px;margin-bottom:8px}
+.gift p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.gift .lk{font-size:13px;font-weight:700;color:var(--red);text-decoration:none}
+.mat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.mat div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:13px}
+.mat b{display:block;font-size:15px;margin-top:4px}
+.mat span{color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{background:var(--paper);font-size:13px}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.y{font-weight:700}
+.set{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.set div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.set b{display:block;font-size:20px;color:var(--red)}
+.set p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:st;margin-bottom:24px;padding:0;list-style:none}
+.flow li{background:var(--paper);border-radius:12px;padding:10px;font-size:13px;text-align:center;counter-increment:st}
+.flow li::before{content:counter(st);display:block;font-weight:800;color:var(--red)}
+.flow li.now{background:var(--red);color:#fff}
+.flow li.now::before{color:#fff}
+.order{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:start}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:800;font-size:15px;margin-bottom:8px;padding:0}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+label em{font-style:normal;color:#fff;background:var(--red);border-radius:4px;padding:0 6px;font-size:11px;margin-left:6px}
+label i{font-style:normal;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:11px;margin-left:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #cfc3b2;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:70px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+.err{color:var(--red);font-size:12px;margin:3px 0 0;min-height:0}
+.sum{position:sticky;top:44px;background:var(--paper);border-radius:18px;padding:20px}
+.sum h3{margin:0 0 10px;font-size:16px}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0 0 12px;font-size:14px}
+.sum dd{margin:0;text-align:right;font-weight:700}
+.sum .total{border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;font-weight:800;font-size:18px}
+.sum .total span:last-child{color:var(--red)}
+.btn{display:block;width:100%;background:var(--red);color:#fff;font-weight:800;border:0;border-radius:999px;padding:14px;font-size:16px;cursor:pointer}
+.btn.sub{background:#fff;color:var(--red);border:1.5px solid var(--red);margin-top:10px}
+#done{background:#fff;border:2px solid var(--red);border-radius:18px;padding:20px;margin-top:20px}
+#done h3{margin:0 0 10px}
+#done table{min-width:0}
+#done td,#done th{white-space:normal}
+.fix{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fix input{flex:1 1 180px}
+.fix button{flex:0 0 auto;width:auto;padding:10px 18px}
+footer{padding:26px 0 44px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:26px 20px}
+  .hero svg{max-width:160px;margin:auto}
+  .use{grid-template-columns:1fr 1fr}
+  .gift{grid-template-columns:1fr}
+  .mat{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .flow li{font-size:11px;padding:8px 2px}
+  .order{grid-template-columns:1fr}
+  .sum{position:static}
+  .set{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の印章店・架空の価格。実在の店舗・商品とは関係ありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+<header class="site">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="6" fill="none" stroke="#b3362c" stroke-width="3"/><text x="17" y="23" text-anchor="middle" font-size="15" font-weight="800" fill="#b3362c">朱</text></svg><span>印房あかつむぎ<small>名入れ印鑑のオンラインショップ（架空）</small></span></a>
+  <a class="cart-ic" href="#order"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2 11h11l2-8H7" fill="none" stroke="#76685f" stroke-width="2"/><circle cx="9" cy="19" r="1.6" fill="#76685f"/><circle cx="17" cy="19" r="1.6" fill="#76685f"/></svg>買い物かご</a>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <span class="tag">一本ずつ手彫り・オンライン限定品</span>
+    <h1>お名前を託す一本を、<br>スマホで選んで、確かめて。</h1>
+    <p>用途から、またはお祝いのシーンから選べます。彫る文字は注文前に画面で確認でき、買い物かごでも直せます。</p>
+  </div>
+  <svg viewBox="0 0 200 160" aria-hidden="true"><rect x="70" y="10" width="60" height="110" rx="10" fill="#6b4a2f"/><rect x="70" y="10" width="60" height="18" rx="9" fill="#8a6342"/><ellipse cx="100" cy="128" rx="44" ry="14" fill="#f3e3df"/><rect x="58" y="120" width="84" height="26" rx="8" fill="#fff" stroke="#b3362c" stroke-width="3"/><text x="100" y="139" text-anchor="middle" font-size="16" font-weight="800" fill="#b3362c">見本</text></svg>
+</div>
+
+<section id="use">
+  <div class="eyebrow">USE</div>
+  <h2>用途から選ぶ</h2>
+  <p class="lead">はじめての方は、使う場面から選ぶと迷いません。価格は税込の開始価格です。</p>
+  <div class="use">
+    <a href="#size"><span class="tag">役所に登録</span><h3>実印</h3><p>家や車の契約など、大切な手続きに。</p><span class="price">8,800円〜</span></a>
+    <a href="#size"><span class="tag">口座の届出</span><h3>銀行印</h3><p>通帳と分けて保管する一本に。</p><span class="price">6,600円〜</span></a>
+    <a href="#size"><span class="tag">毎日の受け取り</span><h3>認印</h3><p>書類の確認や荷物の受け取りに。</p><span class="price">4,400円〜</span></a>
+    <a href="#set"><span class="tag">まとめて用意</span><h3>個人用3本セット</h3><p>実印・銀行印・認印を揃えて。</p><span class="price">17,600円〜</span></a>
+  </div>
+</section>
+
+<section id="gift">
+  <div class="eyebrow">GIFT</div>
+  <h2>お祝いから選ぶ</h2>
+  <p class="lead">贈る相手を思い浮かべて選べるよう、職人のおすすめを添えています。</p>
+  <div class="gift">
+    <article><div class="pic" style="background:#f6ece4"><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="40" r="22" fill="#f3d7c4"/><circle cx="38" cy="38" r="2.5" fill="#2b2420"/><circle cx="52" cy="38" r="2.5" fill="#2b2420"/><path d="M38 48q7 6 14 0" stroke="#2b2420" stroke-width="2" fill="none"/><path d="M20 80q25-22 50 0" fill="#f2b8b0"/></svg></div>
+      <div class="body"><h3>出産祝い</h3><q>お子さまのお名前で作る、初めての銀行印</q><p>職人より：将来の口座づくりまで使える、欠けにくい素材をおすすめしています。</p><a class="lk" href="#size">銀行印を見る →</a></div></article>
+    <article><div class="pic" style="background:#ece9f3"><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><path d="M15 38l30-14 30 14-30 14z" fill="#3d3550"/><path d="M28 44v14q17 10 34 0V44" fill="#5a4f73"/><path d="M75 38v18" stroke="#a8823f" stroke-width="3"/><circle cx="75" cy="58" r="3" fill="#a8823f"/></svg></div>
+      <div class="body"><h3>卒業・成人・就職祝い</h3><q>社会に出る節目に、ご自身の実印を</q><p>職人より：これから続く契約ごとに備えて、フルネームの実印を一本。</p><a class="lk" href="#size">実印を見る →</a>　<a class="lk" href="#set">3本セットを見る →</a></div></article>
+    <article><div class="pic" style="background:#f8ebee"><svg width="90" height="90" viewBox="0 0 90 90" aria-hidden="true"><circle cx="36" cy="46" r="18" fill="none" stroke="#a8823f" stroke-width="5"/><circle cx="54" cy="46" r="18" fill="none" stroke="#c9a96a" stroke-width="5"/><path d="M45 18l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#e8929f"/></svg></div>
+      <div class="body"><h3>結婚祝い</h3><q>結婚する娘へ、名前で彫る銀行印を</q><p>職人より：姓が変わっても使える、下のお名前だけの銀行印が選ばれています。</p><a class="lk" href="#size">銀行印を見る →</a></div></article>
+  </div>
+</section>
+
+<section id="size">
+  <div class="eyebrow">COMPARE</div>
+  <h2>実印｜素材・サイズ・価格をくらべる</h2>
+  <p class="lead">同じページの中で4つの素材とサイズを比べてから、印鑑情報の入力へ進みます。</p>
+  <div class="mat">
+    <div><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#e4c995"/><circle cx="30" cy="30" r="16" fill="none" stroke="#cfae74" stroke-width="2"/></svg><b>本柘</b><span>やさしい木の手触り</span></div>
+    <div><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#22201f"/><circle cx="30" cy="30" r="16" fill="none" stroke="#3a3634" stroke-width="2"/></svg><b>黒水牛</b><span>落ち着いた黒の定番</span></div>
+    <div><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#efe6d4"/><circle cx="30" cy="30" r="16" fill="none" stroke="#ddd0b8" stroke-width="2"/></svg><b>白水牛</b><span>上品な乳白色</span></div>
+    <div><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="#e9dcc5"/><path d="M14 22q16 8 32 0M10 32q20 8 40 0M14 42q16 6 32 0" stroke="#5b4a3a" stroke-width="3" fill="none"/></svg><b>縞水牛</b><span>一本ずつ違う縞模様</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>サイズ</th><th>おすすめの目安</th><th>本柘</th><th>黒水牛</th><th>白水牛</th><th>縞水牛</th></tr></thead>
+    <tbody>
+      <tr><th>13.5mm</th><td>女性の方に</td><td class="y">8,800円</td><td>11,000円</td><td>13,200円</td><td>14,300円</td></tr>
+      <tr><th>15mm</th><td>いちばん選ばれています</td><td class="y">9,900円</td><td>12,100円</td><td>14,300円</td><td>15,400円</td></tr>
+      <tr><th>16.5mm</th><td>男性の方・ゆとりのある字に</td><td class="y">11,000円</td><td>13,200円</td><td>15,400円</td><td>16,500円</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">価格はすべて税込・架空の数値です。スマホでは表を横に動かして見られます。</p>
+</section>
+
+<section id="set">
+  <div class="eyebrow">SET</div>
+  <h2>個人用3本セット｜用途とサイズの組み合わせ</h2>
+  <p class="lead">使う方のお名前は一度だけ入力し、彫る文字・希望運気・ケースは一本ずつ指定します。</p>
+  <div class="set">
+    <div><span class="tag">実印</span><b>15mm</b><p>例：彫る文字「山田花子」</p></div>
+    <div><span class="tag">銀行印</span><b>13.5mm</b><p>例：彫る文字「花子」</p></div>
+    <div><span class="tag">認印</span><b>12mm</b><p>例：彫る文字「山田」</p></div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="eyebrow">ORDER</div>
+  <h2>印鑑情報の入力（実印の例）</h2>
+  <p class="lead">素材とサイズを選んだあと、買い物かごに進む前にこの画面で彫る内容を決めます。</p>
+  <ol class="flow"><li>用途</li><li>素材・サイズ</li><li class="now">印鑑情報</li><li>買い物かご</li><li>お支払い</li></ol>
+  <div class="order">
+    <form id="sealForm" novalidate>
+      <fieldset><legend>1. 素材とサイズ</legend>
+        <div class="row2">
+          <div><label for="mat">素材<em>必須</em></label><select id="mat"><option value="0">本柘</option><option value="2200">黒水牛（+2,200円）</option><option value="4400">白水牛（+4,400円）</option><option value="5500">縞水牛（+5,500円）</option></select></div>
+          <div><label for="size">サイズ<em>必須</em></label><select id="size"><option value="0">13.5mm（女性の方に）</option><option value="1100" selected>15mm（いちばん人気）</option><option value="2200">16.5mm（男性の方に）</option></select></div>
+        </div>
+      </fieldset>
+      <fieldset><legend>2. どなたの印鑑か</legend>
+        <label for="buyer">ご購入者のお名前<em>必須</em></label><input id="buyer" autocomplete="name"><p class="err" data-for="buyer"></p>
+        <div class="row2">
+          <div><label for="owner">印鑑を使う方の氏名<em>必須</em></label><input id="owner"><p class="err" data-for="owner"></p></div>
+          <div><label for="kana">ふりがな<em>必須</em></label><input id="kana"><p class="err" data-for="kana"></p></div>
+        </div>
+        <p class="hint">贈り物の場合は、ご購入者と使う方が別になります。</p>
+      </fieldset>
+      <fieldset><legend>3. 彫る内容</legend>
+        <label for="engrave">実際に印面へ彫る文字<em>必須</em></label><input id="engrave" maxlength="10"><p class="err" data-for="engrave"></p>
+        <p class="hint">例：「山田花子」「花子」。旧字体のご希望は想いの欄へ。</p>
+        <label for="wish">印鑑に込める想い・願い<i>任意</i></label><textarea id="wish"></textarea>
+        <label>希望運気（最大3つ、または職人におまかせ）<i>任意</i></label>
+        <div class="row3">
+          <select id="luck1" aria-label="希望運気1"><option>職人におまかせ</option><option>金運</option><option>仕事運</option><option>家庭運</option><option>健康運</option><option>恋愛・結婚運</option><option>学業運</option><option>人間関係</option><option>開運全般</option></select>
+          <select id="luck2" aria-label="希望運気2"><option value="">（なし）</option><option>金運</option><option>仕事運</option><option>家庭運</option><option>健康運</option><option>恋愛・結婚運</option><option>学業運</option><option>人間関係</option><option>開運全般</option></select>
+          <select id="luck3" aria-label="希望運気3"><option value="">（なし）</option><option>金運</option><option>仕事運</option><option>家庭運</option><option>健康運</option><option>恋愛・結婚運</option><option>学業運</option><option>人間関係</option><option>開運全般</option></select>
+        </div>
+        <p class="err" data-for="luck"></p>
+      </fieldset>
+      <fieldset><legend>4. ケース・朱肉</legend>
+        <div class="row2">
+          <div><label for="case">ケース</label><select id="case"><option value="0">標準ケース（無料）</option><option value="2200">本革ケース（+2,200円）</option><option value="3300">桐箱入り（+3,300円）</option></select></div>
+          <div><label for="ink">朱肉</label><select id="ink"><option value="0">なし</option><option value="550">ケース内蔵の朱肉（+550円）</option><option value="1100">据え置き朱肉（+1,100円）</option></select></div>
+        </div>
+      </fieldset>
+      <button class="btn" type="submit">内容を確かめて買い物かごへ</button>
+    </form>
+    <aside class="sum" aria-live="polite">
+      <h3>選んだ内容と合計</h3>
+      <dl>
+        <dt>実印 本体</dt><dd id="sBase">8,800円</dd>
+        <dt>素材</dt><dd id="sMat">+0円</dd>
+        <dt>サイズ</dt><dd id="sSize">+1,100円</dd>
+        <dt>ケース</dt><dd id="sCase">+0円</dd>
+        <dt>朱肉</dt><dd id="sInk">+0円</dd>
+      </dl>
+      <div class="total"><span>税込合計</span><span id="sTotal">9,900円</span></div>
+      <p class="hint">選び直すと、その場で金額が変わります（架空の価格）。</p>
+    </aside>
+  </div>
+
+  <div id="done" hidden>
+    <h3>買い物かご（確認画面の例）</h3>
+    <div class="tbl"><table><tbody id="cartRows"></tbody></table></div>
+    <div class="fix">
+      <input id="fixText" aria-label="彫る文字を直す">
+      <button class="btn sub" type="button" id="fixBtn">彫る文字だけ直す</button>
+    </div>
+    <p class="hint" id="fixMsg">誤字に気づいたら、素材やサイズを選び直さずに彫る文字だけを直せます。店舗側の注文詳細にも同じ内容が一本ずつ届く想定です。</p>
+  </div>
+</section>
+</div>
+<footer>※このページは自主制作の見本です。店名・価格・おすすめ文・運気の項目はすべて架空であり、実在の店舗・商品とは関係ありません。実際の制作では、ショップの仕組みに合わせて同じ流れを組み立てます。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const yen = n => n.toLocaleString('ja-JP') + '円';
+const BASE = 8800;
+function calc(){
+  const v = ['mat','size','case','ink'].map(id => +$(id).value);
+  $('sMat').textContent = '+' + yen(v[0]); $('sSize').textContent = '+' + yen(v[1]);
+  $('sCase').textContent = '+' + yen(v[2]); $('sInk').textContent = '+' + yen(v[3]);
+  const t = BASE + v.reduce((a,b) => a + b, 0);
+  $('sTotal').textContent = yen(t); return t;
+}
+['mat','size','case','ink'].forEach(id => $(id).addEventListener('change', calc));
+const txt = id => $(id).options[$(id).selectedIndex].text;
+function rows(){
+  const lucks = [$('luck1').value, $('luck2').value, $('luck3').value].filter(Boolean);
+  const r = [['用途','実印'],['素材',txt('mat')],['サイズ',txt('size')],['ご購入者',$('buyer').value],['使う方',$('owner').value + '（' + $('kana').value + '）'],['彫る文字','「' + $('engrave').value + '」'],['希望運気',lucks.join('・')],['ケース',txt('case')],['朱肉',txt('ink')],['税込合計',yen(calc())]];
+  const tb = $('cartRows'); tb.textContent = '';
+  r.forEach(([k,v]) => { const tr = document.createElement('tr'); const th = document.createElement('th'); th.textContent = k; const td = document.createElement('td'); td.textContent = v; tr.append(th, td); tb.append(tr); });
+}
+$('sealForm').addEventListener('submit', e => {
+  e.preventDefault();
+  document.querySelectorAll('.err').forEach(p => p.textContent = '');
+  let ok = true;
+  const need = {buyer:'ご購入者のお名前を入力してください', owner:'使う方の氏名を入力してください', kana:'ふりがなを入力してください', engrave:'彫る文字を入力してください'};
+  for (const id in need) if (!$(id).value.trim()) { document.querySelector('.err[data-for="' + id + '"]').textContent = need[id]; ok = false; }
+  const l = [$('luck1').value, $('luck2').value, $('luck3').value].filter(Boolean);
+  if (l.includes('職人におまかせ') && l.length > 1) { document.querySelector('.err[data-for="luck"]').textContent = '「職人におまかせ」は単独で選んでください'; ok = false; }
+  else if (new Set(l).size !== l.length) { document.querySelector('.err[data-for="luck"]').textContent = '同じ運気が重なっています'; ok = false; }
+  if (!ok) return;
+  rows(); $('fixText').value = $('engrave').value; $('done').hidden = false;
+});
+$('fixBtn').addEventListener('click', () => {
+  const v = $('fixText').value.trim(); if (!v) return;
+  $('engrave').value = v; rows(); $('fixMsg').textContent = '彫る文字を「' + v + '」に直しました。素材・サイズ・ケースはそのままです。';
+});
+calc();
+</script>
+</body>
+</html>
