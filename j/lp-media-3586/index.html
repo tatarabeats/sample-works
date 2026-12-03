@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ノルテマグ（架空）暮らしと道具のウェブメディア TOPページ｜自主制作の見本</title>
+<meta name="description" content="自社運営メディアのTOPページを HTML / CSS / JavaScript でレスポンシブに実装した自主制作の見本です。メディア名・記事・数値はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#22262b;--muted:#646c75;--bg:#faf8f4;--paper:#fff;--line:#e4dfd6;--green:#2f6b55;--green-d:#1f4c3c;--green-l:#e7f1ec;--clay:#c8643c;--sand:#f1eadd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.5;margin:0}
+/* header */
+header.site{background:var(--paper);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px;color:var(--green-d);white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+nav.gnav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:700}
+nav.gnav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.gnav a:hover,nav.gnav a:focus-visible{border-color:var(--clay)}
+.menu-btn{display:none;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--green-d);cursor:pointer}
+/* hero */
+.hero{padding:36px 0 20px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:28px}
+.feature{position:relative;border-radius:18px;overflow:hidden;background:var(--green-d);color:#fff;text-decoration:none;display:block}
+.feature svg{width:100%;height:auto}
+.feature .txt{position:absolute;inset:auto 0 0 0;padding:26px 28px;background:linear-gradient(transparent,rgba(15,36,28,.92) 45%)}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.08em;padding:3px 12px;border-radius:999px;background:var(--clay);color:#fff}
+.feature h1{font-size:clamp(21px,2.8vw,31px);margin:10px 0 6px}
+.feature p{margin:0;font-size:14px;color:#dbe8e1}
+.side{display:grid;gap:14px;align-content:start}
+.side h2{font-size:14px;letter-spacing:.14em;color:var(--green)}
+.pick{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none}
+.pick svg{border-radius:10px;width:96px;height:72px}
+.pick b{display:block;font-size:15px;line-height:1.55}
+.meta{font-size:12px;color:var(--muted)}
+/* sections */
+section{padding:52px 0}
+.eyebrow{color:var(--clay);font-weight:800;font-size:12px;letter-spacing:.22em}
+h2.ttl{font-size:clamp(22px,3vw,29px);margin:2px 0 6px;color:var(--green-d)}
+.lead{color:var(--muted);margin:0 0 24px;font-size:15px}
+/* filter */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 18px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.count{font-size:13px;color:var(--muted);margin:-8px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,76,60,.12)}
+.card svg{width:100%;height:auto}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:12px;font-weight:800;color:var(--green)}
+.card h3{font-size:17px}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
+.card .meta{margin-top:auto;padding-top:8px}
+.card[hidden]{display:none}
+/* ranking */
+.band{background:var(--sand)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+ol.rank{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;gap:10px}
+ol.rank li{counter-increment:r;background:var(--paper);border-radius:12px;border:1px solid var(--line)}
+ol.rank a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 16px;text-decoration:none;font-weight:700;font-size:15px;line-height:1.6}
+ol.rank a::before{content:counter(r);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-weight:800}
+ol.rank li:nth-child(n+4) a::before{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.tags a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:14px;text-decoration:none}
+.tags a:hover{border-color:var(--green);color:var(--green)}
+h3.sub{font-size:17px;color:var(--green-d);margin:0 0 14px}
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.about svg{border-radius:18px}
+.points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.points li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px}
+.points li::before{content:"";width:22px;height:22px;margin-top:4px;border-radius:50%;background:var(--green-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%232f6b55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+/* cta */
+.cta{background:var(--green-d);color:#fff;text-align:center}
+.cta h2{font-size:clamp(21px,3vw,28px)}
+.cta p{color:#cfe1d8;margin:10px 0 24px;font-size:15px}
+.btn{display:inline-block;background:var(--clay);color:#fff;font-weight:800;text-decoration:none;padding:14px 32px;border-radius:999px;font-size:15px}
+.btn.ghost{background:transparent;border:1.5px solid #fff;margin-left:10px}
+footer{background:#16241e;color:#a9b9b1;font-size:13px;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+footer a{text-decoration:none}
+/* 実装メモ */
+.memo{background:var(--paper);border:1px dashed #b9b2a4;border-radius:14px;padding:20px 24px;font-size:14px}
+.memo h2{font-size:16px;color:var(--green-d);margin-bottom:8px}
+.memo ul{margin:0;padding-left:1.2em}
+@media (max-width:900px){
+  .hero .wrap,.two,.about{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .menu-btn{display:block}
+  nav.gnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);z-index:20}
+  nav.gnav.open{display:block}
+  nav.gnav ul{flex-direction:column;gap:0;padding:6px 20px 12px}
+  nav.gnav a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  header.site{position:relative}
+}
+@media (max-width:560px){
+  section{padding:40px 0}
+  .grid{grid-template-columns:1fr}
+  .feature .txt{padding:18px 18px}
+  .feature svg{aspect-ratio:4/3.6;object-fit:cover}
+  .logo{font-size:18px}
+  .btn{display:block}
+  .btn.ghost{margin:12px 0 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空のメディア・架空の記事）<a href="../../">見本の一覧へ</a></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="ノルテマグ（架空）">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2f6b55"/><path d="M9 24V10l16 14V10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ノルテマグ<small>暮らしと道具のメディア（架空）</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav">メニュー</button>
+    <nav class="gnav" id="gnav" aria-label="サイト内">
+      <ul>
+        <li><a href="#latest">新着記事</a></li>
+        <li><a href="#ranking">人気の記事</a></li>
+        <li><a href="#about">このメディアについて</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <a class="feature" href="#latest">
+      <svg viewBox="0 0 720 460" role="img" aria-label="朝の台所の窓辺と湯気の立つやかんのイラスト">
+        <rect width="720" height="460" fill="#24503f"/>
+        <rect x="60" y="40" width="330" height="230" rx="10" fill="#f3e6c8"/>
+        <rect x="76" y="56" width="298" height="198" rx="4" fill="#bfe0e6"/>
+        <circle cx="300" cy="110" r="34" fill="#fbe9a6"/>
+        <path d="M76 210q70-60 150-20t148-10v74H76z" fill="#7fb59a"/>
+        <path d="M225 56v198M76 155h298" stroke="#f3e6c8" stroke-width="10"/>
+        <rect x="0" y="330" width="720" height="130" fill="#3a2f28"/>
+        <rect x="0" y="322" width="720" height="14" fill="#c9a77a"/>
+        <path d="M470 322v-60q0-34 50-34t50 34v60z" fill="#d9dee0"/>
+        <path d="M570 270q46-6 44 26" fill="none" stroke="#d9dee0" stroke-width="12" stroke-linecap="round"/>
+        <path d="M490 228q30-34 60 0" fill="none" stroke="#3a2f28" stroke-width="8" stroke-linecap="round"/>
+        <path d="M505 196q-14-18 0-36t0-36M540 200q-14-18 0-36t0-36" fill="none" stroke="#e9f2ee" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <rect x="120" y="286" width="90" height="36" rx="6" fill="#c8643c"/>
+        <path d="M150 286q-8-40 14-56M176 286q12-34-6-62" fill="none" stroke="#8fc3a6" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="txt">
+        <span class="badge">特集</span>
+        <h1>朝の15分が変わる、<br>台所道具の置き場所の決め方</h1>
+        <p>2026.11.28　暮らし　読了の目安 6分</p>
+      </div>
+    </a>
+    <div class="side">
+      <h2>編集部のおすすめ</h2>
+      <a class="pick" href="#latest">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><rect width="96" height="72" fill="#e7f1ec"/><rect x="18" y="30" width="60" height="30" rx="4" fill="#2f6b55"/><rect x="26" y="18" width="44" height="14" rx="3" fill="#c8643c"/><circle cx="48" cy="45" r="7" fill="#f3e6c8"/></svg>
+        <span><b>10年使える道具箱の中身、7つだけ</b><span class="meta">道具　2026.11.25</span></span>
+      </a>
+      <a class="pick" href="#latest">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><rect width="96" height="72" fill="#f1eadd"/><rect x="14" y="16" width="68" height="42" rx="5" fill="#fff" stroke="#c9a77a" stroke-width="3"/><path d="M24 30h48M24 40h36M24 49h42" stroke="#2f6b55" stroke-width="3" stroke-linecap="round"/></svg>
+        <span><b>在宅で働く日の、机まわり見直しメモ</b><span class="meta">しごと　2026.11.21</span></span>
+      </a>
+      <a class="pick" href="#latest">
+        <svg viewBox="0 0 96 72" aria-hidden="true"><rect width="96" height="72" fill="#fbeee6"/><path d="M48 60V30" stroke="#2f6b55" stroke-width="4"/><path d="M48 40q-20-4-20-22 20 2 20 22zM48 34q18-4 18-20-18 2-18 20z" fill="#5c9a7f"/><rect x="34" y="56" width="28" height="10" rx="3" fill="#c8643c"/></svg>
+        <span><b>ベランダ3畳ではじめる、冬のハーブ</b><span class="meta">庭と緑　2026.11.18</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section id="latest">
+  <div class="wrap">
+    <div class="eyebrow">LATEST</div>
+    <h2 class="ttl">新着記事</h2>
+    <p class="lead">分類のボタンを押すと、その分類の記事だけに絞り込めます。</p>
+    <div class="chips" role="group" aria-label="記事の分類で絞り込む">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">すべて</button>
+      <button class="chip" type="button" data-cat="暮らし" aria-pressed="false">暮らし</button>
+      <button class="chip" type="button" data-cat="道具" aria-pressed="false">道具</button>
+      <button class="chip" type="button" data-cat="しごと" aria-pressed="false">しごと</button>
+      <button class="chip" type="button" data-cat="庭と緑" aria-pressed="false">庭と緑</button>
+    </div>
+    <p class="count" id="count" aria-live="polite">6件の記事を表示しています</p>
+    <div class="grid" id="grid">
+      <a class="card" href="#latest" data-cat="暮らし">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#e7f1ec"/><rect x="40" y="120" width="280" height="14" rx="4" fill="#c9a77a"/><rect x="70" y="70" width="46" height="50" rx="6" fill="#2f6b55"/><rect x="130" y="50" width="46" height="70" rx="6" fill="#5c9a7f"/><rect x="190" y="84" width="46" height="36" rx="6" fill="#c8643c"/><circle cx="276" cy="96" r="24" fill="#f3e6c8" stroke="#c9a77a" stroke-width="4"/></svg>
+        <div class="body"><span class="cat">暮らし</span><h3>食器棚は「使う順」に並べ替える</h3><p>出し入れの回数を数えて、上段と下段を入れ替えた記録です。</p><span class="meta">2026.11.27　読了の目安 4分</span></div>
+      </a>
+      <a class="card" href="#latest" data-cat="道具">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#f1eadd"/><path d="M90 150l120-100" stroke="#8a8f94" stroke-width="16" stroke-linecap="round"/><path d="M60 170l44-36 16 20-44 36z" fill="#c8643c"/><circle cx="262" cy="118" r="42" fill="none" stroke="#2f6b55" stroke-width="12"/><path d="M262 76v84M220 118h84" stroke="#2f6b55" stroke-width="6"/></svg>
+        <div class="body"><span class="cat">道具</span><h3>はじめての砥石、番手の選び方</h3><p>包丁1本を研ぐのに必要な物だけを、3つに絞って紹介します。</p><span class="meta">2026.11.24　読了の目安 5分</span></div>
+      </a>
+      <a class="card" href="#latest" data-cat="しごと">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#e6edf3"/><rect x="90" y="46" width="180" height="104" rx="8" fill="#22262b"/><rect x="100" y="56" width="160" height="84" rx="3" fill="#bfe0e6"/><rect x="60" y="150" width="240" height="12" rx="6" fill="#8a8f94"/><path d="M116 80h70M116 98h110M116 116h54" stroke="#2f6b55" stroke-width="6" stroke-linecap="round"/></svg>
+        <div class="body"><span class="cat">しごと</span><h3>週のはじめに10分、予定の棚おろし</h3><p>紙1枚で1週間の仕事を見渡す、編集部のやり方です。</p><span class="meta">2026.11.22　読了の目安 3分</span></div>
+      </a>
+      <a class="card" href="#latest" data-cat="庭と緑">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#eef4e4"/><rect x="0" y="150" width="360" height="50" fill="#b79a6d"/><path d="M100 150q-6-50 20-74M180 150q0-66-20-96M180 110q26-10 34-40M260 150q8-44-14-66" fill="none" stroke="#2f6b55" stroke-width="8" stroke-linecap="round"/><circle cx="122" cy="72" r="14" fill="#c8643c"/><circle cx="246" cy="80" r="12" fill="#e2a23b"/></svg>
+        <div class="body"><span class="cat">庭と緑</span><h3>鉢植えの水やり、冬は朝に1回</h3><p>土の乾き具合を指で確かめる、いちばん簡単な見分け方。</p><span class="meta">2026.11.19　読了の目安 3分</span></div>
+      </a>
+      <a class="card" href="#latest" data-cat="暮らし">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#fbeee6"/><rect x="70" y="50" width="220" height="110" rx="10" fill="#fff" stroke="#c9a77a" stroke-width="5"/><path d="M70 86h220M144 50v110M218 50v110" stroke="#c9a77a" stroke-width="4"/><circle cx="107" cy="124" r="12" fill="#c8643c"/><circle cx="181" cy="124" r="12" fill="#2f6b55"/><circle cx="255" cy="124" r="12" fill="#e2a23b"/></svg>
+        <div class="body"><span class="cat">暮らし</span><h3>玄関の「とりあえず置き」をなくす棚</h3><p>鍵・郵便物・エコバッグの定位置を、幅60cmにまとめました。</p><span class="meta">2026.11.16　読了の目安 4分</span></div>
+      </a>
+      <a class="card" href="#latest" data-cat="道具">
+        <svg viewBox="0 0 360 200" aria-hidden="true"><rect width="360" height="200" fill="#e7f1ec"/><rect x="110" y="60" width="140" height="100" rx="14" fill="#2f6b55"/><rect x="150" y="40" width="60" height="26" rx="6" fill="#1f4c3c"/><rect x="130" y="92" width="100" height="40" rx="6" fill="#f3e6c8"/><path d="M144 112h72" stroke="#c8643c" stroke-width="6" stroke-linecap="round"/></svg>
+        <div class="body"><span class="cat">道具</span><h3>保存びんのラベル、消えない書き方</h3><p>洗っても残る書き方と、貼り直しやすい位置を試しました。</p><span class="meta">2026.11.13　読了の目安 2分</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ranking">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">RANKING</div>
+      <h2 class="ttl">よく読まれている記事</h2>
+      <p class="lead">先月の閲覧数の順（架空の集計）です。</p>
+      <ol class="rank">
+        <li><a href="#latest">10年使える道具箱の中身、7つだけ</a></li>
+        <li><a href="#latest">朝の15分が変わる、台所道具の置き場所の決め方</a></li>
+        <li><a href="#latest">在宅で働く日の、机まわり見直しメモ</a></li>
+        <li><a href="#latest">はじめての砥石、番手の選び方</a></li>
+        <li><a href="#latest">鉢植えの水やり、冬は朝に1回</a></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="sub">キーワードから探す</h3>
+      <ul class="tags">
+        <li><a href="#latest">#台所</a></li><li><a href="#latest">#収納</a></li><li><a href="#latest">#手入れ</a></li><li><a href="#latest">#在宅ワーク</a></li><li><a href="#latest">#ベランダ</a></li><li><a href="#latest">#ハーブ</a></li><li><a href="#latest">#掃除</a></li><li><a href="#latest">#長く使う</a></li><li><a href="#latest">#朝の習慣</a></li><li><a href="#latest">#文房具</a></li>
+      </ul>
+      <h3 class="sub" style="margin-top:30px">連載</h3>
+      <ul class="tags">
+        <li><a href="#latest">道具の手入れ帖（全8回）</a></li><li><a href="#latest">ちいさな庭の12か月</a></li><li><a href="#latest">編集部の机の上</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <svg viewBox="0 0 480 340" role="img" aria-label="机を囲んで記事を作る編集部のイラスト">
+      <rect width="480" height="340" fill="#e7f1ec"/>
+      <rect x="60" y="210" width="360" height="18" rx="6" fill="#c9a77a"/>
+      <rect x="90" y="228" width="14" height="80" fill="#b79a6d"/><rect x="376" y="228" width="14" height="80" fill="#b79a6d"/>
+      <circle cx="140" cy="130" r="26" fill="#f3d9bd"/><path d="M100 210q0-50 40-50t40 50z" fill="#2f6b55"/>
+      <circle cx="240" cy="116" r="26" fill="#f3d9bd"/><path d="M200 210q0-62 40-62t40 62z" fill="#c8643c"/>
+      <circle cx="340" cy="130" r="26" fill="#f3d9bd"/><path d="M300 210q0-50 40-50t40 50z" fill="#1f4c3c"/>
+      <rect x="196" y="186" width="88" height="24" rx="4" fill="#fff" stroke="#8a8f94" stroke-width="3"/>
+      <rect x="112" y="194" width="50" height="16" rx="3" fill="#fff"/><rect x="318" y="194" width="50" height="16" rx="3" fill="#fff"/>
+    </svg>
+    <div>
+      <div class="eyebrow">ABOUT</div>
+      <h2 class="ttl">ノルテマグ（架空）について</h2>
+      <p>毎日の暮らしで使う道具と、その置き場所・手入れの方法を、編集部が実際に試して記事にしているウェブメディアです。</p>
+      <ul class="points">
+        <li>記事はすべて編集部が試した内容だけを載せています</li>
+        <li>週に3本、火・木・土の朝に新しい記事を公開しています</li>
+        <li>分類・キーワード・連載の3つの入口から記事を探せます</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2>記事のご感想・取材のご相談</h2>
+    <p>読んでみたい題材や、取り上げてほしい道具がありましたら編集部までお寄せください。</p>
+    <a class="btn" href="#top">お問い合わせページへ（見本のため先頭へ戻ります）</a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="memo">
+      <h2>この見本の実装について</h2>
+      <ul>
+        <li>HTML / CSS / JavaScript だけで実装（外部のライブラリ・画像ファイルなし。イラストは SVG を手書き）</li>
+        <li>1280px・900px以下・560px以下の3段階で列数とメニューを切り替えるレスポンシブ対応</li>
+        <li>分類での絞り込みとスマホのメニュー開閉は、キーボード操作と読み上げ（aria-pressed・aria-expanded）に対応</li>
+        <li>記事カードは WordPress の投稿一覧（分類＝カテゴリー）に置き換えやすい構造にしています</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© ノルテマグ（架空のメディア・自主制作の見本）</span>
+    <ul><li><a href="#latest">新着記事</a></li><li><a href="#ranking">人気の記事</a></li><li><a href="#about">このメディアについて</a></li></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('gnav');
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.textContent=open?'閉じる':'メニュー';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='メニュー';}
+  });
+  var chips=[].slice.call(document.querySelectorAll('.chip')),cards=[].slice.call(document.querySelectorAll('#grid .card')),count=document.getElementById('count');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var cat=c.getAttribute('data-cat'),n=0;
+      chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
+      cards.forEach(function(card){
+        var show=cat==='all'||card.getAttribute('data-cat')===cat;
+        card.hidden=!show;if(show)n++;
+      });
+      count.textContent=(cat==='all'?'':'「'+cat+'」の')+n+'件の記事を表示しています';
+    });
+  });
+})();
+</script>
+</body>
+</html>
