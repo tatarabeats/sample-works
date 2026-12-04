@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ミオネルカ（架空）化粧品ECの商品ページ案｜自主制作の見本</title>
+<meta name="description" content="化粧品の通販サイトの商品ページのデザイン案（自主制作の見本）です。ブランド名・商品・価格・口コミはすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#26302b;--muted:#6c7a72;--sage:#4f7361;--sage-d:#3b5a4a;--sage-l:#e9f0ea;--cream:#f7f3ec;--line:#e2ddd2;--terra:#b9623f;--bg:#fffdf9;--serif:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;padding-bottom:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+.ship-bar{background:var(--sage-l);color:var(--sage-d);font-size:12px;font-weight:700;text-align:center;padding:5px 12px}
+header.site{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.gnav{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.gnav a{text-decoration:none}
+.gnav a:hover{color:var(--sage-d)}
+.cart-ic{display:flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;white-space:nowrap}
+.cart-ic b{background:var(--terra);color:#fff;border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding:0 5px}
+.crumb{font-size:12px;color:var(--muted);padding:12px 0 0}
+.crumb span{margin:0 6px}
+
+/* 商品の上段 */
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;padding:18px 0 46px;align-items:start}
+.stage{background:var(--cream);border-radius:20px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage svg{width:100%;height:100%;display:none}
+.stage svg.on{display:block}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.thumbs button{background:var(--cream);border:2px solid transparent;border-radius:12px;padding:0;aspect-ratio:1/1;overflow:hidden}
+.thumbs button[aria-pressed="true"]{border-color:var(--sage)}
+.thumbs svg{width:100%;height:100%;display:block}
+.series{color:var(--sage);font-size:12px;font-weight:800;letter-spacing:.18em}
+.pd h1{font-family:var(--serif);font-size:clamp(24px,3vw,32px);line-height:1.5;margin:6px 0 4px;font-weight:700}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.rate{display:flex;align-items:center;gap:8px;font-size:13px;margin:12px 0 0}
+.stars{color:#c9973a;letter-spacing:.08em}
+.rate a{color:var(--muted)}
+.price{margin:16px 0 4px;font-size:30px;font-weight:800;line-height:1.3}
+.price small{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.pt{font-size:13px;color:var(--terra);font-weight:700;margin:0}
+.opt{margin-top:20px}
+.opt-t{font-size:13px;font-weight:800;margin-bottom:8px}
+.opt-t span{font-weight:600;color:var(--muted);margin-left:8px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes button{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px;font-size:13px;line-height:1.5;color:var(--ink)}
+.sizes button b{display:block;font-size:14px}
+.sizes button[aria-pressed="true"]{border-color:var(--sage);background:var(--sage-l)}
+.buy{display:flex;gap:10px;margin-top:20px}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:42px;height:50px;border:0;background:none;font-size:20px;color:var(--ink)}
+.qty output{min-width:26px;text-align:center;font-weight:800}
+.add{flex:1;background:var(--sage);color:#fff;border:0;border-radius:999px;height:54px;font-weight:800;font-size:16px;letter-spacing:.06em}
+.add:hover{background:var(--sage-d)}
+.sub-buy{display:block;width:100%;margin-top:10px;background:#fff;border:1.5px solid var(--sage);color:var(--sage-d);border-radius:999px;height:48px;font-weight:800;font-size:14px}
+.added{display:none;margin-top:12px;background:var(--sage-l);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;color:var(--sage-d)}
+.added.on{display:block}
+.assure{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.assure li{display:flex;gap:8px;align-items:flex-start}
+.assure svg{flex:none;margin-top:5px}
+
+/* 節 */
+section{padding:52px 0}
+.band{background:var(--cream)}
+.eyebrow{color:var(--sage);font-weight:800;font-size:12px;letter-spacing:.22em}
+h2{font-family:var(--serif);font-size:clamp(22px,2.8vw,29px);line-height:1.5;margin:4px 0 8px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 26px;max-width:42em}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.points article{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px}
+.points .no{font-family:var(--serif);font-size:13px;color:var(--terra);letter-spacing:.14em}
+.points h3{font-size:17px;margin:8px 0 6px;line-height:1.5}
+.points p{margin:0;font-size:14px;color:var(--muted)}
+.ing{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ing div{border:1px solid var(--line);border-radius:16px;padding:16px 14px;background:#fff;text-align:center}
+.ing svg{display:block;margin:0 auto 6px}
+.ing b{display:block;font-size:15px}
+.ing span{font-size:12px;color:var(--muted)}
+.free{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.free li{border:1px solid var(--sage);color:var(--sage-d);border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps article{background:#fff;border-radius:18px;padding:22px 20px;position:relative}
+.steps article::before{counter-increment:s;content:"STEP " counter(s);font-size:12px;font-weight:800;color:var(--sage);letter-spacing:.14em}
+.steps h3{margin:6px 0 6px;font-size:17px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.rv-top{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+.rv-score{font-family:var(--serif);font-size:46px;font-weight:700;line-height:1}
+.rv-score small{font-size:14px;color:var(--muted);font-family:inherit;margin-left:4px}
+.bars{flex:1;min-width:230px;display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.bars div{display:grid;grid-template-columns:30px 1fr 34px;gap:8px;align-items:center}
+.bars i{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bars i::after{content:"";display:block;height:100%;width:var(--w);background:#c9973a}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv article{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+.rv .who{font-size:12px;color:var(--muted);margin:2px 0 8px}
+.rv h3{font-size:15px;margin:4px 0 0}
+.rv p{margin:0;font-size:14px}
+.spec{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.spec th,.spec td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{width:9.5em;background:var(--cream);font-weight:700;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--sage);flex:none}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rel a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rel a:hover{border-color:var(--sage)}
+.rel .pic{background:var(--cream);aspect-ratio:4/3}
+.rel .pic svg{width:100%;height:100%;display:block}
+.rel .b{padding:12px 14px 16px}
+.rel small{color:var(--sage);font-size:11px;font-weight:800;letter-spacing:.1em}
+.rel h3{font-size:14px;margin:2px 0 4px;line-height:1.5}
+.rel .p{font-weight:800;font-size:14px}
+.rel .p span{font-size:11px;color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:26px 0 30px;font-size:12px;color:var(--muted);text-align:center}
+.sticky{display:none}
+
+@media (max-width:860px){
+  .gnav{display:none}
+  .pd{grid-template-columns:1fr;gap:22px;padding-bottom:34px}
+  .points,.steps,.rv{grid-template-columns:1fr}
+  .ing,.rel{grid-template-columns:repeat(2,1fr)}
+  .two{grid-template-columns:1fr;gap:34px}
+  section{padding:40px 0}
+  .spec th{width:7.5em;padding:10px 12px}
+  .spec td{padding:10px 12px}
+  body{padding-bottom:72px}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;border-top:1px solid var(--line);padding:10px 16px;gap:12px;align-items:center;box-shadow:0 -4px 16px rgba(38,48,43,.08)}
+  .sticky .sp{font-weight:800;font-size:17px;line-height:1.3;white-space:nowrap}
+  .sticky .sp small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .sticky .add{height:48px;font-size:15px}
+}
+</style>
+</head>
+<body id="top">
+<div class="sample-ribbon">自主制作の見本です（架空のブランド・架空の商品と口コミ。実在の商品とは関係ありません）<a href="../../">見本の一覧</a></div>
+<div class="ship-bar">5,500円（税込）以上のご注文で送料無料（見本の表示）</div>
+
+<div class="wrap">
+<header class="site">
+  <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#e9f0ea" stroke="#4f7361" stroke-width="1.2"/><path d="M14 6c-4 4-5 8-5 10a5 5 0 0 0 10 0c0-2-1-6-5-10z" fill="#4f7361"/></svg>MIONELCA<span style="font-size:11px;letter-spacing:0;font-family:system-ui,sans-serif;color:#6c7a72;font-weight:600">（架空）</span></a>
+  <nav class="gnav" aria-label="メニュー"><a href="#points">特長</a><a href="#ingredients">成分</a><a href="#howto">使い方</a><a href="#reviews">レビュー</a><a href="#spec">商品情報</a></nav>
+  <a class="cart-ic" href="#buy" aria-label="カート"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#26302b" stroke-width="1.5" aria-hidden="true"><path d="M2 3h2.5l2 10h9l2-7H6"/><circle cx="8" cy="16.5" r="1.2"/><circle cx="14.5" cy="16.5" r="1.2"/></svg>カート<b id="cartN">0</b></a>
+</header>
+<div class="crumb">ホーム<span>›</span>スキンケア<span>›</span>化粧水<span>›</span>ミオネルカ モイストローション</div>
+
+<main class="pd" id="buy">
+  <div>
+    <div class="stage" id="stage">
+      <!-- 1: ボトル正面 -->
+      <svg class="on" viewBox="0 0 400 400" role="img" aria-label="化粧水ボトルの正面のイラスト">
+        <rect width="400" height="400" fill="#f7f3ec"/><circle cx="290" cy="120" r="90" fill="#e9f0ea"/>
+        <ellipse cx="200" cy="352" rx="92" ry="10" fill="#e2ddd2"/>
+        <rect x="176" y="62" width="48" height="46" rx="6" fill="#3b5a4a"/><rect x="170" y="104" width="60" height="12" rx="3" fill="#4f7361"/>
+        <rect x="140" y="116" width="120" height="234" rx="22" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/>
+        <rect x="140" y="190" width="120" height="96" fill="#e9f0ea"/>
+        <text x="200" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="17" letter-spacing="3" fill="#3b5a4a">MIONELCA</text>
+        <text x="200" y="250" text-anchor="middle" font-size="10" letter-spacing="2" fill="#6c7a72">MOIST LOTION</text>
+        <text x="200" y="272" text-anchor="middle" font-size="9" fill="#6c7a72">150mL</text>
+        <rect x="152" y="130" width="10" height="200" rx="5" fill="#fff" opacity=".7"/>
+      </svg>
+      <!-- 2: 質感 -->
+      <svg viewBox="0 0 400 400" role="img" aria-label="化粧水のみずみずしい質感のイラスト">
+        <rect width="400" height="400" fill="#e9f0ea"/>
+        <path d="M200 70c-52 60-80 104-80 146a80 80 0 0 0 160 0c0-42-28-86-80-146z" fill="#cfe0d4" stroke="#4f7361" stroke-width="2"/>
+        <path d="M160 222a42 42 0 0 0 34 40" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="96" cy="300" r="16" fill="#cfe0d4"/><circle cx="312" cy="318" r="24" fill="#cfe0d4"/><circle cx="300" cy="106" r="10" fill="#cfe0d4"/>
+        <text x="200" y="350" text-anchor="middle" font-size="14" fill="#3b5a4a" letter-spacing="2">とろみのあるテクスチャー</text>
+      </svg>
+      <!-- 3: 箱 -->
+      <svg viewBox="0 0 400 400" role="img" aria-label="外箱とボトルのイラスト">
+        <rect width="400" height="400" fill="#f7f3ec"/>
+        <ellipse cx="200" cy="350" rx="140" ry="10" fill="#e2ddd2"/>
+        <rect x="90" y="110" width="110" height="238" fill="#4f7361"/><path d="M200 110l26 14v224l-26 0z" fill="#3b5a4a"/>
+        <text x="145" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="14" letter-spacing="2" fill="#f7f3ec">MIONELCA</text>
+        <rect x="124" y="240" width="42" height="1.5" fill="#f7f3ec"/>
+        <rect x="262" y="150" width="34" height="32" rx="5" fill="#3b5a4a"/>
+        <rect x="244" y="182" width="70" height="166" rx="16" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/>
+        <rect x="244" y="230" width="70" height="64" fill="#e9f0ea"/>
+      </svg>
+      <!-- 4: サイズ比較 -->
+      <svg viewBox="0 0 400 400" role="img" aria-label="3つのサイズを並べたイラスト">
+        <rect width="400" height="400" fill="#f7f3ec"/>
+        <rect x="40" y="330" width="320" height="2" fill="#d9d3c5"/>
+        <g fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"><rect x="70" y="250" width="54" height="80" rx="10"/><rect x="164" y="170" width="74" height="160" rx="14"/><path d="M276 150h70v180h-70z"/></g>
+        <g fill="#3b5a4a"><rect x="85" y="228" width="24" height="22" rx="4"/><rect x="186" y="140" width="30" height="30" rx="5"/><rect x="298" y="128" width="26" height="22" rx="4"/></g>
+        <g fill="#e9f0ea"><rect x="71" y="276" width="52" height="30"/><rect x="165" y="220" width="72" height="56"/><rect x="277" y="210" width="68" height="70"/></g>
+        <g font-size="13" text-anchor="middle" fill="#3b5a4a"><text x="97" y="358">30mL</text><text x="201" y="358">150mL</text><text x="311" y="358">つめかえ</text></g>
+      </svg>
+    </div>
+    <div class="thumbs" id="thumbs">
+      <button type="button" aria-pressed="true" aria-label="画像1 ボトル正面"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="34" y="12" width="12" height="12" rx="2" fill="#3b5a4a"/><rect x="26" y="24" width="28" height="46" rx="6" fill="#fdfcf8" stroke="#d9d3c5"/><rect x="26" y="38" width="28" height="18" fill="#e9f0ea"/></svg></button>
+      <button type="button" aria-pressed="false" aria-label="画像2 質感"><svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#e9f0ea"/><path d="M40 16c-11 12-16 21-16 30a16 16 0 0 0 32 0c0-9-5-18-16-30z" fill="#cfe0d4" stroke="#4f7361"/></svg></button>
+      <button type="button" aria-pressed="false" aria-label="画像3 外箱"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="20" width="24" height="50" fill="#4f7361"/><rect x="48" y="34" width="16" height="36" rx="4" fill="#fdfcf8" stroke="#d9d3c5"/><rect x="52" y="26" width="8" height="8" rx="2" fill="#3b5a4a"/></svg></button>
+      <button type="button" aria-pressed="false" aria-label="画像4 サイズ比較"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="#fdfcf8" stroke="#d9d3c5"><rect x="12" y="48" width="12" height="20" rx="3"/><rect x="32" y="30" width="16" height="38" rx="4"/><rect x="56" y="26" width="14" height="42"/></g></svg></button>
+    </div>
+  </div>
+
+  <div>
+    <div class="series">MOIST SERIES ｜ 化粧水</div>
+    <h1>ミオネルカ モイストローション<br>しっとりタイプ</h1>
+    <p class="sub">角質層までうるおいを届ける、とろみのある保湿化粧水。</p>
+    <div class="rate"><span class="stars" aria-hidden="true">★★★★☆</span><b>4.4</b><a href="#reviews">レビュー 128件を見る（架空）</a></div>
+    <div class="price"><span id="price">3,960</span>円<small>税込</small></div>
+    <p class="pt"><span id="pt">36</span>ポイント還元 ／ 定期便なら10%オフ</p>
+
+    <div class="opt">
+      <div class="opt-t">サイズ<span id="sizeName">150mL（約2か月分）</span></div>
+      <div class="sizes" id="sizes">
+        <button type="button" aria-pressed="false" data-p="1320" data-n="30mL（お試し・約10日分）"><b>30mL</b>お試し</button>
+        <button type="button" aria-pressed="true" data-p="3960" data-n="150mL（約2か月分）"><b>150mL</b>本体</button>
+        <button type="button" aria-pressed="false" data-p="3300" data-n="つめかえ用 140mL"><b>140mL</b>つめかえ</button>
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="qty" role="group" aria-label="数量"><button type="button" id="minus" aria-label="数量を減らす">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="数量を増やす">＋</button></div>
+      <button type="button" class="add" data-add>カートに入れる</button>
+    </div>
+    <button type="button" class="sub-buy" data-add="sub">定期便で申し込む（10%オフ・いつでも休止可）</button>
+    <div class="added" id="added" role="status" aria-live="polite"></div>
+
+    <ul class="assure">
+      <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3.2 3.2L12 3.6" fill="none" stroke="#4f7361" stroke-width="2"/></svg>平日13時までのご注文は当日発送</li>
+      <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3.2 3.2L12 3.6" fill="none" stroke="#4f7361" stroke-width="2"/></svg>開封後でも到着から30日以内は返品を受付</li>
+      <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7l3.2 3.2L12 3.6" fill="none" stroke="#4f7361" stroke-width="2"/></svg>ギフト包装（無料）は次の画面で選べます</li>
+    </ul>
+  </div>
+</main>
+</div>
+
+<section class="band" id="points">
+  <div class="wrap">
+    <div class="eyebrow">POINT</div>
+    <h2>毎日つづけたくなる、3つの理由</h2>
+    <p class="lead">商品の良さを、写真の下ですぐ読める3枚のカードにまとめる構成です。</p>
+    <div class="points">
+      <article><div class="no">01</div><h3>とろみがあるのに、べたつかない</h3><p>手のひらで広げるとすっとなじむ使い心地。朝のメイク前にも使いやすい仕上がりです。</p></article>
+      <article><div class="no">02</div><h3>3種の保湿成分を配合</h3><p>ヒアルロン酸・セラミド・植物由来のスクワランを組み合わせ、乾燥しがちな肌にうるおいを与えます。</p></article>
+      <article><div class="no">03</div><h3>つめかえで続けやすい</h3><p>本体ボトルはくり返し使えます。つめかえ用は本体より660円おトクです。</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ingredients">
+  <div class="wrap">
+    <div class="eyebrow">INGREDIENTS</div>
+    <h2>うるおいを支える成分</h2>
+    <p class="lead">成分名と役割を、1つずつ短い言葉で示します。</p>
+    <div class="ing">
+      <div><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6c-8 9-12 15-12 21a12 12 0 0 0 24 0c0-6-4-12-12-21z" fill="#cfe0d4" stroke="#4f7361" stroke-width="1.5"/></svg><b>ヒアルロン酸Na</b><span>保湿成分</span></div>
+      <div><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g fill="#cfe0d4" stroke="#4f7361" stroke-width="1.5"><rect x="7" y="9" width="30" height="7" rx="3.5"/><rect x="7" y="19" width="30" height="7" rx="3.5"/><rect x="7" y="29" width="30" height="7" rx="3.5"/></g></svg><b>セラミドNP</b><span>保湿成分</span></div>
+      <div><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M8 34C8 18 20 8 36 8c0 16-10 28-26 28" fill="#cfe0d4" stroke="#4f7361" stroke-width="1.5"/><path d="M10 36L28 16" stroke="#4f7361" stroke-width="1.5"/></svg><b>スクワラン</b><span>植物由来・保湿成分</span></div>
+      <div><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="6" fill="#e8c9a0" stroke="#b9623f" stroke-width="1.5"/><g fill="#f4e3cd" stroke="#b9623f" stroke-width="1.2"><ellipse cx="22" cy="9" rx="4.5" ry="6"/><ellipse cx="22" cy="35" rx="4.5" ry="6"/><ellipse cx="9" cy="22" rx="6" ry="4.5"/><ellipse cx="35" cy="22" rx="6" ry="4.5"/></g></svg><b>カミツレ花エキス</b><span>整肌成分</span></div>
+    </div>
+    <ul class="free"><li>無香料</li><li>無着色</li><li>アルコール（エタノール）不使用</li><li>パラベン不使用</li></ul>
+  </div>
+</section>
+
+<section class="band" id="howto">
+  <div class="wrap">
+    <div class="eyebrow">HOW TO USE</div>
+    <h2>使い方</h2>
+    <p class="lead">洗顔のあと、朝と夜にお使いください。</p>
+    <div class="steps">
+      <article><h3>手のひらに500円玉大</h3><p>清潔な手のひらに適量をとります。</p></article>
+      <article><h3>顔全体になじませる</h3><p>内側から外側へ、やさしく押さえるように広げます。</p></article>
+      <article><h3>乾きやすい所に重ねる</h3><p>目もと・口もとは、少量を重ねづけします。</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="eyebrow">REVIEWS</div>
+    <h2>お客さまの声（架空）</h2>
+    <p class="lead">評価の内わけを先に見せ、年代と肌質が分かる形で並べます。</p>
+    <div class="rv-top">
+      <div><div class="rv-score">4.4<small>/ 5</small></div><div class="stars" aria-hidden="true">★★★★☆</div><div style="font-size:12px;color:#6c7a72">128件</div></div>
+      <div class="bars" aria-label="評価の内わけ">
+        <div>★5<i style="--w:58%"></i>74件</div>
+        <div>★4<i style="--w:27%"></i>35件</div>
+        <div>★3<i style="--w:10%"></i>13件</div>
+        <div>★2<i style="--w:3%"></i>4件</div>
+        <div>★1<i style="--w:2%"></i>2件</div>
+      </div>
+    </div>
+    <div class="rv">
+      <article><div class="stars" aria-hidden="true">★★★★★</div><h3>朝の支度が楽になりました</h3><div class="who">30代・乾燥肌（架空の投稿）</div><p>とろっとしているのに手に残らず、そのあとの乳液がなじみやすいです。</p></article>
+      <article><div class="stars" aria-hidden="true">★★★★☆</div><h3>香りが無いのがうれしい</h3><div class="who">40代・混合肌（架空の投稿）</div><p>無香料なので家族と一緒に使っています。つめかえがあるのも助かります。</p></article>
+      <article><div class="stars" aria-hidden="true">★★★★☆</div><h3>お試しサイズから始めました</h3><div class="who">20代・敏感肌（架空の投稿）</div><p>30mLで合うか確かめてから本体を買いました。旅行にも持って行けます。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="spec">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">DETAIL</div>
+      <h2>商品情報</h2>
+      <table class="spec">
+        <tr><th>商品名</th><td>ミオネルカ モイストローション しっとりタイプ（架空）</td></tr>
+        <tr><th>種類</th><td>化粧水</td></tr>
+        <tr><th>内容量</th><td>30mL ／ 150mL ／ つめかえ用 140mL</td></tr>
+        <tr><th>全成分</th><td>水、BG、グリセリン、ヒアルロン酸Na、セラミドNP、スクワラン、カミツレ花エキス、キサンタンガム、クエン酸、クエン酸Na、フェノキシエタノール</td></tr>
+        <tr><th>使用の目安</th><td>150mLで約2か月（朝晩の使用）</td></tr>
+        <tr><th>製造国</th><td>日本</td></tr>
+      </table>
+    </div>
+    <div class="faq">
+      <div class="eyebrow">FAQ</div>
+      <h2>よくあるご質問</h2>
+      <details open><summary>敏感肌でも使えますか？</summary><p>肌に合わないときは使用をおやめください。はじめての方は30mLのお試しサイズをおすすめしています。</p></details>
+      <details><summary>定期便はいつでも止められますか？</summary><p>次回のお届け予定日の7日前まで、マイページから休止・解約ができます（見本の設定）。</p></details>
+      <details><summary>開封後はいつまで使えますか？</summary><p>開封後は3か月を目安に使い切ってください。</p></details>
+      <details><summary>ギフト包装はできますか？</summary><p>無料でお包みします。カートの次の画面でお選びください。</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="related">
+  <div class="wrap">
+    <div class="eyebrow">RELATED</div>
+    <h2>一緒に使いたいアイテム</h2>
+    <p class="lead">同じ作りで横に広げられる、ほかの商品ページへの入口です。</p>
+    <div class="rel">
+      <a href="#top"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="80" y="30" width="40" height="18" rx="4" fill="#3b5a4a"/><rect x="70" y="48" width="60" height="84" rx="12" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/><rect x="70" y="74" width="60" height="30" fill="#f4e3cd"/></svg></div><div class="b"><small>乳液</small><h3>モイストミルク 120mL</h3><div class="p">4,180円<span> 税込</span></div></div></a>
+      <a href="#top"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="62" y="64" width="76" height="20" rx="4" fill="#3b5a4a"/><rect x="58" y="84" width="84" height="48" rx="10" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/><rect x="58" y="98" width="84" height="18" fill="#e9f0ea"/></svg></div><div class="b"><small>クリーム</small><h3>モイストクリーム 40g</h3><div class="p">4,950円<span> 税込</span></div></div></a>
+      <a href="#top"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><rect x="92" y="18" width="16" height="30" rx="3" fill="#3b5a4a"/><rect x="78" y="48" width="44" height="86" rx="10" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/><rect x="78" y="76" width="44" height="28" fill="#cfe0d4"/></svg></div><div class="b"><small>美容液</small><h3>モイストセラム 30mL</h3><div class="p">5,720円<span> 税込</span></div></div></a>
+      <a href="#top"><div class="pic"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M80 26h40l8 106H72z" fill="#fdfcf8" stroke="#d9d3c5" stroke-width="2"/><rect x="84" y="14" width="32" height="12" rx="3" fill="#3b5a4a"/><path d="M77 70h46l2 30H75z" fill="#f4e3cd"/></svg></div><div class="b"><small>洗顔料</small><h3>マイルドウォッシュ 100g</h3><div class="p">2,420円<span> 税込</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">MIONELCA（架空）の商品ページ案 ／ 画像はすべて SVG で描いたイラストです。<br>このページは自主制作の見本で、実際の販売は行っていません。</div>
+</footer>
+
+<div class="sticky" aria-label="購入バー">
+  <div class="sp"><span id="sprice">3,960</span>円<small id="ssize">150mL</small></div>
+  <button type="button" class="add" data-add>カートに入れる</button>
+</div>
+
+<script>
+(function(){
+  var stage=document.querySelectorAll('#stage svg'),th=document.querySelectorAll('#thumbs button');
+  th.forEach(function(b,i){b.addEventListener('click',function(){
+    th.forEach(function(x,j){x.setAttribute('aria-pressed',j===i?'true':'false');stage[j].classList.toggle('on',j===i)});
+  })});
+  var price=3960,qty=1,cart=0,size='150mL（約2か月分）';
+  var fmt=function(n){return n.toLocaleString('ja-JP')};
+  var $=function(id){return document.getElementById(id)};
+  function draw(){
+    $('price').textContent=fmt(price);$('sprice').textContent=fmt(price);
+    $('pt').textContent=Math.floor(price/110);
+    $('sizeName').textContent=size;$('ssize').textContent=size.split('（')[0];
+    $('qty').textContent=qty;
+  }
+  document.querySelectorAll('#sizes button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('#sizes button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    price=+b.dataset.p;size=b.dataset.n;draw();
+  })});
+  $('minus').addEventListener('click',function(){if(qty>1){qty--;draw()}});
+  $('plus').addEventListener('click',function(){if(qty<10){qty++;draw()}});
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){
+    var sub=b.dataset.add==='sub',unit=sub?Math.round(price*0.9):price;
+    cart+=qty;$('cartN').textContent=cart;
+    var a=$('added');a.textContent='カートに入れました：'+size+' × '+qty+(sub?'（定期便）':'')+'　小計 '+fmt(unit*qty)+'円（見本のため購入はされません）';
+    a.classList.add('on');
+  })});
+})();
+</script>
+</body>
+</html>
