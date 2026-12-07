@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ハヤテ・クオン（架空）スポンサー募集 LP｜自主制作の見本</title>
+<meta name="description" content="レーシングドライバーのスポンサー募集LPの自主制作見本です。人物名・チーム名・戦績・金額はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--bg:#0b0d12;--panel:#141821;--line:#262c39;--ink:#eef1f6;--muted:#9aa3b5;--red:#e1252f;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 48px);margin-inline:auto}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;font-size:17px;letter-spacing:.12em;font-style:italic}
+.logo svg{flex-shrink:0}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted);letter-spacing:.06em}
+nav a{text-decoration:none}nav a:hover{color:#fff}
+.btn{display:inline-block;white-space:nowrap;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:14px 30px;border:0;cursor:pointer;font-size:14px;letter-spacing:.06em;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);font-family:inherit}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff;clip-path:none}
+.btn.gold{background:var(--gold);color:#16120a}
+.hero{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.hero > svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .copy{position:relative;padding:70px 0}
+.hero .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--gold)}
+.hero h1{font-size:clamp(30px,5.2vw,60px);line-height:1.3;margin:14px 0 18px;font-weight:900;font-style:italic;letter-spacing:.02em}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero p{color:#c9cfdb;max-width:520px;margin:0 0 28px;font-size:15px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);margin-top:-1px}
+.stats div{padding:22px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:28px;font-style:italic;font-weight:900;letter-spacing:.02em}
+.stats span{font-size:12px;color:var(--muted)}
+section{padding:80px 0}
+.eyebrow{color:var(--red);font-weight:800;font-size:12px;letter-spacing:.3em}
+h2{font-size:clamp(23px,3.2vw,34px);margin:8px 0 12px;font-weight:900;line-height:1.45}
+.lead{color:var(--muted);margin:0 0 34px;font-size:14.5px;max-width:640px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.portrait{aspect-ratio:4/5;position:relative;overflow:hidden;background:linear-gradient(160deg,#1c2230,#0e1118)}
+.portrait svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait .cap{position:absolute;left:0;bottom:0;background:var(--red);font-size:12px;font-weight:800;letter-spacing:.12em;padding:6px 16px}
+.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:0 0 20px 22px;font-size:14.5px;color:#cfd5e1}
+.timeline li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;background:var(--bg);border:2px solid var(--red);transform:rotate(45deg)}
+.timeline b{display:block;color:#fff;font-size:13px;letter-spacing:.1em}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.road .step{background:var(--panel);border:1px solid var(--line);padding:26px;position:relative}
+.road .step .n{font-size:40px;font-weight:900;font-style:italic;color:#2c3344;line-height:1}
+.road .step h3{margin:10px 0 6px;font-size:17px}
+.road .step p{margin:0;color:var(--muted);font-size:14px}
+.livery{background:var(--panel);border:1px solid var(--line);padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
+.livery svg{width:100%;height:auto;display:block}
+.livery ul{margin:0;padding-left:1.2em;color:#cfd5e1;font-size:14.5px}
+.livery li{margin-bottom:8px}
+.livery li::marker{color:var(--red)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--panel);border:1px solid var(--line);padding:30px 26px;display:flex;flex-direction:column}
+.plan.top{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.plan .tier{font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--muted)}
+.plan.top .tier{color:var(--gold)}
+.plan .price{font-size:28px;font-weight:900;font-style:italic;margin:8px 0 2px}
+.plan .price small{font-size:13px;font-style:normal;color:var(--muted);font-weight:600}
+.plan ul{margin:14px 0 22px;padding-left:1.1em;font-size:14px;color:#cfd5e1;flex:1}
+.plan li{margin-bottom:6px}
+.fans{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.amount{background:var(--panel);border:1.5px solid var(--line);color:var(--ink);padding:16px 10px;text-align:center;cursor:pointer;font-family:inherit}
+.amount b{display:block;font-size:20px;font-style:italic}
+.amount span{font-size:12px;color:var(--muted)}
+.amount[aria-pressed="true"]{border-color:var(--red);background:#1d1216}
+.checkout{background:var(--panel);border:1px solid var(--line);padding:22px;font-size:14px}
+.checkout .row{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+.checkout .pay{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.checkout .pay span{border:1px solid var(--line);padding:4px 12px;font-size:12px;color:var(--muted)}
+.checkout .note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.paid{background:#10241a;border:1px solid #2c6b48;padding:12px 14px;margin-top:12px;font-size:14px}
+.perks{list-style:none;margin:0;padding:0}
+.perks li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.perks li b{display:block}
+.perks li span{color:var(--muted);font-size:13px}
+.perks .ic{flex-shrink:0;width:38px;height:38px;border:1.5px solid var(--red);display:flex;align-items:center;justify-content:center;font-weight:900;font-style:italic;color:var(--red)}
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.banners figure{margin:0}
+.banners svg{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.banners figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
+.entry{background:var(--panel);border:1px solid var(--line);padding:44px}
+.entry .top{text-align:center;max-width:520px;margin:0 auto 28px}
+form{max-width:520px;margin:0 auto}
+form label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);background:#0e1118;color:var(--ink);font-size:14.5px;margin-bottom:6px;font-family:inherit}
+form textarea{resize:vertical;min-height:90px}
+.err{color:#ff7b82;font-size:12.5px;min-height:1.3em;margin-bottom:8px}
+.ok{background:#10241a;border:1px solid #2c6b48;padding:14px;margin-top:12px;font-size:14px}
+footer{padding:34px 0 50px;color:var(--muted);font-size:12.5px;text-align:center;border-top:1px solid var(--line)}
+@media (max-width:900px){
+  nav ul{display:none}
+  .story,.livery,.fans{grid-template-columns:1fr}
+  .plans,.road,.banners{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  section{padding:56px 0}
+  .entry,.livery{padding:26px}
+  .portrait{max-width:420px}
+}
+@media (max-width:480px){
+  .logo{font-size:14px;letter-spacing:.06em}
+  header.site .btn{padding:10px 16px;font-size:12px}
+  .hero{min-height:500px}
+  .amounts{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .amount b{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空のレーシングドライバー・架空のチーム・架空の金額）</div>
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">
+      <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><path d="M6 0h28l-6 22H0z" fill="#e1252f"/><path d="M12 5h16l-1.6 4H10.4zM9.6 12h12l-1.6 4h-12z" fill="#0b0d12"/></svg>
+      HAYATE KUON
+    </a>
+    <nav><ul><li><a href="#story">STORY</a></li><li><a href="#road">ROADMAP</a></li><li><a href="#corporate">企業スポンサー</a></li><li><a href="#fans">個人サポーター</a></li></ul></nav>
+    <a class="btn" href="#contact">協賛の相談</a>
+  </header>
+</div>
+<main id="top">
+  <div class="hero">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#151a26"/><stop offset="1" stop-color="#07080c"/></linearGradient>
+        <linearGradient id="streak" x1="0" x2="1"><stop offset="0" stop-color="#e1252f" stop-opacity="0"/><stop offset="1" stop-color="#e1252f"/></linearGradient>
+        <linearGradient id="streakW" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+      </defs>
+      <rect width="1200" height="600" fill="url(#sky)"/>
+      <path d="M560 600 L1200 250 L1200 600Z" fill="#10131b"/>
+      <path d="M640 600 L1200 300" stroke="#262c39" stroke-width="2"/>
+      <g opacity=".9">
+        <rect x="520" y="300" width="520" height="3" fill="url(#streak)"/>
+        <rect x="600" y="340" width="440" height="2" fill="url(#streakW)"/>
+        <rect x="480" y="388" width="560" height="4" fill="url(#streak)"/>
+        <rect x="700" y="420" width="360" height="2" fill="url(#streakW)"/>
+        <rect x="560" y="450" width="480" height="2" fill="url(#streak)"/>
+      </g>
+      <!-- フォーミュラカー（自作の線画） -->
+      <g transform="translate(830 300)">
+        <path d="M0 70 L40 52 L150 46 L190 28 L240 30 L262 48 L330 52 L340 74 L20 84Z" fill="#e1252f"/>
+        <path d="M190 28 L214 12 L236 14 L240 30Z" fill="#0b0d12"/>
+        <path d="M300 40 h46 v10 h-46z" fill="#c9a45c"/>
+        <path d="M-12 56 h44 v8 h-44z" fill="#c9a45c"/>
+        <path d="M60 60 L170 56" stroke="#fff" stroke-width="3"/>
+        <circle cx="70" cy="86" r="22" fill="#05060a" stroke="#3a4152" stroke-width="4"/>
+        <circle cx="282" cy="86" r="24" fill="#05060a" stroke="#3a4152" stroke-width="4"/>
+      </g>
+    </svg>
+    <div class="wrap copy">
+      <span class="kicker">SPONSORSHIP 2027 ／ 架空のドライバー</span>
+      <h1>世界のグリッドへ。<br><em>その一歩</em>を、一緒に。</h1>
+      <p>21歳のレーシングドライバー、ハヤテ・クオン（架空）。国内フォーミュラから欧州選手権への挑戦に向け、共に走る企業スポンサーと個人サポーターを募集しています。</p>
+      <div class="actions"><a class="btn" href="#corporate">企業スポンサーの方へ</a><a class="btn ghost" href="#fans">個人で応援する</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>12</b><span>国内シリーズ参戦数（架空）</span></div>
+      <div><b>4</b><span>表彰台（架空）</span></div>
+      <div><b>2027</b><span>欧州選手権へ挑戦</span></div>
+      <div><b>3,200</b><span>応援者数（架空）</span></div>
+    </div>
+  </div>
+
+  <section id="story">
+    <div class="wrap story">
+      <div class="portrait">
+        <svg viewBox="0 0 400 500" aria-hidden="true">
+          <rect width="400" height="500" fill="#121722"/>
+          <path d="M0 360 L400 260 L400 500 L0 500Z" fill="#1a2030"/>
+          <path d="M120 500 C120 390 150 340 200 340 C250 340 280 390 280 500Z" fill="#e1252f"/>
+          <path d="M175 345 h50 v30 h-50z" fill="#0b0d12"/>
+          <ellipse cx="200" cy="250" rx="78" ry="86" fill="#f2f4f8"/>
+          <path d="M126 240 h148 v38 c0 6-4 10-10 10 h-128 c-6 0-10-4-10-10z" fill="#0b0d12"/>
+          <path d="M138 250 h124 v18 h-124z" fill="#2f3a52"/>
+          <path d="M130 200 C150 170 250 170 270 200" stroke="#e1252f" stroke-width="12" fill="none"/>
+          <path d="M150 312 L250 312" stroke="#c9a45c" stroke-width="6"/>
+        </svg>
+        <span class="cap">HAYATE KUON #27（架空）</span>
+      </div>
+      <div>
+        <div class="eyebrow">STORY</div>
+        <h2>カートで始まった夢を、<br>世界の舞台へ。</h2>
+        <p class="lead">8歳で初めて乗ったレンタルカート。そこから13年、走り続けてきました。次の目標は、欧州のフォーミュラ選手権でのフル参戦です。</p>
+        <ol class="timeline">
+          <li><b>2014</b>地元のカート場でレースを始める</li>
+          <li><b>2020</b>全国カート選手権で年間3位（架空）</li>
+          <li><b>2023</b>国内フォーミュラにデビュー</li>
+          <li><b>2026</b>シリーズ4度の表彰台（架空）</li>
+          <li><b>2027</b>欧州選手権へのフル参戦を目指す</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="road" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">ROADMAP</div>
+      <h2>世界への3ステップ</h2>
+      <p class="lead">ご支援は、参戦費・テスト走行・トレーニングに使い、使いみちはシーズンごとに報告します。</p>
+      <div class="road">
+        <div class="step"><div class="n">01</div><h3>冬のテスト走行</h3><p>欧州のサーキットでテストに参加し、車両とコースに慣れる。</p></div>
+        <div class="step"><div class="n">02</div><h3>シーズン参戦</h3><p>年間全戦に出場し、ポイント獲得と表彰台を目指す。</p></div>
+        <div class="step"><div class="n">03</div><h3>上位カテゴリーへ</h3><p>結果をもとに、さらに上のシリーズへのステップアップを狙う。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="corporate" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">CORPORATE SPONSOR</div>
+      <h2>企業スポンサーの方へ</h2>
+      <p class="lead">マシン・レーシングスーツ・SNSでの露出に加え、社内イベントへの登壇など、貴社の目的に合わせた形をご提案します。</p>
+      <div class="livery">
+        <svg viewBox="0 0 560 220" role="img" aria-label="ロゴの掲載位置の図">
+          <rect width="560" height="220" fill="#0e1118"/>
+          <g transform="translate(40 60)">
+            <path d="M0 90 L60 66 L210 58 L262 30 L330 32 L360 56 L450 62 L466 92 L30 106Z" fill="#e1252f"/>
+            <path d="M262 30 L292 10 L322 12 L330 32Z" fill="#0b0d12"/>
+            <path d="M410 48 h64 v12 h-64z" fill="#c9a45c"/>
+            <circle cx="96" cy="108" r="28" fill="#05060a" stroke="#3a4152" stroke-width="5"/>
+            <circle cx="384" cy="108" r="30" fill="#05060a" stroke="#3a4152" stroke-width="5"/>
+            <rect x="140" y="66" width="96" height="22" fill="none" stroke="#fff" stroke-dasharray="5 4"/>
+            <text x="188" y="82" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">A</text>
+            <rect x="412" y="34" width="60" height="12" fill="none" stroke="#fff" stroke-dasharray="4 3"/>
+            <text x="442" y="28" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">B</text>
+            <rect x="290" y="50" width="56" height="18" fill="none" stroke="#fff" stroke-dasharray="4 3"/>
+            <text x="318" y="64" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">C</text>
+          </g>
+          <text x="20" y="28" fill="#9aa3b5" font-size="12">ロゴ掲載位置（イメージ）</text>
+        </svg>
+        <ul>
+          <li><b>A：サイドポンツーン</b>　中継・写真で最も映る位置</li>
+          <li><b>B：リアウイング</b>　追走カメラ・SNS動画で目立つ位置</li>
+          <li><b>C：エンジンカバー</b>　ピット・表彰台の写真で映る位置</li>
+          <li>ほかにレーシングスーツ・ヘルメット・チームウェアにも掲載できます</li>
+        </ul>
+      </div>
+      <div class="plans" style="margin-top:22px">
+        <div class="plan top">
+          <div class="tier">TITLE PARTNER</div>
+          <div class="price">要相談<small>（1社限定）</small></div>
+          <ul><li>マシン A・B・C 全面とチーム名への社名掲載</li><li>スーツ・ヘルメットの正面に掲載</li><li>社内イベント・展示会への登壇</li><li>シーズン報告会へのご招待</li></ul>
+          <a class="btn gold" href="#contact">相談する</a>
+        </div>
+        <div class="plan">
+          <div class="tier">OFFICIAL SPONSOR</div>
+          <div class="price">¥3,000,000<small>／年（架空）</small></div>
+          <ul><li>マシン A または B にロゴ掲載</li><li>スーツの袖にロゴ掲載</li><li>SNSでの紹介投稿（年4回）</li><li>サーキット観戦へのご招待</li></ul>
+          <a class="btn" href="#contact">相談する</a>
+        </div>
+        <div class="plan">
+          <div class="tier">SUPPORTING</div>
+          <div class="price">¥500,000<small>／年（架空）</small></div>
+          <ul><li>マシン C またはチームウェアに掲載</li><li>公式サイトにロゴとリンク掲載</li><li>シーズン報告書のお届け</li></ul>
+          <a class="btn" href="#contact">相談する</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fans" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">PERSONAL SUPPORTER</div>
+      <h2>個人で応援する</h2>
+      <p class="lead">月500円から、ひとりのファンとして挑戦を支えられます。金額を選ぶと、お支払いの確認画面（見本）が表示されます。</p>
+      <div class="fans">
+        <div>
+          <div class="amounts" id="amounts">
+            <button type="button" class="amount" data-v="500" data-n="ブロンズ" aria-pressed="false"><b>¥500</b><span>月額・ブロンズ</span></button>
+            <button type="button" class="amount" data-v="3000" data-n="シルバー" aria-pressed="true"><b>¥3,000</b><span>月額・シルバー</span></button>
+            <button type="button" class="amount" data-v="10000" data-n="ゴールド" aria-pressed="false"><b>¥10,000</b><span>月額・ゴールド</span></button>
+          </div>
+          <div class="checkout">
+            <div class="row"><span>プラン</span><b id="coPlan">シルバー</b></div>
+            <div class="row"><span>月額（税込）</span><b id="coPrice">¥3,000</b></div>
+            <div class="pay"><span>クレジットカード</span><span>Apple Pay</span><span>Google Pay</span></div>
+            <button type="button" class="btn" id="payBtn" style="width:100%">見本の決済に進む</button>
+            <div class="paid" id="paid" hidden></div>
+            <p class="note">※実際の公開時は、決済サービス（Stripe など）の画面へ移ります。この見本では決済は行われません。</p>
+          </div>
+        </div>
+        <ul class="perks">
+          <li><span class="ic">B</span><div><b>ブロンズ</b><span>サポーター限定のレース後レポート</span></div></li>
+          <li><span class="ic">S</span><div><b>シルバー</b><span>上記に加え、マシンに名前を掲載（架空の特典）</span></div></li>
+          <li><span class="ic">G</span><div><b>ゴールド</b><span>上記に加え、年1回のオンライン報告会にご招待</span></div></li>
+          <li><span class="ic">+</span><div><b>いつでも解約できます</b><span>マイページから手続きできる想定です</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="banners" style="padding-top:0">
+    <div class="wrap">
+      <div class="eyebrow">AD BANNERS</div>
+      <h2>広告バナー（見本 3点）</h2>
+      <p class="lead">同じ世界観で、Instagram の正方形・ストーリーズ用・横長の3種類を作った例です。</p>
+      <div class="banners">
+        <figure>
+          <svg viewBox="0 0 300 300" role="img" aria-label="正方形バナー">
+            <rect width="300" height="300" fill="#0b0d12"/>
+            <path d="M0 230 L300 140 L300 300 L0 300Z" fill="#e1252f"/>
+            <rect x="40" y="200" width="220" height="3" fill="#fff" opacity=".5"/>
+            <text x="24" y="60" fill="#c9a45c" font-size="13" font-weight="800" letter-spacing="3">SPONSORSHIP 2027</text>
+            <text x="24" y="104" fill="#fff" font-size="30" font-weight="900" font-style="italic">世界のグリッドへ。</text>
+            <text x="24" y="140" fill="#9aa3b5" font-size="13">ハヤテ・クオン（架空）</text>
+            <rect x="24" y="246" width="120" height="32" fill="#fff"/>
+            <text x="84" y="267" fill="#0b0d12" font-size="13" font-weight="800" text-anchor="middle">応援する</text>
+          </svg>
+          <figcaption>Instagram 投稿用（1080×1080 想定）</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" role="img" aria-label="ストーリーズ用バナー">
+            <rect width="300" height="300" fill="#121722"/>
+            <rect x="90" y="0" width="120" height="300" fill="#0b0d12" stroke="#262c39"/>
+            <path d="M90 190 L210 150 L210 300 L90 300Z" fill="#e1252f"/>
+            <text x="150" y="50" fill="#c9a45c" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="2">#27 HAYATE</text>
+            <text x="150" y="88" fill="#fff" font-size="15" font-weight="900" text-anchor="middle" font-style="italic">月500円から</text>
+            <text x="150" y="110" fill="#fff" font-size="15" font-weight="900" text-anchor="middle" font-style="italic">一緒に走ろう</text>
+            <rect x="110" y="254" width="80" height="24" fill="#fff"/>
+            <text x="150" y="270" fill="#0b0d12" font-size="10" font-weight="800" text-anchor="middle">上にスワイプ</text>
+          </svg>
+          <figcaption>ストーリーズ用（1080×1920 想定）</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 300 300" role="img" aria-label="横長バナー">
+            <rect width="300" height="300" fill="#121722"/>
+            <rect x="0" y="92" width="300" height="116" fill="#0b0d12" stroke="#262c39"/>
+            <path d="M170 208 L300 120 L300 208Z" fill="#e1252f"/>
+            <text x="16" y="124" fill="#c9a45c" font-size="10" font-weight="800" letter-spacing="2">FOR COMPANIES</text>
+            <text x="16" y="152" fill="#fff" font-size="18" font-weight="900" font-style="italic">貴社のロゴを世界へ</text>
+            <text x="16" y="174" fill="#9aa3b5" font-size="10">企業スポンサー募集（架空）</text>
+            <rect x="16" y="182" width="74" height="18" fill="#fff"/>
+            <text x="53" y="195" fill="#0b0d12" font-size="9" font-weight="800" text-anchor="middle">詳しく見る</text>
+          </svg>
+          <figcaption>横長・Web広告用（1200×628 想定）</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="entry">
+        <div class="top">
+          <div class="eyebrow">CONTACT</div>
+          <h2>協賛のご相談（見本）</h2>
+          <p class="lead" style="margin:0 auto">実際の送信は行われません。入力内容の確認表示のみご覧いただけます。</p>
+        </div>
+        <form id="entryForm" novalidate>
+          <label for="name">会社名・ご担当者名</label>
+          <input id="name" name="name" type="text" placeholder="〇〇株式会社 ご担当者名">
+          <div class="err" id="errName"></div>
+          <label for="mail">メールアドレス</label>
+          <input id="mail" name="mail" type="email" autocomplete="off" placeholder="example@example.com">
+          <div class="err" id="errMail"></div>
+          <label for="kind">ご検討中のプラン</label>
+          <select id="kind" name="kind">
+            <option value="">選択してください</option>
+            <option>タイトルパートナー</option>
+            <option>オフィシャルスポンサー</option>
+            <option>サポーティングスポンサー</option>
+            <option>まだ決めていない・相談したい</option>
+          </select>
+          <div class="err" id="errKind"></div>
+          <label for="msg">ご相談内容</label>
+          <textarea id="msg" name="msg" placeholder="協賛の目的やご予算など、お気軽にご記入ください"></textarea>
+          <button class="btn" type="submit" style="width:100%;margin-top:6px">見本フォームを送信</button>
+          <div class="ok" id="ok" hidden>送信内容を確認しました（見本のため実際には送信されません）。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">※このページは自主制作の見本です。ドライバー名・チーム名・戦績・金額・特典はすべて架空であり、実在の方・団体とは関係ありません。</div></footer>
+<script>
+(function(){
+  var btns = document.querySelectorAll('#amounts .amount');
+  var plan = document.getElementById('coPlan'), price = document.getElementById('coPrice'), paid = document.getElementById('paid');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      plan.textContent = b.dataset.n;
+      price.textContent = '¥' + Number(b.dataset.v).toLocaleString('ja-JP');
+      paid.hidden = true;
+    });
+  });
+  document.getElementById('payBtn').addEventListener('click', function(){
+    paid.textContent = plan.textContent + '（' + price.textContent + '／月）で決済画面へ進む想定です。見本のため決済は行われません。';
+    paid.hidden = false;
+  });
+  document.getElementById('entryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    var name = document.getElementById('name').value.trim();
+    var mail = document.getElementById('mail').value.trim();
+    var kind = document.getElementById('kind').value;
+    var errName = document.getElementById('errName'), errMail = document.getElementById('errMail'), errKind = document.getElementById('errKind');
+    errName.textContent = ''; errMail.textContent = ''; errKind.textContent = '';
+    if(!name){ errName.textContent = '会社名・ご担当者名を入力してください。'; ok = false; }
+    if(!mail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ errMail.textContent = 'メールアドレスを正しい形式で入力してください。'; ok = false; }
+    if(!kind){ errKind.textContent = 'ご検討中のプランを選択してください。'; ok = false; }
+    document.getElementById('ok').hidden = !ok;
+  });
+})();
+</script>
+</body>
+</html>
