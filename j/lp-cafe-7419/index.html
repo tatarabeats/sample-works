@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>珈琲と焼菓子 ミロネ（架空）冬の限定メニュー｜LP 自主制作の見本</title>
+<meta name="description" content="小さなカフェの冬の限定メニュー紹介ランディングページの自主制作見本です。店名・メニュー・価格・住所はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --bg:#f8f4ee;
+  --surface:#fffdf9;
+  --sand:#efe7dc;
+  --ink:#362922;
+  --muted:#78685d;
+  --accent:#9c5a3c;
+  --accent-d:#7b432a;
+  --pine:#556657;
+  --line:#e5dad0;
+  --gold:#c89f6d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.9 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  letter-spacing:.03em;
+}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",Georgia,serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1040px,100% - 40px);margin-inline:auto}
+
+header.site{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;white-space:nowrap}
+.logo strong{display:block;font-size:19px;font-weight:600;letter-spacing:.14em}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:.26em;line-height:1.2}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+.btn{
+  display:inline-block;
+  white-space:nowrap;
+  background:var(--accent);
+  color:#fff;
+  text-decoration:none;
+  padding:11px 24px;
+  border-radius:999px;
+  border:1px solid var(--accent);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:.06em;
+  cursor:pointer;
+}
+.btn:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--sand);border-color:var(--ink)}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:44px;
+  align-items:center;
+  padding:52px 0 72px;
+}
+.season-tag{
+  display:inline-block;
+  background:var(--sand);
+  color:var(--accent-d);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px 16px;
+  font-size:12px;
+  letter-spacing:.14em;
+  margin-bottom:16px;
+}
+.hero h1{
+  font-size:clamp(26px,3.8vw,42px);
+  line-height:1.48;
+  font-weight:500;
+  margin:0 0 18px;
+  letter-spacing:.06em;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.hero .lead{
+  color:var(--muted);
+  font-size:15px;
+  margin:0 0 28px;
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.meta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:26px;
+}
+.meta-pill{
+  font-size:12px;
+  color:var(--muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 13px;
+}
+.hero-art{
+  background:linear-gradient(155deg,#3d2b22 0%,#5b3f30 58%,#7d5944 100%);
+  border-radius:26px;
+  padding:18px;
+  box-shadow:0 22px 48px rgba(54,41,34,.14);
+}
+.hero-art svg{width:100%;height:auto;border-radius:18px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{text-align:center;margin-bottom:42px}
+.eyebrow{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.32em;
+  color:var(--accent);
+  margin:0 0 8px;
+}
+.sec-head h2{
+  font-size:clamp(22px,2.8vw,30px);
+  font-weight:500;
+  margin:0 0 10px;
+  letter-spacing:.06em;
+}
+.sec-head p.sub{
+  margin:0 auto;
+  max-width:560px;
+  font-size:14px;
+  color:var(--muted);
+}
+
+.winter-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+}
+.item-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:168px 1fr;
+}
+.item-ill{
+  background:var(--sand);
+  display:grid;
+  place-items:center;
+  padding:18px;
+}
+.item-ill svg{width:128px;height:128px}
+.item-body{padding:22px 22px 20px}
+.item-tag{
+  display:inline-block;
+  font-size:11px;
+  color:var(--pine);
+  background:#edf1ed;
+  border-radius:999px;
+  padding:2px 10px;
+  margin-bottom:8px;
+}
+.item-body h3{
+  font-size:17px;
+  font-weight:600;
+  margin:0 0 6px;
+  line-height:1.45;
+}
+.item-body p{
+  font-size:13.5px;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+.item-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:10px;
+  border-top:1px dashed var(--line);
+  padding-top:10px;
+}
+.price{font-size:16px;font-weight:700;color:var(--accent-d);white-space:nowrap}
+.item-note{font-size:12px;color:var(--muted)}
+
+.set-band{
+  margin-top:28px;
+  background:var(--ink);
+  color:#f7f1e8;
+  border-radius:22px;
+  padding:28px 32px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:24px;
+  align-items:center;
+}
+.set-band h3{margin:0 0 8px;font-size:20px;font-weight:500;letter-spacing:.05em}
+.set-band p{margin:0;font-size:14px;color:#dfd4c8}
+.set-price-box{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:16px;
+  padding:18px 20px;
+  text-align:center;
+}
+.set-price-box .label{font-size:12px;color:#e4c5a0;letter-spacing:.14em}
+.set-price-box .val{font-size:24px;font-weight:700;margin:4px 0}
+.set-price-box .small{font-size:12px;color:#d6c9bc}
+
+.story-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.story-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:28px 24px;
+}
+.story-card svg{width:46px;height:46px;margin-bottom:14px}
+.story-card h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.story-card p{font-size:14px;color:var(--muted);margin:0}
+
+.access-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:start;
+}
+table.shop{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  font-size:14px;
+}
+table.shop th,table.shop td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  vertical-align:top;
+}
+table.shop tr:last-child th,table.shop tr:last-child td{border-bottom:0}
+table.shop th{width:7.5em;color:var(--muted);font-weight:500;white-space:nowrap}
+.map-box{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+}
+.map-box svg{width:100%;height:auto;border-radius:12px}
+
+.reserve-wrap{
+  background:var(--sand);
+  border-radius:28px;
+  padding:42px;
+  display:grid;
+  grid-template-columns:.92fr 1.08fr;
+  gap:34px;
+  align-items:start;
+}
+.reserve-info h2{font-size:clamp(21px,2.5vw,27px);font-weight:500;margin:6px 0 12px}
+.reserve-info p{font-size:14px;color:var(--muted);margin:0 0 16px}
+.reserve-info ul{margin:0;padding-left:1.2em;font-size:13.5px;color:var(--muted)}
+.reserve-info li{margin-bottom:6px}
+
+form{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+label:first-of-type{margin-top:0}
+input,select{
+  width:100%;
+  padding:11px 14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--bg);
+  color:var(--ink);
+  font:inherit;
+}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.err{color:#b33a3a;font-size:12px;min-height:1.1em;margin-top:3px}
+.ok{
+  margin-top:14px;
+  background:#edf3ed;
+  border:1px solid #c4d5c4;
+  color:#344e36;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13.5px;
+}
+
+footer{
+  padding:34px 0 52px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  header.site{padding:14px 0}
+  .logo strong{font-size:16px}
+  .btn{padding:10px 18px;font-size:13px}
+  .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 52px}
+  .hero h1{font-size:clamp(24px,6.8vw,34px)}
+  section{padding:52px 0}
+  .winter-grid,.story-grid,.access-grid,.set-band,.reserve-wrap{grid-template-columns:1fr}
+  .item-card{grid-template-columns:1fr}
+  .item-ill{padding:20px}
+  .set-band{padding:24px 20px}
+  .reserve-wrap{padding:24px 18px;border-radius:22px}
+  form{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空のカフェ・架空のデータ。実在の店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap" id="top">
+  <header class="site">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="16" fill="#efe7dc" stroke="#d9cbbd"/>
+        <path d="M10 15h11v6a5.5 5.5 0 0 1-11 0v-6z" fill="#9c5a3c"/>
+        <path d="M21 16.5h2a2.5 2.5 0 0 1 0 5h-2" fill="none" stroke="#9c5a3c" stroke-width="2"/>
+        <path d="M13 12c0-1.6 1.5-2.2 1.5-3.8M17.5 12c0-1.6 1.5-2.2 1.5-3.8" fill="none" stroke="#78685d" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>
+        <strong class="serif">ミロネ</strong>
+        <small>CAFÉ MIRONE</small>
+      </span>
+    </a>
+    <nav aria-label="ページ内">
+      <ul>
+        <li><a href="#winter">冬の限定メニュー</a></li>
+        <li><a href="#story">お店のこだわり</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#reserve">お席のご予約</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="season-tag">WINTER LIMITED｜12月〜2月</span>
+        <h1 class="serif">寒い午後に、<br>湯気と甘い香りの<wbr>小さなひと休みを。</h1>
+        <p class="lead">路地裏の小さな珈琲店「ミロネ（架空）」の冬限定メニュー。自家焙煎の深煎りエスプレッソに季節のスパイスや林檎を合わせた、心までほどける4品をご用意しました。</p>
+        <div class="actions">
+          <a class="btn" href="#winter">冬のメニューを見る</a>
+          <a class="btn ghost" href="#reserve">取り置き・席予約</a>
+        </div>
+        <div class="meta-row">
+          <span class="meta-pill">12月1日〜2月末まで</span>
+          <span class="meta-pill">毎日 14:00 焼き上がり</span>
+          <span class="meta-pill">テイクアウト対応</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 420" role="img">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="46%" r="60%">
+              <stop offset="0%" stop-color="#a67454" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#35241c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="cup" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#fbf7f0"/>
+              <stop offset="100%" stop-color="#e4d8ca"/>
+            </linearGradient>
+            <linearGradient id="wood" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0%" stop-color="#8b5a3c"/>
+              <stop offset="50%" stop-color="#a8704d"/>
+              <stop offset="100%" stop-color="#7c4e33"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="420" fill="#3b2920"/>
+          <rect width="520" height="420" fill="url(#glow)"/>
+          <!-- やわらかな雪粒 -->
+          <g fill="#f7efe4" opacity=".45">
+            <circle cx="74" cy="64" r="3"/><circle cx="136" cy="42" r="2"/>
+            <circle cx="430" cy="58" r="3.5"/><circle cx="468" cy="112" r="2"/>
+            <circle cx="92" cy="148" r="2.2"/><circle cx="388" cy="96" r="2"/>
+          </g>
+          <!-- テーブルとコースター -->
+          <rect x="0" y="316" width="520" height="104" fill="#2c1e17"/>
+          <ellipse cx="215" cy="326" rx="112" ry="20" fill="url(#wood)"/>
+          <ellipse cx="382" cy="336" rx="84" ry="15" fill="#e8dfd3"/>
+          <!-- 湯気 -->
+          <g fill="none" stroke="#f5ece0" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M182 146c-14-24 14-38 0-62"/>
+            <path d="M215 136c-14-24 14-38 0-62"/>
+            <path d="M248 148c-12-22 14-36 0-58"/>
+          </g>
+          <!-- ホットラテのカップ -->
+          <path d="M292 214h24c16 0 26 11 26 26s-10 26-26 26h-20" fill="none" stroke="#eee4d7" stroke-width="14" stroke-linecap="round"/>
+          <path d="M132 184h166l-14 102c-4 24-22 38-69 38s-65-14-69-38z" fill="url(#cup)"/>
+          <ellipse cx="215" cy="184" rx="83" ry="18" fill="#efe6da"/>
+          <ellipse cx="215" cy="186" rx="71" ry="13" fill="#c7976b"/>
+          <!-- ラテアート -->
+          <path d="M215 178c-10-4-20 4-10 11 6 4 10 6 10 6s4-2 10-6c10-7 0-15-10-11z" fill="#fbf6ee" opacity=".9"/>
+          <!-- シナモンスティック -->
+          <rect x="242" y="148" width="12" height="50" rx="5" transform="rotate(24 248 173)" fill="#8a4d2c"/>
+          <!-- 焼き林檎タルト -->
+          <path d="M326 312l24-38h64l24 38z" fill="#d9a566"/>
+          <path d="M322 312h120l-6 18H328z" fill="#b97b42"/>
+          <ellipse cx="382" cy="274" rx="34" ry="11" fill="#e8be82"/>
+          <circle cx="382" cy="264" r="10" fill="#fbf5ec"/>
+          <path d="M384 252c6-6 14-4 14 2-6 4-11 3-14-2z" fill="#6d8267"/>
+          <text x="260" y="388" text-anchor="middle" font-size="13" fill="#d8c8b8" letter-spacing="4" font-family="Georgia,serif">WINTER MENU 2026–2027</text>
+        </svg>
+      </div>
+    </div>
+
+    <section id="winter">
+      <div class="sec-head">
+        <p class="eyebrow">WINTER LIMITED MENU</p>
+        <h2 class="serif">この冬だけの、あたたかな4品</h2>
+        <p class="sub">スパイスのやさしい香りと、焼き立ての甘さを小さな一杯・一皿に閉じ込めました。イートインでもテイクアウトでも楽しめます。</p>
+      </div>
+
+      <div class="winter-grid">
+        <article class="item-card">
+          <div class="item-ill" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="#f7efe5"/>
+              <path d="M36 46h42l-4 34c-1 8-8 14-17 14s-16-6-17-14z" fill="#fffdf9" stroke="#d5c6b7" stroke-width="2"/>
+              <path d="M78 54h8a8 8 0 0 1 0 16h-9" fill="none" stroke="#d5c6b7" stroke-width="4"/>
+              <ellipse cx="57" cy="46" rx="21" ry="6" fill="#c79567"/>
+              <path d="M51 36c-3-6 4-9 1-14M61 36c-3-6 4-9 1-14" fill="none" stroke="#9c5a3c" stroke-width="2" stroke-linecap="round"/>
+              <rect x="65" y="32" width="5" height="18" rx="2.5" transform="rotate(20 67 41)" fill="#8a4d2c"/>
+            </svg>
+          </div>
+          <div class="item-body">
+            <span class="item-tag">HOT DRINK</span>
+            <h3 class="serif">焦がしキャラメルとシナモンの冬ラテ</h3>
+            <p>ほろ苦い自家製キャラメルソースと深煎りエスプレッソ。仕上げにシナモンをひと振りしました。</p>
+            <div class="item-foot">
+              <span class="price">¥640</span>
+              <span class="item-note">HOTのみ / 豆乳変更可</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="item-ill" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="#f7efe5"/>
+              <rect x="40" y="36" width="40" height="54" rx="10" fill="#fffdf9" stroke="#d5c6b7" stroke-width="2"/>
+              <rect x="43" y="54" width="34" height="33" rx="6" fill="#5e3a28"/>
+              <path d="M44 54c4-7 12-7 16 0 4-7 12-7 16 0z" fill="#fbf4ea"/>
+              <circle cx="54" cy="48" r="3" fill="#c89f6d"/><circle cx="65" cy="49" r="2.5" fill="#9c5a3c"/>
+            </svg>
+          </div>
+          <div class="item-body">
+            <span class="item-tag">HOT DRINK</span>
+            <h3 class="serif">ビターカカオとオレンジのホットショコラ</h3>
+            <p>カカオ70%の濃厚な口あたりに、自家製オレンジピールの爽やかな香りを添えた冬定番の一杯。</p>
+            <div class="item-foot">
+              <span class="price">¥680</span>
+              <span class="item-note">HOTのみ / ホイップ付</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="item-ill" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="#f7efe5"/>
+              <ellipse cx="60" cy="84" rx="36" ry="8" fill="#e5d9cc"/>
+              <path d="M32 78l10-22h36l10 22z" fill="#d9a466"/>
+              <path d="M30 78h60l-4 9H34z" fill="#b4743b"/>
+              <ellipse cx="60" cy="56" rx="18" ry="6" fill="#e7be83"/>
+              <circle cx="60" cy="50" r="6" fill="#fffaf3"/>
+              <path d="M62 43c4-4 9-3 9 2-4 2-7 1-9-2z" fill="#556657"/>
+            </svg>
+          </div>
+          <div class="item-body">
+            <span class="item-tag">SWEETS</span>
+            <h3 class="serif">紅玉りんごのあたたかクランブルタルト</h3>
+            <p>バター香るさくさく生地に、甘酸っぱく煮詰めた林檎を重ねました。ご注文後に温めてお出しします。</p>
+            <div class="item-foot">
+              <span class="price">¥580</span>
+              <span class="item-note">14:00より提供</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="item-card">
+          <div class="item-ill" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="#f7efe5"/>
+              <ellipse cx="60" cy="86" rx="34" ry="8" fill="#e5d9cc"/>
+              <path d="M36 80c0-18 10-32 24-32s24 14 24 32z" fill="#704a34"/>
+              <path d="M40 60c6-7 13-11 20-11s14 4 20 11c-6 3-13 5-20 5s-14-2-20-5z" fill="#fbf5ec"/>
+              <circle cx="52" cy="54" r="2.2" fill="#c89f6d"/><circle cx="67" cy="55" r="2.2" fill="#c89f6d"/>
+            </svg>
+          </div>
+          <div class="item-body">
+            <span class="item-tag">SWEETS</span>
+            <h3 class="serif">ほうじ茶と栗のしっとりパウンド</h3>
+            <p>香ばしい焙じ茶を練り込んだ生地に、やわらかな渋皮栗を包みました。手土産にも人気です。</p>
+            <div class="item-foot">
+              <span class="price">¥460</span>
+              <span class="item-note">テイクアウト可</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="set-band">
+        <div>
+          <p class="eyebrow" style="color:#e4c5a0">WINTER PAIR SET</p>
+          <h3 class="serif">冬の午後セット（お好きな冬ドリンク＋焼菓子1品）</h3>
+          <p>限定ドリンクと焼菓子を一緒にご注文いただくと、単品より120円お得にお楽しみいただけます。読書や仕事帰りのひと息にどうぞ。</p>
+        </div>
+        <div class="set-price-box">
+          <div class="label">SET PRICE</div>
+          <div class="val">¥980〜</div>
+          <div class="small">税込・架空の価格表記</div>
+        </div>
+      </div>
+      <p class="sample-note">※メニュー内容・提供期間・価格はすべて見本用の架空データです。</p>
+    </section>
+
+    <section id="story">
+      <div class="sec-head">
+        <p class="eyebrow">OUR COMMITMENT</p>
+        <h2 class="serif">小さなカフェだからこそ、丁寧に。</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-card">
+          <svg viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#efe7dc"/>
+            <ellipse cx="23" cy="23" rx="9" ry="12" transform="rotate(-24 23 23)" fill="#7b432a"/>
+            <path d="M18 14c4 6 4 12 10 18" stroke="#f8f4ee" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3>少量ずつの自家焙煎</h3>
+          <p>冬はミルクやスパイスに負けないコクを引き出すため、週に2回、小さな焙煎機でじっくり焼き上げています。</p>
+        </div>
+        <div class="story-card">
+          <svg viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#efe7dc"/>
+            <path d="M12 28h22l-3 7H15z" fill="#c89f6d"/>
+            <path d="M14 28c0-6 4-10 9-10s9 4 9 10" fill="#9c5a3c"/>
+            <path d="M23 12v4M17 14l2 3M29 14l-2 3" stroke="#78685d" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3>毎朝お店で焼くお菓子</h3>
+          <p>保存料は使わず、季節の果物やきび砂糖でやさしい甘さに仕上げます。お持ち帰り用の小箱もご用意しています。</p>
+        </div>
+        <div class="story-card">
+          <svg viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#efe7dc"/>
+            <rect x="13" y="14" width="20" height="18" rx="3" fill="none" stroke="#556657" stroke-width="2.2"/>
+            <path d="M23 14v18M13 23h20" stroke="#556657" stroke-width="1.6"/>
+          </svg>
+          <h3>ひとりでも落ち着く10席</h3>
+          <p>やわらかな電球色の照明と、木のカウンター6席・テーブル2卓。静かに本を読んだり、考え事をしたりできます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="access">
+      <div class="sec-head">
+        <p class="eyebrow">SHOP INFORMATION</p>
+        <h2 class="serif">店舗案内・アクセス</h2>
+      </div>
+      <div class="access-grid">
+        <table class="shop">
+          <tr><th>店名</th><td>珈琲と焼菓子 ミロネ（架空）</td></tr>
+          <tr><th>所在地</th><td>架空県あかり市もみの木町 1-4-8 1F（架空）</td></tr>
+          <tr><th>アクセス</th><td>あかり駅 西口から徒歩5分</td></tr>
+          <tr><th>営業時間</th><td>11:00〜19:00（L.O. 18:30）</td></tr>
+          <tr><th>定休日</th><td>火曜日・第2水曜日</td></tr>
+          <tr><th>席数</th><td>全10席（カウンター6席・2名掛けテーブル2卓）</td></tr>
+        </table>
+        <div class="map-box" aria-label="店舗周辺の案内図（見本用イラスト）">
+          <svg viewBox="0 0 420 260" aria-hidden="true">
+            <rect width="420" height="260" fill="#f4ede3"/>
+            <path d="M0 170h420M135 0v260M300 0v260" stroke="#fffdf9" stroke-width="18"/>
+            <path d="M0 78h420" stroke="#fffdf9" stroke-width="10"/>
+            <rect x="26" y="188" width="90" height="50" rx="8" fill="#dfe5dc"/>
+            <text x="71" y="218" text-anchor="middle" font-size="13" fill="#4f5f50">あかり駅</text>
+            <path d="M116 212 C168 212 198 184 212 140" fill="none" stroke="#9c5a3c" stroke-width="3" stroke-dasharray="6 6"/>
+            <circle cx="222" cy="116" r="16" fill="#9c5a3c"/>
+            <circle cx="222" cy="116" r="5" fill="#fffdf9"/>
+            <rect x="246" y="96" width="128" height="38" rx="8" fill="#fffdf9" stroke="#e5dad0"/>
+            <text x="310" y="120" text-anchor="middle" font-size="13" fill="#362922">ミロネ（架空）</text>
+            <text x="316" y="242" font-size="11" fill="#78685d">西口より徒歩5分・見本図</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve" style="border-top:0;padding-top:20px">
+      <div class="reserve-wrap">
+        <div class="reserve-info">
+          <p class="eyebrow">RESERVATION &amp; TAKEOUT</p>
+          <h2 class="serif">お席のご予約・<br>焼菓子のお取り置き</h2>
+          <p>冬の限定タルトやパウンドケーキは数に限りがあるため、事前の取り置きも承っています。お気軽にお問い合わせください。</p>
+          <ul>
+            <li>当日分のお取り置きは11:00まで受付（想定）</li>
+            <li>1名様でのカウンター予約も歓迎です</li>
+            <li>見本フォームのため実際の送信は行われません</li>
+          </ul>
+        </div>
+        <form id="cafeForm" novalidate>
+          <label for="name">お名前</label>
+          <input id="name" name="name" type="text" placeholder="例）見本 太郎" autocomplete="off">
+          <div class="err" id="errName"></div>
+
+          <label for="t">電話番号</label>
+          <input id="t" name="tel" inputmode="tel" placeholder="090-0000-0000" autocomplete="off">
+          <div class="err" id="errTel"></div>
+
+          <label for="mail">メールアドレス</label>
+          <input id="mail" name="mail" type="email" placeholder="example@example.com" autocomplete="off">
+          <div class="err" id="errMail"></div>
+
+          <label for="menuSel">ご希望の内容</label>
+          <select id="menuSel" name="menu">
+            <option value="">選択してください</option>
+            <option>お席のご予約（冬の午後セット）</option>
+            <option>紅玉りんごタルトのお取り置き</option>
+            <option>ほうじ茶と栗のパウンド（テイクアウト）</option>
+            <option>その他のお問い合わせ</option>
+          </select>
+          <div class="err" id="errMenu"></div>
+
+          <button class="btn" type="submit" style="width:100%;margin-top:10px">見本フォームを確認する</button>
+          <div class="ok" id="ok" hidden>入力内容を確認しました（自主制作の見本のため、実際には送信されません）。</div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© 珈琲と焼菓子 ミロネ（架空）— このページは自主制作の見本です。店名・メニュー・価格・住所・地図はすべて架空であり、実在の店舗とは関係ありません。</footer>
+
+<script>
+document.getElementById('cafeForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function set(id, msg){ document.getElementById(id).textContent = msg; if(msg) ok = false; }
+  set('errName', v('name') ? '' : 'お名前を入力してください。');
+  set('errTel', /^[0-9\-]{10,13}$/.test(v('t')) ? '' : '電話番号を入力してください。');
+  set('errMail', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('mail')) ? '' : 'メールアドレスを入力してください。');
+  set('errMenu', v('menuSel') ? '' : 'ご希望の内容を選択してください。');
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>
