@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>飲食店2店舗シフト管理・自動集計（Googleスプレッドシート / GAS）｜自主制作の見本</title>
+<meta name="description" content="1F焼肉店・2Fすき焼き店の2店舗を1か月カレンダー形式で管理し、予約人数に応じた必要人数調整・重複勤務警告・報告用テーブル変換を行うGoogleスプレッドシート／Apps Scriptの自主制作見本です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--soft:#f8fafc;
+  --accent:#166534;--accent-l:#dcfce7;--warm:#9a3412;--warm-l:#ffedd5;
+  --ok-bg:#dcfce7;--ok-ink:#166534;
+  --can-bg:#ecfdf5;--can-ink:#047857;
+  --pend-bg:#fef9c3;--pend-ink:#854d0e;
+  --ng-bg:#f3f4f6;--ng-ink:#6b7280;
+  --short-bg:#fee2e2;--short-ink:#b91c1c;
+  --over-bg:#dbeafe;--over-ink:#1d4ed8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+.wrap{width:min(1120px,100% - 28px);margin-inline:auto;padding:24px 0 60px}
+h1{font-size:clamp(22px,3.2vw,32px);line-height:1.35;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 20px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.flow span{background:var(--accent-l);color:var(--accent);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13px}
+.flow i{color:var(--muted);font-style:normal}
+h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:15px;margin:18px 0 8px;color:var(--ink)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.controls label{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px}
+.controls select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;background:#fff}
+textarea{width:100%;min-height:190px;font:12.5px/1.55 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--soft)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}
+.kpi b{display:block;font-size:22px;line-height:1.2;color:var(--accent)}
+.kpi.warn b{color:#b91c1c}
+.kpi span{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tabs button{border:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0;padding:8px 13px;cursor:pointer;font-size:13.5px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:#fff;border-bottom-color:#fff;font-weight:800;color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:14px;margin-top:-1px;overflow-x:auto;background:#fff}
+table{border-collapse:collapse;font-size:12.5px;width:100%;min-width:620px;margin-bottom:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center;white-space:nowrap}
+th{background:#f1f5f9;font-weight:700}
+td.left,th.left{text-align:left}
+td.st-ok{background:var(--ok-bg);color:var(--ok-ink);font-weight:800}
+td.st-can{background:var(--can-bg);color:var(--can-ink);font-weight:700}
+td.st-pend{background:var(--pend-bg);color:var(--pend-ink);font-weight:700}
+td.st-ng{background:var(--ng-bg);color:var(--ng-ink)}
+tr.sum-row td{background:#f8fafc;font-weight:700}
+td.diff-short{background:var(--short-bg);color:var(--short-ink);font-weight:800}
+td.diff-over{background:var(--over-bg);color:var(--over-ink);font-weight:800}
+td.diff-zero{background:var(--ok-bg);color:var(--ok-ink);font-weight:800}
+tr.warn-row td{background:#fef2f2;color:#991b1b}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:0 0 12px}
+.legend i{font-style:normal;padding:2px 8px;border-radius:6px;border:1px solid var(--line)}
+.meta{color:var(--muted);font-size:13px;margin:6px 0 10px}
+.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--soft)}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.card p{margin:0;font-size:13.5px;color:var(--ink)}
+ul.checks{columns:2;padding-left:1.2em;font-size:13.5px}
+ul.checks li.ng{color:#b91c1c}
+.code{max-height:340px;overflow:auto;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;font:12px/1.6 ui-monospace,Consolas,monospace;white-space:pre}
+@media (max-width:760px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .guide{grid-template-columns:1fr}
+  ul.checks{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の店舗・架空のデータ。実在の店舗の業務ではありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+  <h1>飲食店 2店舗シフト管理・自動集計（Googleスプレッドシート / GAS）</h1>
+  <p class="lead">1F 焼肉 カルビナ堂（架空）・2F すき焼き ワラビノ庵（架空）のアルバイトシフトを1つのスプレッドシートで管理する自主制作の見本です。ランチ・ディナー縦配置、1人2行（出勤可否・勤務可能時間）、予約人数に応じた必要人数の自動調整、1F・2F重複勤務の警告、報告用シート貼り付け用テーブル変換まで一括処理します。</p>
+  <div class="flow">
+    <span>基本設定（年月・曜日別人数）</span><i>→</i>
+    <span>1F・2Fシート（1人2行・プルダウン着色）</span><i>→</i>
+    <span>予約連動の過不足集計</span><i>→</i>
+    <span>重複勤務警告・報告用変換</span>
+  </div>
+
+  <h2>1. 動かしてみる（このページの中で Apps Script と同じ関数を実行します）</h2>
+  <p class="meta">下のシフト提出データ（架空の20行）を書き換えて「集計・シート生成を実行」を押すと、1F・2Fのシフト表・重複警告・報告用テーブルが再計算されます。入力した内容は外部へ送信されません。</p>
+  <div class="controls">
+    <label>対象年月
+      <select id="ym">
+        <option value="2026-12" selected>2026年12月</option>
+        <option value="2027-01">2027年1月</option>
+      </select>
+    </label>
+    <button class="btn" id="run" type="button">集計・シート生成を実行</button>
+    <button class="btn sub" id="reset" type="button">見本のデータに戻す</button>
+  </div>
+  <textarea id="src" spellcheck="false" aria-label="シフト提出データ（CSV）"></textarea>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="p-f1">1F 焼肉シフト</button>
+    <button role="tab" aria-selected="false" data-p="p-f2">2F すき焼きシフト</button>
+    <button role="tab" aria-selected="false" data-p="p-dup">重複勤務の警告</button>
+    <button role="tab" aria-selected="false" data-p="p-rep">報告用貼り付け表</button>
+  </div>
+  <div class="panel" id="p-f1"></div>
+  <div class="panel" id="p-f2" hidden></div>
+  <div class="panel" id="p-dup" hidden></div>
+  <div class="panel" id="p-rep" hidden></div>
+
+  <h2>2. 毎月使い回すための運用設計（基本設定・セル保護）</h2>
+  <div class="guide">
+    <div class="card">
+      <h3>年月切替でカレンダー自動更新</h3>
+      <p>「基本設定」シートの年・月を変えるだけで、1か月分の日付・曜日と曜日別の標準必要人数が自動で切り替わります。</p>
+    </div>
+    <div class="card">
+      <h3>誤操作を防ぐ入力規則とセル保護</h3>
+      <p>出勤可否セルは「◎・○・△・×」のプルダウンに制限し、自動集計行と計算式セルには保護（編集時警告）を設定します。</p>
+    </div>
+    <div class="card">
+      <h3>月額費用ゼロ・自由に編集可能</h3>
+      <p>Googleスプレッドシート標準機能と付属のApps Scriptだけで完結するため、外部ツール契約や月額費用は一切かかりません。</p>
+    </div>
+  </div>
+
+  <h2>3. 試験の結果（Apps Script の模擬環境で Code.js を実行）</h2>
+  <p class="meta">SpreadsheetApp の代わりを用意して、実際の <code>rebuildShiftSheets()</code> を Node で動かした結果です（<a href="test-gas.cjs">test-gas.cjs</a>・<a href="result.json">result.json</a>）。</p>
+  <ul class="checks" id="checks"><li>読み込み中…</li></ul>
+
+  <h2>4. スクリプト（Code.js）</h2>
+  <p class="meta">スプレッドシートの「拡張機能 → Apps Script」に貼り付けて使います。<a href="Code.js">Code.js をそのまま開く</a> / <a href="sample-shifts.csv">見本の入力 CSV（20行）</a></p>
+  <div class="code" id="code">読み込み中…</div>
+</div>
+
+<script src="Code.js"></script>
+<script>
+(function(){
+  var srcEl = document.getElementById('src');
+  var ymEl = document.getElementById('ym');
+  var original = '';
+
+  function parseCsv(t){
+    return t.trim().split(/\r?\n/).map(function(l){ return l.split(','); });
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  function statusClass(v){
+    if(v==='◎') return 'st-ok';
+    if(v==='○') return 'st-can';
+    if(v==='△') return 'st-pend';
+    if(v==='×') return 'st-ng';
+    return '';
+  }
+  function diffClass(v){
+    if(v < 0) return 'diff-short';
+    if(v > 0) return 'diff-over';
+    return 'diff-zero';
+  }
+
+  function renderFloor(floorData){
+    var legend = '<div class="legend">'
+      + '<i style="background:#dcfce7;color:#166534">◎ 出勤確定</i>'
+      + '<i style="background:#ecfdf5;color:#047857">○ 出勤可能</i>'
+      + '<i style="background:#fef9c3;color:#854d0e">△ 未確定</i>'
+      + '<i style="background:#f3f4f6;color:#6b7280">× 不可</i>'
+      + '<i style="background:#fee2e2;color:#b91c1c">過不足マイナス（不足）</i>'
+      + '<i style="background:#dbeafe;color:#1d4ed8">過不足プラス（余剰）</i>'
+      + '</div>';
+    var html = '<p class="meta">対象店舗: <b>' + esc(floorData.label) + '</b>（データがある日付を表示中。実スプレッドシートでは1か月分31日まで自動展開し、スタッフ列・日付行を固定します）</p>' + legend;
+    if(!floorData.days.length){
+      return html + '<p class="meta">選択した年月に該当するデータがありません。</p>';
+    }
+    floorData.sections.forEach(function(sec){
+      html += '<h3>' + esc(sec.slot) + '</h3>';
+      html += '<table><thead><tr><th class="left">スタッフ名</th><th>項目</th>'
+        + floorData.days.map(function(d){ return '<th>' + esc(d.label) + '</th>'; }).join('')
+        + '</tr></thead><tbody>';
+      sec.staffRows.forEach(function(sr){
+        html += '<tr><td class="left">' + esc(sr.staff) + '</td><td>' + esc(sr.kind) + '</td>'
+          + sr.cells.map(function(c){
+              var cls = sr.kind === '出勤可否' ? statusClass(c) : '';
+              return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(c || '-') + '</td>';
+            }).join('')
+          + '</tr>';
+      });
+      var m = sec.metrics;
+      var sumDefs = [
+        ['【集計】出勤確定(◎)', m.confirmed, false],
+        ['【集計】出勤可能(◎○)', m.available, false],
+        ['【集計】未確定(△)', m.pending, false],
+        ['【予約】予約人数', m.reservations, false],
+        ['【予約】ピーク時間', m.peak, false],
+        ['【必要】調整後必要人数', m.adjNeed, false],
+        ['【過不足】確定−必要', m.diff, true]
+      ];
+      sumDefs.forEach(function(def){
+        html += '<tr class="sum-row"><td class="left" colspan="2">' + esc(def[0]) + '</td>'
+          + def[1].map(function(v){
+              var cls = def[2] ? diffClass(v) : '';
+              var txt = def[2] && v > 0 ? ('+' + v) : v;
+              return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(txt) + '</td>';
+            }).join('')
+          + '</tr>';
+      });
+      html += '</tbody></table>';
+    });
+    return html;
+  }
+
+  function renderDuplicates(warnings){
+    if(!warnings.length){
+      return '<p class="meta">1F・2Fでの重複勤務はありません。</p>';
+    }
+    var html = '<p class="meta">同日・同時間帯で1Fと2Fの両方に「◎」または「○」が入っているスタッフを自動警告します。</p>';
+    html += '<table><thead><tr><th>日付</th><th>時間帯</th><th class="left">スタッフ名</th><th>重複店舗</th><th class="left">内訳</th><th class="left">状態</th></tr></thead><tbody>';
+    warnings.forEach(function(w){
+      html += '<tr class="warn-row"><td>' + esc(w.date) + '</td><td>' + esc(w.slot) + '</td><td class="left">' + esc(w.staff) + '</td><td>' + esc(w.floors) + '</td><td class="left">' + esc(w.detail) + '</td><td class="left">' + esc(w.message) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+
+  function renderReport(report){
+    var html = '<p class="meta">報告用の別スプレッドシートへそのままコピー＆ペーストできる縦持ち集計表です。</p>';
+    if(!report.rows.length){
+      return html + '<p class="meta">該当データがありません。</p>';
+    }
+    html += '<table><thead><tr>' + report.header.map(function(h){ return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    report.rows.forEach(function(r){
+      html += '<tr>' + r.map(function(c, idx){
+        if(idx === 10){
+          var cls = diffClass(c);
+          return '<td class="' + cls + '">' + esc(c > 0 ? '+' + c : c) + '</td>';
+        }
+        return '<td>' + esc(c) + '</td>';
+      }).join('') + '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+
+  function run(){
+    var parts = ymEl.value.split('-');
+    var year = +parts[0], month = +parts[1];
+    var rows = parseCsv(srcEl.value).slice(1);
+    var res = shBuildAll(rows, year, month, true);
+
+    var shortageCount = res.report.rows.filter(function(r){ return r[10] < 0; }).length;
+    document.getElementById('kpis').innerHTML =
+      '<div class="kpi"><b>' + res.recordCount + '件</b><span>読み込んだシフト提出</span></div>'
+      + '<div class="kpi"><b>' + res.report.rows.length + '枠</b><span>集計した店舗×時間帯</span></div>'
+      + '<div class="kpi' + (shortageCount ? ' warn' : '') + '"><b>' + shortageCount + '枠</b><span>人員不足の枠（赤色）</span></div>'
+      + '<div class="kpi' + (res.warnings.length ? ' warn' : '') + '"><b>' + res.warnings.length + '件</b><span>1F・2F重複勤務の警告</span></div>';
+
+    document.getElementById('p-f1').innerHTML = renderFloor(res.floors['1F焼肉']);
+    document.getElementById('p-f2').innerHTML = renderFloor(res.floors['2Fすき焼き']);
+    document.getElementById('p-dup').innerHTML = renderDuplicates(res.warnings);
+    document.getElementById('p-rep').innerHTML = renderReport(res.report);
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){
+        x.setAttribute('aria-selected', x === b);
+        document.getElementById(x.dataset.p).hidden = x !== b;
+      });
+    });
+  });
+  document.getElementById('run').addEventListener('click', run);
+  ymEl.addEventListener('change', run);
+  document.getElementById('reset').addEventListener('click', function(){ srcEl.value = original; ymEl.value = '2026-12'; run(); });
+
+  fetch('sample-shifts.csv').then(function(r){ return r.text(); }).then(function(t){ original = t; srcEl.value = t; run(); });
+  fetch('Code.js').then(function(r){ return r.text(); }).then(function(t){ document.getElementById('code').textContent = t; });
+  fetch('result.json').then(function(r){ return r.json(); }).then(function(d){
+    var ok = d.checks.filter(function(c){ return c[1]; }).length;
+    document.getElementById('checks').innerHTML = d.checks.map(function(c){
+      return '<li class="' + (c[1] ? '' : 'ng') + '">' + (c[1] ? '合格：' : '不合格：') + esc(c[0]) + '</li>';
+    }).join('') + '<li><b>合格 ' + ok + ' / ' + d.checks.length + '</b></li>';
+  });
+})();
+</script>
+</body>
+</html>
