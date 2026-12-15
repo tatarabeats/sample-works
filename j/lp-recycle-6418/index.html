@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>株式会社ミドリワ循環（架空）｜産業廃棄物回収・中間処理コーポレートサイト見本</title>
+<meta name="description" content="産業廃棄物回収・処理事業のコーポレートサイト自主制作見本です。会社名・許認可番号・施設概要・実績はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#14231c;
+  --muted:#4b5d54;
+  --brand:#0f5c3a;
+  --brand-d:#0a3f28;
+  --brand-l:#e7f4ed;
+  --mint:#f4faf6;
+  --accent:#d97706;
+  --accent-l:#fef3c7;
+  --bg:#ffffff;
+  --line:#d8e6de;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;height:auto;display:block}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+
+/* ヘッダー */
+header.site{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;letter-spacing:.02em;white-space:nowrap}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.12em;line-height:1.1}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:600;color:var(--muted)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:var(--brand);color:#fff;font-weight:700;text-decoration:none;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;font-size:14px;transition:background .15s}
+.btn:hover{background:var(--brand-d)}
+.btn.outline{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.outline:hover{background:var(--brand-l)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.accent:hover{background:#b45309}
+
+/* ファーストビュー */
+.hero{margin:24px 0 12px;background:linear-gradient(135deg,#edf7f1 0%,#f8fbf9 58%,#fef9ec 100%);border:1px solid var(--line);border-radius:24px;padding:44px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
+.hero .badge{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand);font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:.05em}
+.hero h1{font-size:clamp(26px,3.8vw,44px);line-height:1.32;margin:14px 0 16px;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);margin:0 0 24px;font-size:15px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.hero-metrics div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.hero-metrics b{display:block;font-size:20px;color:var(--brand);line-height:1.3}
+.hero-metrics span{font-size:11px;color:var(--muted)}
+.hero-art{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+
+/* 共通セクション */
+section{padding:64px 0}
+section.soft{background:var(--mint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{color:var(--brand);font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+h2{font-size:clamp(22px,2.8vw,32px);line-height:1.38;margin:6px 0 12px}
+.lead{color:var(--muted);margin:0 0 30px;max-width:680px;font-size:15px}
+
+/* 事業内容 */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card-illu{background:var(--mint);border-radius:12px;padding:12px;border:1px solid var(--line)}
+.card h3{margin:2px 0 0;font-size:18px;color:var(--ink)}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:12px;background:var(--brand-l);color:var(--brand-d);padding:3px 10px;border-radius:999px;font-weight:600}
+
+/* 選ばれる理由 */
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.reason{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.reason-num{width:56px;height:56px;border-radius:14px;background:var(--brand-l);color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.reason h3{margin:0 0 6px;font-size:17px}
+.reason p{margin:0;font-size:14px;color:var(--muted)}
+
+/* 処理の流れ */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.step .st{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--brand);padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:16px}
+.step p{margin:0;font-size:13px;color:var(--muted)}
+
+/* 許認可・施設概要・お知らせ */
+.info-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.tablebox{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.spec{width:100%;border-collapse:collapse;font-size:14px}
+table.spec th,table.spec td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+table.spec th{width:9.5em;background:var(--mint);color:var(--ink);font-weight:700}
+.news-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.news-box h3{margin:0 0 14px;font-size:17px}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.news-list li:first-child{border-top:0;padding-top:0}
+.news-meta{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;color:var(--muted)}
+.news-cat{background:var(--accent-l);color:#92400e;font-weight:700;padding:1px 8px;border-radius:999px;font-size:11px}
+
+/* お問い合わせ */
+.contact-box{background:var(--brand-d);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:.95fr 1.05fr;gap:32px;align-items:start}
+.contact-box h2{color:#fff;margin-top:4px}
+.contact-box p{color:#d1e7db;font-size:14px}
+.contact-points{list-style:none;padding:0;margin:18px 0 0;font-size:14px;color:#e6f4ec}
+.contact-points li{margin-bottom:8px;padding-left:18px;position:relative}
+.contact-points li::before{content:"✓";position:absolute;left:0;color:#fbbf24;font-weight:800}
+form label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#eef7f2}
+form input,form select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #3c7a5c;background:#072d1c;color:#fff;font-size:15px;margin-bottom:4px}
+form input::placeholder{color:#8eb5a2}
+.err{color:#fecaca;font-size:12px;min-height:1.25em;margin-bottom:8px}
+.ok{background:#125236;border:1px solid #6ee7b7;border-radius:12px;padding:13px;margin-top:10px;font-size:14px;color:#ecfdf5}
+
+footer{padding:32px 0 48px;color:var(--muted);font-size:12px;text-align:center}
+
+@media (max-width:920px){
+  nav ul{display:none}
+  .hero,.info-grid,.contact-box{grid-template-columns:1fr}
+  .hero{padding:28px}
+  .services{grid-template-columns:1fr}
+  .reasons{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .contact-box{padding:28px}
+  section{padding:48px 0}
+}
+@media (max-width:480px){
+  .wrap{width:calc(100% - 28px)}
+  .logo{font-size:15px;gap:8px}
+  header.site .btn{padding:9px 14px;font-size:13px}
+  .hero{padding:22px}
+  .hero h1{font-size:24px}
+  .hero-metrics{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .reason{grid-template-columns:44px 1fr;gap:12px;padding:18px}
+  .reason-num{width:44px;height:44px;font-size:15px}
+  table.spec th{width:7.5em}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の産業廃棄物処理会社・架空のデータ。実在の企業ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#0f5c3a"/>
+        <path d="M18 7a11 11 0 0 1 9.5 5.5" stroke="#86efac" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M27.5 23.5A11 11 0 0 1 11 26.5" stroke="#fbbf24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <path d="M8.5 21A11 11 0 0 1 13 8.2" stroke="#ffffff" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <circle cx="18" cy="18" r="3.2" fill="#ffffff"/>
+      </svg>
+      <span>株式会社ミドリワ循環（架空）<small>MIDORIWA RECYCLE</small></span>
+    </a>
+    <nav aria-label="サイト内ナビゲーション">
+      <ul>
+        <li><a href="#services">事業内容</a></li>
+        <li><a href="#reasons">選ばれる理由</a></li>
+        <li><a href="#flow">回収の流れ</a></li>
+        <li><a href="#company">許認可・施設</a></li>
+      </ul>
+    </nav>
+    <a class="btn accent" href="#contact">お問い合わせ</a>
+  </header>
+</div>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="badge">産業廃棄物 収集運搬・中間処理（架空）</span>
+        <h1>確かな適正処理で、<br>地域の<span>資源循環</span>を支える。</h1>
+        <p>工場・建設現場・商業施設から発生する産業廃棄物を、法令遵守と電子マニフェスト管理のもと安全に回収・分別・再資源化します。イラスト中心の明快な情報設計で、初めての担当者さまにも分かりやすくご案内します。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">お見積り・回収相談</a>
+          <a class="btn outline" href="#services">事業内容を見る</a>
+        </div>
+        <div class="hero-metrics">
+          <div><b>92%</b><span>再資源化率（架空）</span></div>
+          <div><b>電子対応</b><span>JWNETマニフェスト</span></div>
+          <div><b>14品目</b><span>収集運搬・中間処理</span></div>
+        </div>
+      </div>
+
+      <!-- 自作SVGイラスト: 循環・回収車両・処理施設・緑の風景 -->
+      <div class="hero-art">
+        <svg viewBox="0 0 460 340" aria-hidden="true">
+          <rect x="0" y="0" width="460" height="340" rx="14" fill="#f4faf6"/>
+          <!-- 背景の柔らかい円弧 -->
+          <circle cx="365" cy="72" r="46" fill="#fef3c7"/>
+          <circle cx="365" cy="72" r="28" fill="#fde68a"/>
+          <path d="M24 278h412" stroke="#b9d6c5" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- 処理施設（左側） -->
+          <g transform="translate(36 126)">
+            <rect x="0" y="42" width="154" height="110" rx="10" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+            <polygon points="0,42 42,14 84,42 120,18 154,42" fill="#e7f4ed" stroke="#0f5c3a" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="20" y="64" width="32" height="26" rx="4" fill="#d1fae5" stroke="#0f5c3a" stroke-width="2"/>
+            <rect x="64" y="64" width="32" height="26" rx="4" fill="#d1fae5" stroke="#0f5c3a" stroke-width="2"/>
+            <rect x="108" y="64" width="28" height="26" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <rect x="54" y="108" width="46" height="44" rx="5" fill="#0f5c3a"/>
+            <line x1="54" y1="122" x2="100" y2="122" stroke="#86efac" stroke-width="2"/>
+            <line x1="54" y1="136" x2="100" y2="136" stroke="#86efac" stroke-width="2"/>
+            <text x="16" y="102" font-size="10" font-weight="800" fill="#0f5c3a" font-family="system-ui">RECYCLE CENTER</text>
+          </g>
+
+          <!-- 循環矢印（上部中央） -->
+          <g transform="translate(198 44)">
+            <circle cx="48" cy="48" r="38" fill="#ffffff" stroke="#d8e6de" stroke-width="2"/>
+            <path d="M48 22a26 26 0 0 1 22 12" fill="none" stroke="#0f5c3a" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="73,28 73,41 61,37" fill="#0f5c3a"/>
+            <path d="M70 60a26 26 0 0 1-38 11" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="27,65 38,63 34,76" fill="#d97706"/>
+            <path d="M24 54a26 26 0 0 1 13-29" fill="none" stroke="#198754" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="41,20 39,33 28,27" fill="#198754"/>
+            <text x="48" y="53" text-anchor="middle" font-size="12" font-weight="800" fill="#0f5c3a" font-family="system-ui">循環</text>
+          </g>
+
+          <!-- 回収車両（右側） -->
+          <g transform="translate(226 176)">
+            <rect x="0" y="16" width="128" height="72" rx="10" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+            <rect x="128" y="34" width="58" height="54" rx="10" fill="#0f5c3a"/>
+            <rect x="142" y="44" width="32" height="22" rx="4" fill="#d1fae5"/>
+            <path d="M18 42h92" stroke="#86efac" stroke-width="5" stroke-linecap="round"/>
+            <text x="18" y="68" font-size="13" font-weight="800" fill="#0f5c3a" font-family="system-ui">MIDORIWA</text>
+            <circle cx="36" cy="92" r="16" fill="#14231c"/><circle cx="36" cy="92" r="6" fill="#d8e6de"/>
+            <circle cx="152" cy="92" r="16" fill="#14231c"/><circle cx="152" cy="92" r="6" fill="#d8e6de"/>
+          </g>
+
+          <!-- 木のイラスト -->
+          <g transform="translate(18 220)">
+            <rect x="9" y="34" width="6" height="24" rx="2" fill="#854d0e"/>
+            <circle cx="12" cy="24" r="16" fill="#198754"/>
+          </g>
+          <g transform="translate(418 224)">
+            <rect x="8" y="30" width="6" height="24" rx="2" fill="#854d0e"/>
+            <circle cx="11" cy="22" r="14" fill="#198754"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 事業内容 -->
+  <section id="services">
+    <div class="wrap">
+      <div class="eyebrow">SERVICES</div>
+      <h2>事業内容</h2>
+      <p class="lead">排出事業者さまの現場に合わせた収集計画の立案から、中間処理・再資源化・マニフェスト発行まで一貫して対応します。</p>
+      <div class="services">
+        <article class="card">
+          <div class="card-illu">
+            <svg viewBox="0 0 280 120" aria-hidden="true">
+              <rect x="24" y="34" width="120" height="56" rx="8" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+              <rect x="144" y="48" width="48" height="42" rx="8" fill="#0f5c3a"/>
+              <rect x="154" y="56" width="26" height="16" rx="3" fill="#d1fae5"/>
+              <circle cx="58" cy="94" r="12" fill="#14231c"/><circle cx="58" cy="94" r="4" fill="#fff"/>
+              <circle cx="164" cy="94" r="12" fill="#14231c"/><circle cx="164" cy="94" r="4" fill="#fff"/>
+              <rect x="210" y="42" width="44" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+              <line x1="218" y1="58" x2="246" y2="58" stroke="#d97706" stroke-width="2.5"/>
+              <line x1="218" y1="72" x2="240" y2="72" stroke="#d97706" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3>産業廃棄物 収集運搬</h3>
+          <p>定期回収・スポット回収の両方に対応。コンテナ設置から積込作業まで、現場の導線を妨げない段取りで安全に回収します。</p>
+          <div class="tags"><span>定期回収</span><span>スポット回収</span><span>コンテナ設置</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-illu">
+            <svg viewBox="0 0 280 120" aria-hidden="true">
+              <rect x="36" y="28" width="90" height="68" rx="8" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+              <circle cx="81" cy="62" r="18" fill="#e7f4ed" stroke="#0f5c3a" stroke-width="3"/>
+              <path d="M74 62l5 5 10-10" fill="none" stroke="#0f5c3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M138 62h32" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="170,55 182,62 170,69" fill="#d97706"/>
+              <rect x="192" y="24" width="52" height="22" rx="6" fill="#d1fae5" stroke="#0f5c3a" stroke-width="2"/>
+              <rect x="192" y="52" width="52" height="22" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <rect x="192" y="80" width="52" height="22" rx="6" fill="#e7f4ed" stroke="#198754" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3>選別・破砕・中間処理</h3>
+          <p>自社の中間処理施設にて、廃プラスチック・金属くず・木くず・ガラス陶磁器くずを丁寧に選別・減容し、適正に処理します。</p>
+          <div class="tags"><span>選別・破砕</span><span>圧縮減容</span><span>適正処理</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-illu">
+            <svg viewBox="0 0 280 120" aria-hidden="true">
+              <circle cx="86" cy="60" r="34" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+              <path d="M86 38v22l15 9" fill="none" stroke="#0f5c3a" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="148" y="26" width="96" height="68" rx="10" fill="#ffffff" stroke="#0f5c3a" stroke-width="3"/>
+              <line x1="164" y1="46" x2="226" y2="46" stroke="#198754" stroke-width="3" stroke-linecap="round"/>
+              <line x1="164" y1="62" x2="212" y2="62" stroke="#86efac" stroke-width="3" stroke-linecap="round"/>
+              <line x1="164" y1="78" x2="220" y2="78" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>再資源化・法令管理支援</h3>
+          <p>選別後の資源を再生原料として循環ルートへつなぎます。委託契約書の整備や電子マニフェスト運用もサポートします。</p>
+          <div class="tags"><span>電子マニフェスト</span><span>契約書支援</span><span>再資源化</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 選ばれる理由 -->
+  <section id="reasons" class="soft">
+    <div class="wrap">
+      <div class="eyebrow">WHY CHOOSE US</div>
+      <h2>選ばれる理由</h2>
+      <p class="lead">排出事業者さまが安心して任せられる体制を、4つの基準で整えています。</p>
+      <div class="reasons">
+        <div class="reason">
+          <div class="reason-num">01</div>
+          <div>
+            <h3>法令遵守と透明な処理ルート</h3>
+            <p>許認可の範囲と処理フローをすべて明示。電子マニフェスト（JWNET）により、回収から最終処分までの進捗をいつでも確認できます。</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-num">02</div>
+          <div>
+            <h3>高い分別精度で処分コストを最適化</h3>
+            <p>混合廃棄物を品目ごとに細かく選別し、有価物や再生原料へ振り分けることで、環境負荷と処理費用の両方を抑えます。</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-num">03</div>
+          <div>
+            <h3>現場に合わせた柔軟な配車体制</h3>
+            <p>2t・4tパッカー車やアームロール車など用途別の車両を保有。工場の稼働時間や搬出スペースに合わせた回収計画をご提案します。</p>
+          </div>
+        </div>
+        <div class="reason">
+          <div class="reason-num">04</div>
+          <div>
+            <h3>専任担当による分かりやすい窓口</h3>
+            <p>初めて産業廃棄物の委託契約を結ぶ担当者さまにも、必要な書類や分別のコツを専門用語をかみ砕いてご案内します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ご利用の流れ -->
+  <section id="flow">
+    <div class="wrap">
+      <div class="eyebrow">FLOW</div>
+      <h2>ご相談から回収までの流れ</h2>
+      <p class="lead">品目や発生量が未確定の段階でも、現地確認のうえでお見積りを作成します。</p>
+      <div class="flow">
+        <div class="step">
+          <span class="st">STEP 1</span>
+          <h3>お問い合わせ</h3>
+          <p>品目・おおまかな量・回収エリアをフォームよりお知らせください。</p>
+        </div>
+        <div class="step">
+          <span class="st">STEP 2</span>
+          <h3>現地確認・お見積り</h3>
+          <p>搬出経路や分別状況を確認し、処理費用と回収プランをご提示します。</p>
+        </div>
+        <div class="step">
+          <span class="st">STEP 3</span>
+          <h3>委託契約の締結</h3>
+          <p>法令に基づく委託契約書を交わし、電子マニフェストの設定を行います。</p>
+        </div>
+        <div class="step">
+          <span class="st">STEP 4</span>
+          <h3>回収・適正処理</h3>
+          <p>予定日に回収し、中間処理・再資源化後に完了報告をお送りします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 許認可情報・施設概要・お知らせ -->
+  <section id="company" class="soft">
+    <div class="wrap">
+      <div class="eyebrow">COMPANY &amp; PERMITS</div>
+      <h2>許認可・施設概要・お知らせ</h2>
+      <p class="lead">実在しない架空の企業データによる情報設計の見本です（会社情報・許認可・施設概要・お知らせの構成例）。</p>
+      <div class="info-grid">
+        <div class="tablebox">
+          <table class="spec">
+            <tr><th>会社名</th><td>株式会社ミドリワ循環（架空の会社）</td></tr>
+            <tr><th>所在地</th><td>〇〇県△△市みどり台1-2-3（架空の所在地）</td></tr>
+            <tr><th>収集運搬許可</th><td>〇〇県 第00000000000号（架空の許可番号）</td></tr>
+            <tr><th>中間処理許可</th><td>〇〇県 第00000000001号（破砕・圧縮・選別／架空）</td></tr>
+            <tr><th>対応品目</th><td>廃プラスチック類・金属くず・木くず・紙くず・ガラス陶磁器くず ほか</td></tr>
+            <tr><th>主な取引実績</th><td>製造業工場・建設会社・物流倉庫・商業施設など（架空）</td></tr>
+          </table>
+        </div>
+        <div class="news-box">
+          <h3>お知らせ（架空の文例）</h3>
+          <ul class="news-list">
+            <li>
+              <div class="news-meta"><time>2026.11.01</time><span class="news-cat">お知らせ</span></div>
+              コーポレートサイトの構成刷新およびイラスト方針を公開しました。
+            </li>
+            <li>
+              <div class="news-meta"><time>2026.10.15</time><span class="news-cat">施設</span></div>
+              第2選別ラインの設備更新を完了し、再資源化率を向上しました。
+            </li>
+            <li>
+              <div class="news-meta"><time>2026.09.20</time><span class="news-cat">法令</span></div>
+              電子マニフェスト導入サポートの案内ページを追加しました。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <div class="eyebrow" style="color:#86efac">CONTACT</div>
+          <h2>回収・お見積りのご相談</h2>
+          <p>定期回収の見直しやスポット回収のお見積り、委託契約書のご相談までお気軽にお問い合わせください。</p>
+          <ul class="contact-points">
+            <li>品目・数量が未確定の段階でもご相談可能です</li>
+            <li>電子マニフェスト（JWNET）に対応しています</li>
+            <li>原則1営業日以内に担当者より折り返します（見本）</li>
+          </ul>
+          <p class="sample-note" style="color:#a7cbb8">※自主制作の見本フォームです。入力した内容は外部へ送信されません（入力確認のみ動作します）。</p>
+        </div>
+        <form id="contactForm" novalidate>
+          <label for="c">貴社名・ご担当者名</label>
+          <input id="c" autocomplete="off" placeholder="例）見本工業株式会社 担当者">
+          <div class="err" id="e-c"></div>
+
+          <label for="m">メールアドレス</label>
+          <input id="m" type="email" autocomplete="off" placeholder="例）sample@example.invalid">
+          <div class="err" id="e-m"></div>
+
+          <label for="k">ご相談内容</label>
+          <select id="k">
+            <option value="">選んでください</option>
+            <option>定期回収のお見積り</option>
+            <option>スポット回収のご相談</option>
+            <option>許認可・電子マニフェストについて</option>
+            <option>その他のお問い合わせ</option>
+          </select>
+          <div class="err" id="e-k"></div>
+
+          <button class="btn accent" type="submit" style="width:100%">入力内容を確認する（見本）</button>
+          <div class="ok" id="ok" hidden>入力内容を確認しました。見本ページのため外部へ送信はしていません。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 株式会社ミドリワ循環（架空の会社）— 自主制作の見本ページです。会社名・許認可番号・実績はすべて架空です。</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  function v(id, msg){
+    document.getElementById('e-' + id).textContent = msg;
+    if(msg) ok = false;
+  }
+  v('c', document.getElementById('c').value.trim() ? '' : '貴社名・ご担当者名を入力してください');
+  v('m', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(document.getElementById('m').value.trim()) ? '' : 'メールアドレスの形を確かめてください');
+  v('k', document.getElementById('k').value ? '' : 'ご相談内容を選んでください');
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>
