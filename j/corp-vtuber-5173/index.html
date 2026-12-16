@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ネオカゼ株式会社（架空）｜コーポレートサイト 自主制作の見本</title>
+<meta name="description" content="エンタメ系事務所のコーポレートサイト自主制作見本です。会社・人物・数値はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--bg:#0b0b14;--card:#15151f;--line:#2a2a3a;--ink:#fff;--muted:#a9a9bd;--hot:#ff2e63;--gold:#ffc83d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
+.logo{font-weight:900;font-size:20px;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--hot)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--gold)}
+.btn{display:inline-block;white-space:nowrap;background:var(--hot);color:#fff;font-weight:800;text-decoration:none;padding:13px 28px;border-radius:6px;border:0;cursor:pointer;font-size:15px}
+.btn.gold{background:var(--gold);color:#111}
+.hero{padding:60px 0 40px}
+.hero small{color:var(--gold);font-weight:800;letter-spacing:.25em;font-size:12px}
+.hero h1{font-size:clamp(34px,7vw,84px);line-height:1.12;margin:14px 0 20px;font-weight:900;overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero p{color:var(--muted);max-width:34em;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.stats div{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--card)}
+.stats b{display:block;font-size:clamp(22px,3.4vw,34px);color:var(--gold)}
+.stats span{font-size:13px;color:var(--muted)}
+section{padding:70px 0}
+.eyebrow{color:var(--hot);font-weight:800;font-size:12px;letter-spacing:.3em}
+h2{font-size:clamp(26px,4vw,44px);margin:6px 0 28px;line-height:1.3;font-weight:900}
+.biz{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.biz div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.biz h3{margin:0 0 6px;font-size:19px}
+.biz p{margin:0;color:var(--muted);font-size:15px}
+.biz i{display:block;font-style:normal;color:var(--hot);font-weight:900;font-size:28px}
+.talent{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.t{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.t svg{display:block;width:100%;height:auto}
+.t div{padding:22px}
+.t h3{margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.35}
+.t small{color:var(--gold);font-weight:700}
+.t p{color:var(--muted);margin:8px 0 0;font-size:15px}
+.recruit{background:linear-gradient(135deg,#ff2e63,#7a1fff);border-radius:20px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.recruit h2{margin:0 0 10px}
+.recruit ul{margin:0;padding-left:1.2em}
+table.req{width:100%;border-collapse:collapse;font-size:15px}
+table.req th,table.req td{border-bottom:1px solid var(--line);padding:14px;text-align:left;vertical-align:top}
+table.req th{width:9em;color:var(--muted);font-weight:700}
+.tablebox{overflow-x:auto}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:40px}
+.contact p{color:var(--muted)}
+form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #3a3a52;background:#0b0b14;color:#fff;font-size:15px;margin-bottom:6px;font-family:inherit}
+.err{color:#ff8fa8;font-size:13px;min-height:1.3em;margin-bottom:8px}
+.ok{background:#1d2a1d;border:1px solid #5fd08a;border-radius:10px;padding:14px;margin-top:8px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:900px){nav ul{display:none}.biz,.talent,.recruit,.contact{grid-template-columns:1fr}.recruit,.contact{padding:26px}section{padding:50px 0}}
+@media (max-width:480px){.logo{font-size:16px}header.site .btn{padding:10px 16px}.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の会社・架空の人物・架空のデータ。実在の事務所ではありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+<header class="site">
+  <a class="logo" href="#top"><b>NEO</b>KAZE</a>
+  <nav><ul><li><a href="#biz">事業内容</a></li><li><a href="#talent">タレント</a></li><li><a href="#company">会社概要</a></li><li><a href="#recruit">採用情報</a></li></ul></nav>
+  <a class="btn" href="#contact">お問い合わせ</a>
+</header>
+<main id="top">
+  <div class="hero">
+    <small>ENTERTAINMENT AGENCY</small>
+    <h1>稼ぐなら、<em>本気</em>で。<br>推されるなら、<em>最前線</em>で。</h1>
+    <p>ネオカゼ株式会社（架空）は、配信者のマネジメントと企画制作を行うエンタメ事務所です。成果にこだわる人に、チャンスと報酬で応えます。</p>
+    <a class="btn gold" href="#recruit">採用情報を見る</a>
+    <div class="stats">
+      <div><b>2名</b><span>所属タレント（架空）</span></div>
+      <div><b>月1回</b><span>成果に応じた報酬の見直し</span></div>
+      <div><b>24h</b><span>相談できる専任マネージャー</span></div>
+    </div>
+  </div>
+
+  <section id="biz">
+    <div class="eyebrow">BUSINESS</div>
+    <h2>事業内容</h2>
+    <div class="biz">
+      <div><i>01</i><h3>タレントマネジメント</h3><p>配信の企画・スケジュール・収益化の設計まで、専任チームが伴走します。</p></div>
+      <div><i>02</i><h3>企画・コンテンツ制作</h3><p>ライブ配信、動画、グッズ、イベントを一体で企画し、ファンとの接点を増やします。</p></div>
+      <div><i>03</i><h3>プロモーション</h3><p>SNS運用と企業コラボの提案で、認知を数字に変えていきます。</p></div>
+    </div>
+  </section>
+
+  <section id="talent">
+    <div class="eyebrow">TALENT</div>
+    <h2>タレント紹介</h2>
+    <div class="talent">
+      <div class="t">
+        <svg viewBox="0 0 400 300" role="img" aria-label="タレントAのイメージ（SVG）"><rect width="400" height="300" fill="#2b0d2e"/><circle cx="200" cy="130" r="70" fill="#ff2e63"/><circle cx="200" cy="105" r="34" fill="#ffe0e6"/><path d="M110 300c10-80 170-80 180 0z" fill="#ffc83d"/><path d="M0 40L400 0v40z" fill="#7a1fff" opacity=".6"/></svg>
+        <div><small>タレントA（架空）</small><h3>「上を見ないと、景色が変わらない」</h3><p>歌とトークで勝負する配信者。目標は年内にライブ開催。</p></div>
+      </div>
+      <div class="t">
+        <svg viewBox="0 0 400 300" role="img" aria-label="タレントBのイメージ（SVG）"><rect width="400" height="300" fill="#0d1b2e"/><circle cx="200" cy="130" r="70" fill="#7a1fff"/><circle cx="200" cy="105" r="34" fill="#e4dcff"/><path d="M110 300c10-80 170-80 180 0z" fill="#ff2e63"/><path d="M0 260L400 300H0z" fill="#ffc83d" opacity=".6"/></svg>
+        <div><small>タレントB（架空）</small><h3>「結果で黙らせる。それが一番早い」</h3><p>ゲーム実況で頭角を現す実力派。大会への出場を狙う。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recruit">
+    <div class="recruit">
+      <div><div class="eyebrow" style="color:#fff">RECRUIT</div><h2>ゴリゴリ働いて、ちゃんと稼ぐ。</h2>
+        <ul><li>マネージャー・企画・動画編集を募集（架空）</li><li>成果が給与に反映される評価制度</li><li>未経験歓迎。最初の3か月は先輩が同行</li></ul></div>
+      <div><a class="btn gold" href="#contact">エントリーする</a></div>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="eyebrow">COMPANY</div>
+    <h2>会社概要</h2>
+    <div class="tablebox"><table class="req">
+      <tr><th>会社名</th><td>ネオカゼ株式会社（架空）</td></tr>
+      <tr><th>設立</th><td>20XX年4月（架空）</td></tr>
+      <tr><th>事業内容</th><td>タレントマネジメント／企画・コンテンツ制作／プロモーション</td></tr>
+      <tr><th>所在地</th><td>〇〇県△△市（架空の所在地）</td></tr>
+      <tr><th>従業員数</th><td>8名（架空）</td></tr>
+    </table></div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div><h2>お問い合わせ</h2><p>取材・コラボ・採用のご相談はこちらから。2営業日以内にご返信します。</p><p class="sample-note" style="color:#8a8aa3">※見本のフォームです。入力内容はどこにも送信されません（入力の確認だけを行います）。</p></div>
+      <form id="cf" novalidate>
+        <label for="n">お名前</label><input id="n" autocomplete="off" placeholder="例）見本 花子"><div class="err" id="e-n"></div>
+        <label for="m">メールアドレス</label><input id="m" autocomplete="off" placeholder="例）sample@example.com"><div class="err" id="e-m"></div>
+        <label for="k">ご用件</label><select id="k"><option value="">選んでください</option><option>採用について</option><option>取材・コラボ</option><option>その他</option></select><div class="err" id="e-k"></div>
+        <label for="b">内容</label><textarea id="b" rows="3"></textarea><div class="err" id="e-b"></div>
+        <button class="btn gold" type="submit" style="width:100%">この内容で送信する</button>
+        <div class="ok" id="ok" hidden>入力を確認しました。見本のため送信はしていません。</div>
+      </form>
+    </div>
+  </section>
+</main>
+</div>
+<footer>© ネオカゼ株式会社（架空の会社）— このページは自主制作の見本です。会社名・人物・数値はすべて架空です。</footer>
+<script>
+document.getElementById('cf').addEventListener('submit',function(e){
+  e.preventDefault();var ok=true;
+  function v(id,msg){document.getElementById('e-'+id).textContent=msg;if(msg)ok=false;}
+  v('n',document.getElementById('n').value.trim()?'':'お名前を入力してください');
+  v('m',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('m').value.trim())?'':'メールアドレスの形を確かめてください');
+  v('k',document.getElementById('k').value?'':'ご用件を選んでください');
+  v('b',document.getElementById('b').value.trim()?'':'内容を入力してください');
+  document.getElementById('ok').hidden=!ok;
+});
+</script>
+</body>
+</html>
