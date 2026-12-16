@@ -133,9 +133,9 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
       <div><h2>お問い合わせ</h2><p>取材・コラボ・採用のご相談はこちらから。2営業日以内にご返信します。</p><p class="sample-note" style="color:#8a8aa3">※見本のフォームです。入力内容はどこにも送信されません（入力の確認だけを行います）。</p></div>
       <form id="cf" novalidate>
         <label for="n">お名前</label><input id="n" autocomplete="off" placeholder="例）見本 花子"><div class="err" id="e-n"></div>
-        <label for="m">メールアドレス</label><input id="m" autocomplete="off" placeholder="例）sample@example.com"><div class="err" id="e-m"></div>
+        <label for="m">メールアドレス</label><input id="m" type="email" autocomplete="off" placeholder="例）sample@example.com"><div class="err" id="e-m"></div>
         <label for="k">ご用件</label><select id="k"><option value="">選んでください</option><option>採用について</option><option>取材・コラボ</option><option>その他</option></select><div class="err" id="e-k"></div>
-        <label for="b">内容</label><textarea id="b" rows="3"></textarea><div class="err" id="e-b"></div>
+        <label for="b">内容（任意）</label><textarea id="b" rows="3"></textarea>
         <button class="btn gold" type="submit" style="width:100%">この内容で送信する</button>
         <div class="ok" id="ok" hidden>入力を確認しました。見本のため送信はしていません。</div>
       </form>
@@ -151,7 +151,6 @@ document.getElementById('cf').addEventListener('submit',function(e){
   v('n',document.getElementById('n').value.trim()?'':'お名前を入力してください');
   v('m',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('m').value.trim())?'':'メールアドレスの形を確かめてください');
   v('k',document.getElementById('k').value?'':'ご用件を選んでください');
-  v('b',document.getElementById('b').value.trim()?'':'内容を入力してください');
   document.getElementById('ok').hidden=!ok;
 });
 </script>
