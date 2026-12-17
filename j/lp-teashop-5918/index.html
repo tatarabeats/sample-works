@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>日本茶専門店 茶舗ソラノハ（架空）｜ホームページ自主制作の見本</title>
+<meta name="description" content="日本茶専門店のホームページの自主制作見本です。店名・商品・価格・住所はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--bg:#f6f7ef;--green:#2f5a3a;--dark:#1d3a26;--leaf:#dfe9d0;--tea:#b7873f;--ink:#25302a;--muted:#5d6a60;--line:#d9ddc9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 32px);margin-inline:auto}
+header.site{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:20px;color:var(--dark);letter-spacing:.12em}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:14px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:56px 0}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.4;color:var(--dark);margin:0 0 16px}
+.hero p{color:var(--muted);margin:0 0 24px}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700}
+.btn.sub{background:transparent;color:var(--green);border:2px solid var(--green);margin-left:8px}
+.art{background:var(--leaf);border-radius:24px;padding:16px}
+section{padding:48px 0}
+h2{font-size:24px;color:var(--dark);margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:8px 0;font-size:17px;color:var(--green)}
+.price{color:var(--tea);font-weight:700}
+.band{background:var(--leaf)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps div{background:#fff;border-radius:16px;padding:22px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--tea);color:#fff;font-weight:700;margin-bottom:8px}
+.cta{text-align:center;background:var(--dark);color:#fff;border-radius:24px;padding:40px 20px}
+.cta .btn{background:var(--tea)}
+footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+@media(max-width:760px){.hero,.grid,.steps{grid-template-columns:1fr}.hero{padding:32px 0}nav ul{gap:12px}.btn.sub{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の日本茶専門店。店名・商品・価格・住所はすべて架空）</div>
+<div class="wrap">
+<header class="site"><span class="brand">茶舗ソラノハ</span>
+<nav><ul><li><a href="#items">商品</a></li><li><a href="#how">楽しみ方</a></li><li><a href="#shop">店舗</a></li><li><a href="#contact">ご注文</a></li></ul></nav></header>
+<div class="hero">
+<div><h1>朝の一杯が、<br>一日の調子を整える。</h1><p>産地ごとに仕立てた日本茶を、少量ずつお届けする茶舗です。はじめての方向けの飲み比べセットもあります。</p>
+<a class="btn" href="#items">商品を見る</a><a class="btn sub" href="#contact">ご注文について</a></div>
+<div class="art"><svg viewBox="0 0 320 260" role="img" aria-label="茶葉と茶碗のイラスト"><rect width="320" height="260" rx="16" fill="#dfe9d0"/><path d="M60 200c0-60 40-110 100-130 10 60-20 120-100 130z" fill="#2f5a3a"/><path d="M60 200c30-40 60-70 100-130" stroke="#dfe9d0" stroke-width="4" fill="none"/><ellipse cx="225" cy="190" rx="62" ry="12" fill="#c8d4b4"/><path d="M175 140h100c0 40-22 62-50 62s-50-22-50-62z" fill="#fff" stroke="#b7873f" stroke-width="4"/><ellipse cx="225" cy="140" rx="50" ry="8" fill="#8fb36a"/></svg></div>
+</div>
+</div>
+<section id="items"><div class="wrap"><h2>おすすめの商品</h2><p class="lead">価格は税込・すべて架空です。</p>
+<div class="grid">
+<div class="card"><h3>朝摘み煎茶</h3><p>すっきりした香りで、毎日の食卓に合う定番です。</p><p class="price">100g 1,080円</p></div>
+<div class="card"><h3>深蒸し茶</h3><p>濃い緑色とまろやかな味。急須でも手軽に淹れられます。</p><p class="price">100g 980円</p></div>
+<div class="card"><h3>ほうじ茶</h3><p>香ばしく、夜にも飲みやすい一杯です。</p><p class="price">100g 860円</p></div>
+</div></div></section>
+<section class="band" id="how"><div class="wrap"><h2>おいしい淹れ方</h2><p class="lead">道具が少なくても、3つの手順で味が変わります。</p>
+<div class="steps"><div><b>お湯を冷ます</b><p>煎茶は70〜80℃が目安です。</p></div><div><b>茶葉を蒸らす</b><p>急須に注いで約60秒待ちます。</p></div><div><b>最後の一滴まで</b><p>濃さをそろえて、順に注ぎ分けます。</p></div></div></div></section>
+<section id="shop"><div class="wrap"><h2>店舗のご案内</h2><p class="lead">架空の住所・時間です。</p>
+<div class="card"><p>茶舗ソラノハ 本店（架空）<br>営業時間 10:00〜18:00／水曜定休<br>試飲できる小さなカウンターがあります。</p></div></div></section>
+<section id="contact"><div class="wrap"><div class="cta"><h2 style="color:#fff">ご注文・ご相談</h2><p>この見本では送信機能は付けていません。実際の制作では、ご希望のフォームやお問い合わせ先に差し替えます。</p><a class="btn" href="#items">商品一覧へ戻る</a></div></div></section>
+<footer>© 茶舗ソラノハ（架空）／自主制作の見本</footer>
+</body>
+</html>
