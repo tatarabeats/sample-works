@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>旬彩だし膳 かなでる（架空のブランド）｜食品サブスクD2C LP 自主制作の見本</title>
+<meta name="description" content="食品サブスクリプションD2Cのランディングページ自主制作見本です。ブランド・商品・価格・お客様の声はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1b2420;
+  --muted:#58655e;
+  --paper:#f8f5ef;
+  --surface:#ffffff;
+  --surface-tint:#f1ece2;
+  --brand:#1f3d33;
+  --brand-dark:#142922;
+  --gold:#a88246;
+  --gold-soft:#efe5d2;
+  --line:#e1d9ca;
+  --danger:#a3382e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.85 "Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1080px,100% - 36px);margin-inline:auto}
+
+header.site{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--line);
+}
+.logo{text-decoration:none;font-size:21px;font-weight:700;letter-spacing:.1em;color:var(--brand)}
+.logo small{display:block;font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--gold)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  white-space:nowrap;
+  background:var(--brand);color:#fff;text-decoration:none;
+  padding:13px 26px;border-radius:999px;border:0;cursor:pointer;
+  font:700 15px/1.3 system-ui,-apple-system,"Hiragino Sans","Meiryo",sans-serif;
+  box-shadow:0 8px 20px rgba(20,41,34,.18);
+  transition:background .15s ease;
+}
+.btn:hover{background:var(--brand-dark)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.gold:hover{background:#8d6a34}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand);box-shadow:none}
+.btn.full{width:100%}
+
+/* FV */
+.hero{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center;
+  padding:42px 0 64px;
+}
+.hero-kicker{
+  display:inline-block;padding:5px 14px;border-radius:999px;
+  background:var(--gold-soft);color:#6e5122;
+  font:700 12px/1.4 system-ui,sans-serif;letter-spacing:.12em;margin-bottom:16px;
+}
+.hero h1{
+  font-size:clamp(26px,3.7vw,42px);line-height:1.42;margin:0 0 18px;
+  letter-spacing:.04em;color:var(--brand-dark);word-break:keep-all;overflow-wrap:anywhere;
+}
+.hero p.lead{font-size:16px;color:var(--muted);margin:0 0 24px}
+.hero-points{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 26px;
+}
+.hero-point{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;text-align:center;
+}
+.hero-point b{display:block;color:var(--brand);font-size:15px}
+.hero-point span{display:block;font-size:11px;color:var(--muted)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-note{font-size:12px;color:var(--muted);margin-top:10px}
+.hero-visual{
+  background:var(--brand-dark);border-radius:24px;overflow:hidden;
+  box-shadow:0 24px 50px rgba(20,41,34,.22);border:1px solid rgba(168,130,70,.35);
+}
+
+/* Sections */
+section{padding:68px 0;border-top:1px solid var(--line)}
+.section-head{text-align:center;max-width:680px;margin:0 auto 38px}
+.eyebrow{
+  font:700 12px/1 system-ui,sans-serif;letter-spacing:.26em;color:var(--gold);
+  margin-bottom:10px;text-transform:uppercase;
+}
+h2{font-size:clamp(22px,2.8vw,32px);line-height:1.45;margin:0 0 12px;color:var(--brand-dark)}
+.section-head p{margin:0;color:var(--muted);font-size:15px}
+
+/* Worries */
+.worries{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.worry-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;
+}
+.worry-num{
+  display:inline-block;font:700 12px/1 system-ui,sans-serif;color:var(--gold);
+  border:1px solid var(--gold);border-radius:999px;padding:4px 10px;margin-bottom:12px;
+}
+.worry-card h3{margin:0 0 8px;font-size:18px;color:var(--brand-dark)}
+.worry-card p{margin:0;font-size:14px;color:var(--muted)}
+
+/* Reasons */
+.reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.reason{
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;
+}
+.reason-icon{margin-bottom:14px}
+.reason h3{margin:0 0 10px;font-size:19px;color:var(--brand-dark)}
+.reason p{margin:0;font-size:14px;color:var(--muted)}
+
+/* Menu */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dish{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.dish-body{padding:18px 20px 20px;flex:1}
+.dish-tag{
+  display:inline-block;font:700 11px/1 system-ui,sans-serif;
+  background:var(--surface-tint);color:var(--brand);padding:4px 9px;border-radius:6px;margin-bottom:8px;
+}
+.dish h3{margin:0 0 6px;font-size:17px;color:var(--brand-dark)}
+.dish p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.dish-meta{font-size:12px;color:var(--gold);font-weight:700}
+
+/* Offer */
+.offer-box{
+  background:linear-gradient(135deg,#19332a 0%,#24483c 100%);
+  color:#f7f3eb;border-radius:24px;padding:42px 34px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;
+  border:1px solid rgba(168,130,70,.45);
+}
+.offer-badge{
+  display:inline-block;background:var(--gold);color:#fff;
+  font:700 12px/1 system-ui,sans-serif;padding:6px 14px;border-radius:999px;margin-bottom:14px;
+}
+.offer-box h2{color:#fff;margin-bottom:10px}
+.offer-box p{margin:0 0 16px;color:#dbe4df;font-size:15px}
+.offer-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.offer-list li::before{content:"✓ ";color:#e3c184;font-weight:700}
+.price-card{
+  background:#fff;color:var(--ink);border-radius:18px;padding:26px;text-align:center;
+}
+.price-card .regular{font-size:13px;color:var(--muted);text-decoration:line-through}
+.price-card .sale{
+  font:700 38px/1.2 system-ui,sans-serif;color:var(--brand-dark);margin:6px 0 4px;
+}
+.price-card .sale small{font-size:15px;font-weight:600}
+.price-card .per{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:18px}
+.price-card .sub-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* Subscription Terms */
+.terms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.term-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;
+}
+.term-card h3{margin:0 0 8px;font-size:17px;color:var(--brand-dark)}
+.term-card p{margin:0;font-size:14px;color:var(--muted)}
+.terms-table{
+  width:100%;border-collapse:collapse;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px;
+}
+.terms-table th,.terms-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.terms-table th{width:28%;background:var(--surface-tint);color:var(--brand-dark);font-weight:700}
+.terms-table tr:last-child th,.terms-table tr:last-child td{border-bottom:0}
+
+/* Flow */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;
+}
+.step-num{
+  font:700 13px/1 system-ui,sans-serif;color:var(--gold);letter-spacing:.12em;margin-bottom:8px;
+}
+.step h3{margin:0 0 8px;font-size:18px;color:var(--brand-dark)}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+
+/* Voices */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.voice-card{
+  margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;
+}
+.voice-stars{color:var(--gold);font-size:14px;letter-spacing:.12em;margin-bottom:10px}
+.voice-card p{margin:0 0 12px;font-size:14px;color:var(--ink)}
+.voice-card cite{display:block;font-size:12px;color:var(--muted);font-style:normal}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+details.faq{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;
+}
+details.faq summary{
+  cursor:pointer;font-weight:700;color:var(--brand-dark);font-size:15px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--gold);font-size:18px;flex-shrink:0}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+/* Order Demo Form */
+.form-wrap{
+  max-width:680px;margin:0 auto;background:var(--surface);
+  border:1px solid var(--line);border-radius:22px;padding:34px 30px;
+}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--brand-dark)}
+.field input,.field select{
+  width:100%;padding:12px 14px;border:1px solid #cfc5b4;border-radius:10px;
+  font:15px/1.4 system-ui,sans-serif;background:#fff;color:var(--ink);
+}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.err{display:block;min-height:18px;font-size:12px;color:var(--danger);margin-top:4px}
+#done{
+  margin-top:18px;padding:16px 18px;border-radius:12px;
+  background:#eaf4ef;border:1px solid #9dc5b2;color:#183a2d;font-size:14px;
+}
+
+footer{
+  padding:36px 0 54px;border-top:1px solid var(--line);
+  text-align:center;font-size:13px;color:var(--muted);
+}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:24px 0 44px;gap:26px}
+  .hero-points{grid-template-columns:1fr}
+  .worries,.reasons,.menu-grid,.terms-grid,.steps,.voices{grid-template-columns:1fr}
+  .offer-box{grid-template-columns:1fr;padding:28px 20px}
+  .terms-table th{width:36%}
+  section{padding:48px 0}
+  .form-wrap{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空のブランド・架空のデータ。実在の商品・店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">旬彩だし膳 かなでる<small class="sans">SHUNSAI DASHI-ZEN（架空）</small></a>
+    <nav class="sans" aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#reasons">選ばれる理由</a></li>
+        <li><a href="#menu">献立一例</a></li>
+        <li><a href="#offer">初回特典</a></li>
+        <li><a href="#terms">定期ルール</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+    <a class="btn gold" href="#offer">初回セットを見る</a>
+  </header>
+
+  <main id="top">
+    <!-- 1. FV -->
+    <div class="hero">
+      <div>
+        <span class="hero-kicker">管理栄養士監修・無添加冷凍だし惣菜サブスク</span>
+        <h1>忙しい平日の食卓に、<br>料亭仕立ての<wbr>「一番出汁」を。</h1>
+        <p class="lead">枕崎産本枯節と利尻昆布の一番出汁で炊き上げた和惣菜を、作りたてのまま急速冷凍。電子レンジ4分で、心と体を整える一汁三菜が揃います。</p>
+        <div class="hero-points sans">
+          <div class="hero-point"><b>初回 45%OFF</b><span>6食セット 送料無料</span></div>
+          <div class="hero-point"><b>定期縛りなし</b><span>1回のみ解約OK</span></div>
+          <div class="hero-point"><b>添加物不使用</b><span>保存料・着色料ゼロ</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn gold" href="#order">初回限定セットを申し込む</a>
+          <a class="btn ghost" href="#terms">解約条件を確認する</a>
+        </div>
+        <p class="hero-note sans">※初回のお届け後、マイページからいつでもスキップ・解約が可能です。</p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 540 440" role="img">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#173128"/>
+              <stop offset="100%" stop-color="#0e1e18"/>
+            </linearGradient>
+            <linearGradient id="tray" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2e2a26"/>
+              <stop offset="100%" stop-color="#191614"/>
+            </linearGradient>
+            <radialGradient id="dashi" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#e9c882"/>
+              <stop offset="100%" stop-color="#b4843b"/>
+            </radialGradient>
+          </defs>
+          <rect width="540" height="440" fill="url(#bg)"/>
+          <circle cx="445" cy="80" r="90" fill="#a88246" opacity=".12"/>
+          <circle cx="95" cy="360" r="110" fill="#a88246" opacity=".1"/>
+          <!-- 和膳トレー -->
+          <rect x="65" y="95" width="410" height="255" rx="18" fill="url(#tray)" stroke="#a88246" stroke-width="2" stroke-opacity=".5"/>
+          <!-- 主菜皿 -->
+          <ellipse cx="195" cy="195" rx="88" ry="64" fill="#f5f0e6"/>
+          <ellipse cx="195" cy="195" rx="74" ry="52" fill="#e8dfd0"/>
+          <path d="M145 190c22-26 78-24 102 2-18 24-76 28-102-2z" fill="#b86b3a"/>
+          <path d="M162 184c18-10 46-10 66 2" stroke="#7a3f1d" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="222" cy="212" r="12" fill="#4f7c4f"/>
+          <circle cx="164" cy="212" r="10" fill="#d9893d"/>
+          <!-- 椀（出汁） -->
+          <circle cx="368" cy="178" r="56" fill="#231c18" stroke="#a88246" stroke-width="2"/>
+          <circle cx="368" cy="178" r="46" fill="url(#dashi)"/>
+          <circle cx="356" cy="172" r="10" fill="#f7f2e8" opacity=".9"/>
+          <path d="M374 166c8 6 12 16 4 24" stroke="#3c6e47" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- 湯気 -->
+          <g fill="none" stroke="#f6efe4" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+            <path d="M352 108c-8-14 8-22 0-36"/>
+            <path d="M372 102c-8-14 8-22 0-36"/>
+            <path d="M392 110c-8-14 8-22 0-36"/>
+          </g>
+          <!-- 小鉢2つ -->
+          <rect x="115" y="276" width="110" height="52" rx="12" fill="#f4eee2"/>
+          <circle cx="148" cy="302" r="12" fill="#5e8755"/>
+          <circle cx="176" cy="302" r="11" fill="#d8a24a"/>
+          <circle cx="200" cy="302" r="9" fill="#c76643"/>
+          <rect x="246" y="276" width="180" height="52" rx="12" fill="#2a4d41" stroke="#a88246" stroke-width="1"/>
+          <text x="336" y="300" text-anchor="middle" fill="#f7f3eb" font-size="13" font-family="system-ui">国産素材 × 減塩だし</text>
+          <text x="336" y="318" text-anchor="middle" fill="#e2c388" font-size="11" font-family="system-ui">レンジ4分で料亭の一膳（見本図）</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 2. 悩み共感 -->
+    <section id="worries">
+      <div class="section-head">
+        <div class="eyebrow">ISSUE</div>
+        <h2>こんな食卓のお悩みはありませんか？</h2>
+        <p class="sans">仕事と家事を両立する30〜50代の世帯から多く寄せられる声に向き合いました。</p>
+      </div>
+      <div class="worries">
+        <div class="worry-card">
+          <span class="worry-num">悩み 01</span>
+          <h3>平日の夜は自炊の余裕がない</h3>
+          <p class="sans">帰宅が遅い日はつい外食や市販の惣菜に頼りがちで、栄養バランスや塩分が気になってしまう。</p>
+        </div>
+        <div class="worry-card">
+          <span class="worry-num">悩み 02</span>
+          <h3>冷凍弁当は味が濃い・水っぽい</h3>
+          <p class="sans">時短のため冷凍宅食を試したものの、添加物や濃い味付けが合わず続けられなかった。</p>
+        </div>
+        <div class="worry-card">
+          <span class="worry-num">悩み 03</span>
+          <h3>定期購入は解約しにくそうで不安</h3>
+          <p class="sans">回数縛りや電話のみの解約手続きが煩わしく、サブスクを申し込む一歩が踏み出せない。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 選ばれる3つの理由 -->
+    <section id="reasons">
+      <div class="section-head">
+        <div class="eyebrow">WHY KANADERU</div>
+        <h2>「旬彩だし膳 かなでる」が選ばれる3つの理由</h2>
+      </div>
+      <div class="reasons">
+        <div class="reason">
+          <svg class="reason-icon" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#efe5d2"/>
+            <path d="M13 26c0 7 5 11 11 11s11-4 11-11H13z" fill="#1f3d33"/>
+            <path d="M20 21c-2-4 2-6 0-10M28 21c-2-4 2-6 0-10" stroke="#a88246" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <h3>毎朝ひく、国産一番出汁</h3>
+          <p class="sans">鹿児島県枕崎の本枯節と北海道産利尻昆布から丁寧に抽出した一番出汁を使用。塩分2.0g以下に抑えながら、深い旨みを引き出しています。</p>
+        </div>
+        <div class="reason">
+          <svg class="reason-icon" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#efe5d2"/>
+            <path d="M24 12c-8 4-11 11-9 19 8 2 15-1 19-9-3-5-6-8-10-10z" fill="#1f3d33"/>
+            <path d="M16 32l14-14" stroke="#efe5d2" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <h3>保存料・化学調味料不使用</h3>
+          <p class="sans">管理栄養士が監修し、食品添加物を使わず素材の持ち味を活かして調理。急速冷凍技術により、解凍後も水っぽくならず出来たての食感を保ちます。</p>
+        </div>
+        <div class="reason">
+          <svg class="reason-icon" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="#efe5d2"/>
+            <rect x="12" y="16" width="24" height="16" rx="4" fill="none" stroke="#1f3d33" stroke-width="2.8"/>
+            <circle cx="31" cy="24" r="2" fill="#a88246"/>
+            <path d="M16 24h9" stroke="#a88246" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h3>レンジ4分・洗い物ゼロ</h3>
+          <p class="sans">冷凍庫から取り出して電子レンジで温めるだけ。環境に配慮した紙製トレイを採用しているため、食後の片付けも手間がかかりません。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 献立一例 -->
+    <section id="menu">
+      <div class="section-head">
+        <div class="eyebrow">MENU LINEUP</div>
+        <h2>季節ごとに届く、全18種の和惣菜（一例）</h2>
+        <p class="sans">肉・魚・野菜をバランスよく組み合わせた主菜1品＋副菜2品の構成です。</p>
+      </div>
+      <div class="menu-grid">
+        <article class="dish">
+          <svg viewBox="0 0 360 160" aria-hidden="true"><rect width="360" height="160" fill="#233d34"/><ellipse cx="180" cy="86" rx="100" ry="44" fill="#f3ede2"/><path d="M126 84c24-22 82-22 108 0-20 22-84 24-108 0z" fill="#c3743c"/><circle cx="235" cy="96" r="14" fill="#5b8456"/></svg>
+          <div class="dish-body">
+            <span class="dish-tag">人気 No.1</span>
+            <h3>銀だらの利尻昆布だし煮</h3>
+            <p class="sans">脂の乗った銀だらを、一番出汁と本みりんでふっくら炊き上げました。小松菜のお浸し・かぼちゃ煮添え。</p>
+            <div class="dish-meta sans">312kcal / 塩分 1.7g / タンパク質 22.4g</div>
+          </div>
+        </article>
+        <article class="dish">
+          <svg viewBox="0 0 360 160" aria-hidden="true"><rect width="360" height="160" fill="#2b3732"/><ellipse cx="180" cy="86" rx="100" ry="44" fill="#f3ede2"/><circle cx="156" cy="82" r="24" fill="#a85c3a"/><circle cx="204" cy="86" r="22" fill="#b76c45"/><circle cx="180" cy="64" r="12" fill="#e2b45a"/></svg>
+          <div class="dish-body">
+            <span class="dish-tag">国産鶏使用</span>
+            <h3>国産鶏と根菜の旨だし筑前煮</h3>
+            <p class="sans">れんこん・ごぼう・里芋の食感を残しつつ、鶏の旨みと出汁を芯まで染み込ませた定番の一膳。</p>
+            <div class="dish-meta sans">298kcal / 塩分 1.6g / 食物繊維 6.2g</div>
+          </div>
+        </article>
+        <article class="dish">
+          <svg viewBox="0 0 360 160" aria-hidden="true"><rect width="360" height="160" fill="#1f342d"/><ellipse cx="180" cy="86" rx="100" ry="44" fill="#f3ede2"/><rect x="128" y="64" width="104" height="40" rx="14" fill="#d99748"/><circle cx="150" cy="84" r="8" fill="#5e8755"/><circle cx="210" cy="84" r="8" fill="#5e8755"/></svg>
+          <div class="dish-body">
+            <span class="dish-tag">季節限定</span>
+            <h3>真鯛と湯葉の柚子あんかけ</h3>
+            <p class="sans">国産真鯛の蒸し焼きに、爽やかな柚子が香る京風出汁あんを合わせました。ひじき煮・人参しりしり添え。</p>
+            <div class="dish-meta sans">274kcal / 塩分 1.5g / タンパク質 24.1g</div>
+          </div>
+        </article>
+      </div>
+      <p class="sample-note sans" style="text-align:center">※料理名・栄養値は見本のための架空データです。</p>
+    </section>
+
+    <!-- 5. 初回限定オファー -->
+    <section id="offer">
+      <div class="offer-box">
+        <div>
+          <span class="offer-badge">WEB限定・初回特別オファー</span>
+          <h2>まずは6食セットで、<br>一番出汁の味わいをお試しください。</h2>
+          <p class="sans">Shopify 定期購入（サブスクリプション）の初回限定で、通常価格より45%OFF・送料無料でお届けします。</p>
+          <ul class="offer-list sans">
+            <li>人気献立6食（主菜＋副菜2品）を冷凍クール便でお届け</li>
+            <li>継続回数の縛りなし・初回受取後すぐの解約も可能</li>
+            <li>2回目以降は配送間隔（毎週・隔週・4週ごと）を自由に調整</li>
+          </ul>
+        </div>
+        <div class="price-card sans">
+          <div class="regular">通常定期価格 6,480円（税込）＋送料</div>
+          <div class="sale">3,560<small>円（税込）</small></div>
+          <div class="per">1食あたり 約593円・初回送料無料</div>
+          <a class="btn gold full" href="#order">初回限定セットを申し込む</a>
+          <div class="sub-note">※2回目以降は 6,156円（税込・5%OFF）＋送料980円</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 定期購入の安心ルール（縛り・解約条件の明記） -->
+    <section id="terms">
+      <div class="section-head">
+        <div class="eyebrow">SUBSCRIPTION POLICY</div>
+        <h2>定期購入のルールと解約条件</h2>
+        <p class="sans">安心して始めていただけるよう、変更・休止・解約の条件をすべて明記しています。</p>
+      </div>
+      <div class="terms-grid">
+        <div class="term-card">
+          <h3>継続回数の縛りはありません</h3>
+          <p class="sans">初回1回のみのお試し後でも、違約金やキャンセル料なしで解約できます。</p>
+        </div>
+        <div class="term-card">
+          <h3>マイページで30秒手続き</h3>
+          <p class="sans">引き止め電話は一切ありません。スマホ・PCのマイページから24時間いつでも変更・解約可能です。</p>
+        </div>
+        <div class="term-card">
+          <h3>1回スキップ・一時停止も自由</h3>
+          <p class="sans">冷凍庫がいっぱいの週や旅行時は、ワンタップで次回配送をスキップできます。</p>
+        </div>
+      </div>
+      <table class="terms-table sans">
+        <tr><th>定期縛り・解約手数料</th><td>なし（1回目のお受け取り後から解約可能・解約金0円）</td></tr>
+        <tr><th>変更・解約の締切</th><td>次回お届け予定日の <strong>5日前 23:59</strong> まで</td></tr>
+        <tr><th>手続き方法</th><td>ご登録後のマイページ内「定期便の管理」よりいつでも変更・停止・解約可能</td></tr>
+        <tr><th>配送サイクル</th><td>毎週 / 隔週 / 4週間ごと から選択（食数は6食・10食・14食へ変更可能）</td></tr>
+        <tr><th>お支払い方法</th><td>クレジットカード各種（Shopify Payments 対応想定）</td></tr>
+      </table>
+    </section>
+
+    <!-- 7. ご利用の流れ -->
+    <section id="flow">
+      <div class="section-head">
+        <div class="eyebrow">HOW TO ORDER</div>
+        <h2>お申し込みからお届けまでの流れ</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h3>セットと配送間隔を選択</h3>
+          <p class="sans">初回限定6食セットを選び、ご希望のお届け日時と2回目以降の配送サイクルを指定します。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h3>ヤマト冷凍便でお届け</h3>
+          <p class="sans">ご注文から最短3営業日で発送。冷凍庫に収まりやすい薄型パッケージで届きます。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h3>レンジ4分で食卓へ</h3>
+          <p class="sans">食べたい時に電子レンジで温めるだけ。2回目以降はマイページでメニュー入替やスキップが可能です。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. お客様の声 -->
+    <section id="voices">
+      <div class="section-head">
+        <div class="eyebrow">CUSTOMER VOICE</div>
+        <h2>ご利用中のお客様の声（架空の文例）</h2>
+      </div>
+      <div class="voices">
+        <blockquote class="voice-card">
+          <div class="voice-stars" aria-label="星5つ">★★★★★</div>
+          <p class="sans">夫婦ともに残業が多く、平日の夕食づくりが負担でした。かなでるは出汁の香りがしっかりしていて、減塩とは思えない満足感があります。</p>
+          <cite class="sans">40代・共働き世帯（架空の文例）</cite>
+        </blockquote>
+        <blockquote class="voice-card">
+          <div class="voice-stars" aria-label="星5つ">★★★★★</div>
+          <p class="sans">冷凍庫がいっぱいになりそうな時にスマホからすぐスキップできたのが便利でした。定期縛りがないので気軽に続けられます。</p>
+          <cite class="sans">30代・会社員（架空の文例）</cite>
+        </blockquote>
+        <blockquote class="voice-card">
+          <div class="voice-stars" aria-label="星5つ">★★★★★</div>
+          <p class="sans">健康診断をきっかけに食事を見直しました。添加物不使用で原材料がはっきりしているので、家族みんなで安心して食べています。</p>
+          <cite class="sans">50代・ご夫婦で利用（架空の文例）</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 9. Q&A -->
+    <section id="faq">
+      <div class="section-head">
+        <div class="eyebrow">Q &amp; A</div>
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="faq-list sans">
+        <details class="faq" open>
+          <summary>本当に1回だけでも解約できますか？</summary>
+          <p>はい、継続回数の縛りはございません。初回セットをお受け取り後、次回お届け予定日の5日前までにマイページから手続きいただければ、1回のみで解約可能です。</p>
+        </details>
+        <details class="faq">
+          <summary>冷凍庫のスペースはどのくらい必要ですか？</summary>
+          <p>1食あたりの容器サイズは約 縦17cm × 横15cm × 厚さ3.2cm です。6食セットの場合、一般的な家庭用冷蔵庫の冷凍室（引き出し1段）の約3分の1に収まります。</p>
+        </details>
+        <details class="faq">
+          <summary>賞味期限はどのくらいありますか？</summary>
+          <p>お届け日から冷凍保存（-18℃以下）で3か月以上の賞味期限がある商品をお届けします。</p>
+        </details>
+        <details class="faq">
+          <summary>アレルギー対応やメニューの変更はできますか？</summary>
+          <p>2回目以降のお届けでは、マイページから特定原材料を含むメニューを除外してご希望の献立へ差し替えることができます。</p>
+        </details>
+        <details class="faq">
+          <summary>配送できない地域はありますか？</summary>
+          <p>クール便の配送不可地域（一部離島）を除き、日本全国へお届け可能です。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 10. 確認用フォーム（見本デモ） -->
+    <section id="order">
+      <div class="section-head">
+        <div class="eyebrow">TRIAL ORDER DEMO</div>
+        <h2>初回限定セット 申込フォーム（見本デモ）</h2>
+        <p class="sans">画面上の入力確認デモです。送信ボタンを押しても外部への送信や課金は一切行われません。</p>
+      </div>
+      <div class="form-wrap sans">
+        <form id="orderForm" novalidate>
+          <div class="field">
+            <label for="n">お名前（見本入力）</label>
+            <input id="n" name="name" type="text" placeholder="例：山田 花子">
+            <span class="err" id="err-n"></span>
+          </div>
+          <div class="field">
+            <label for="e">メールアドレス（見本入力）</label>
+            <input id="e" name="email" type="email" placeholder="例：sample@example.com">
+            <span class="err" id="err-e"></span>
+          </div>
+          <div class="field">
+            <label for="plan">ご希望の配送サイクル</label>
+            <select id="plan" name="plan">
+              <option value="">選択してください</option>
+              <option value="2w">隔週（2週間ごと）— 一番人気</option>
+              <option value="1w">毎週（1週間ごと）</option>
+              <option value="4w">月1回（4週間ごと）</option>
+            </select>
+            <span class="err" id="err-plan"></span>
+          </div>
+          <button class="btn gold full" type="submit">初回限定 3,560円（税込）で確認する（見本）</button>
+          <div id="done" hidden>
+            入力内容を確認しました（自主制作の見本ページのため、実際の注文やデータ送信は行われていません）。
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="sans">
+  © 旬彩だし膳 かなでる（架空のブランド）— このページは自主制作の見本です。ブランド・商品・価格・お客様の声はすべて架空です。
+</footer>
+
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var n = document.getElementById('n').value.trim();
+  var e = document.getElementById('e').value.trim();
+  var p = document.getElementById('plan').value;
+  var en = document.getElementById('err-n');
+  var ee = document.getElementById('err-e');
+  var ep = document.getElementById('err-plan');
+  var done = document.getElementById('done');
+  en.textContent = n ? '' : 'お名前を入力してください。';
+  ee.textContent = (e && e.indexOf('@') > 0) ? '' : 'メールアドレスの形式で入力してください。';
+  ep.textContent = p ? '' : '配送サイクルを選択してください。';
+  if (!en.textContent && !ee.textContent && !ep.textContent) {
+    done.hidden = false;
+  } else {
+    done.hidden = true;
+  }
+});
+</script>
+</body>
+</html>
