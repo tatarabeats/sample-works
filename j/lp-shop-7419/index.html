@@ -84,10 +84,10 @@ h2{font-size:clamp(22px,3vw,28px);color:var(--deep);margin:0 0 10px;line-height:
 .form-card{background:var(--surface);color:var(--ink);border-radius:16px;padding:24px}
 .field{margin-bottom:14px}
 .field label{display:block;font-size:13px;font-weight:700;color:var(--deep);margin-bottom:6px}
-.field input,.field textarea{width:100%;padding:10px 12px;border:1px solid #d5c6b5;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
-.field textarea{min-height:88px;resize:vertical}
-.form-status{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#eef6ee;border:1px solid #b7d7b7;color:#214e21;font-size:13px;font-weight:600}
-.form-status.show{display:block}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid #d5c6b5;border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+.field textarea{min-height:80px;resize:vertical}
+.err{color:#b42318;font-size:12px;min-height:1.2em;margin-top:4px}
+.form-status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#eef6ee;border:1px solid #b7d7b7;color:#214e21;font-size:13px;font-weight:600}
 .form-note{font-size:12px;color:var(--muted);margin:10px 0 0}
 
 footer{padding:30px 0 36px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
@@ -311,17 +311,28 @@ footer{padding:30px 0 36px;color:var(--muted);font-size:13px;text-align:center;b
         <p>※このページは自主制作の見本のため、入力内容は外部へ送信されません。実際の制作ではご希望のフォームやSNSリンクへ連携します。</p>
       </div>
       <div class="form-card">
-        <form id="sample-form">
+        <form id="sample-form" novalidate>
           <div class="field">
-            <label for="name">お名前</label>
-            <input id="name" name="name" type="text" placeholder="例：山田 花子" required>
+            <label for="name">お名前（必須）</label>
+            <input id="name" name="name" type="text" placeholder="例：山田 花子">
+            <div class="err" id="err-name"></div>
           </div>
           <div class="field">
-            <label for="message">お問い合わせ内容</label>
-            <textarea id="message" name="message" placeholder="例：ギフトボックス3箱のお取り置きについて" required></textarea>
+            <label for="kind">お問い合わせ種別（必須）</label>
+            <select id="kind" name="kind">
+              <option value="">選択してください</option>
+              <option value="reserve">商品のお取り置き</option>
+              <option value="gift">ギフト・詰め合わせのご相談</option>
+              <option value="other">その他のお問い合わせ</option>
+            </select>
+            <div class="err" id="err-kind"></div>
+          </div>
+          <div class="field">
+            <label for="message">ご相談内容（任意）</label>
+            <textarea id="message" name="message" placeholder="例：ギフトボックス3箱のお取り置きについて"></textarea>
           </div>
           <button class="btn" type="submit" style="width:100%">送信内容を確認する（見本）</button>
-          <div id="form-status" class="form-status" role="status" aria-live="polite">入力内容を受け付けました（見本のため外部送信は行われません）。</div>
+          <div id="done" class="form-status" role="status" aria-live="polite" hidden>入力内容を受け付けました（見本のため外部送信は行われません）。</div>
           <p class="form-note">※確認用のデモ動作です。</p>
         </form>
       </div>
@@ -336,7 +347,18 @@ footer{padding:30px 0 36px;color:var(--muted);font-size:13px;text-align:center;b
 <script>
 document.getElementById('sample-form').addEventListener('submit', function(e){
   e.preventDefault();
-  document.getElementById('form-status').classList.add('show');
+  var name = document.getElementById('name').value.trim();
+  var kind = document.getElementById('kind').value;
+  var errName = document.getElementById('err-name');
+  var errKind = document.getElementById('err-kind');
+  var done = document.getElementById('done');
+  errName.textContent = name ? '' : 'お名前を入力してください。';
+  errKind.textContent = kind ? '' : 'お問い合わせ種別を選択してください。';
+  if (!name || !kind) {
+    done.hidden = true;
+    return;
+  }
+  done.hidden = false;
 });
 </script>
 </body>
