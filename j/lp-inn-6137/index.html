@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>宿 そらまどい（架空の宿）｜宿泊施設サイト 自主制作の見本</title>
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{--ink:#1f2a30;--paper:#f4f7f5;--accent:#2f6f6a;--accent-d:#1f4f4b;--muted:#5d6b70;--line:#d9e2df;--card:#fff;--warm:#c98a4b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}svg{max-width:100%;display:block}.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{font-weight:700;font-size:21px;letter-spacing:.14em;text-decoration:none}.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--muted);font-weight:400}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px}nav a{text-decoration:none}
+.btn{display:inline-block;white-space:nowrap;background:var(--accent);color:#fff;text-decoration:none;padding:12px 26px;border-radius:8px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;padding:30px 0 64px}
+.hero h1{font-size:clamp(26px,3.6vw,42px);line-height:1.45;margin:0 0 16px;overflow-wrap:anywhere}
+.lead{color:var(--muted);margin:0 0 24px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(20,50,50,.2)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.3em;color:var(--accent);margin-bottom:8px}
+h2{font-size:clamp(22px,2.8vw,32px);margin:0 0 26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:10px 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15px}
+.price{font-weight:700;color:var(--accent-d)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:11px 8px;text-align:left;vertical-align:top}th{width:7.5em;color:var(--muted);font-weight:400}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.cta{background:var(--accent);color:#fff;text-align:center;border-radius:20px;padding:44px 22px;margin-bottom:64px}.cta .btn{background:#fff;color:var(--accent-d)}
+footer{padding:26px 0 46px;font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:860px){nav ul{display:none}.hero,.grid3,.grid2{grid-template-columns:1fr}section{padding:48px 0}header.site .btn{padding:10px 16px}}
+</style></head><body>
+<div class="sample-ribbon">自主制作の見本です（架空の宿・架空のデータ。実在の施設ではありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+<header class="site"><a class="logo" href="#top">宿 そらまどい<small>山あいの小さな宿（架空）</small></a>
+<nav aria-label="ページ内"><ul><li><a href="#rooms">お部屋</a></li><li><a href="#meal">お食事</a></li><li><a href="#area">周辺案内</a></li><li><a href="#access">アクセス</a></li><li><a href="#faq">よくある質問</a></li></ul></nav>
+<a class="btn" href="#reserve">予約・お問い合わせ</a></header>
+<main id="top">
+<div class="hero"><div>
+<h1>窓いっぱいの空と、<br>湯けむりの朝を。</h1>
+<p class="lead">全7室、山あいに佇む小さな宿です。川音を聞きながらの温泉と、地の野菜を中心にした夕食で、ゆっくり二日分の休みを。</p>
+<div class="actions"><a class="btn" href="#reserve">空室を問い合わせる</a><a class="btn ghost" href="#rooms">お部屋を見る</a></div></div>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 600 420" role="img"><defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9fd0d8"/><stop offset="1" stop-color="#f6e3c8"/></linearGradient></defs>
+<rect width="600" height="420" fill="url(#sky)"/><circle cx="460" cy="110" r="46" fill="#fff3d6"/>
+<path d="M0 270l90-90 80 70 100-120 110 130 80-60 140 110v110H0z" fill="#5f8f86"/><path d="M0 320l120-70 120 60 130-80 230 100v90H0z" fill="#2f6f6a"/>
+<rect x="190" y="250" width="220" height="90" fill="#8a5a36"/><path d="M170 255l130-60 130 60z" fill="#3b2a20"/>
+<g fill="#ffd98a"><rect x="215" y="275" width="30" height="34"/><rect x="285" y="275" width="30" height="34"/><rect x="355" y="275" width="30" height="34"/></g>
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M80 350c-12-18 12-28 0-46"/><path d="M110 354c-12-18 12-28 0-46"/></g></svg></div></div>
+
+<section id="rooms"><div class="eyebrow">ROOMS</div><h2>お部屋（全7室）</h2>
+<div class="grid3">
+<div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" fill="#e6efe9"/><rect x="20" y="40" width="70" height="30" fill="#c98a4b"/><rect x="110" y="20" width="70" height="50" fill="#bcd9de"/></svg><h3>和室 8畳</h3><p>川側の窓と広縁つき。2〜3名向け。</p><p class="price">1名 14,000円〜（1泊2食・税込）</p></div>
+<div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" fill="#eaeee6"/><rect x="15" y="45" width="80" height="25" fill="#6c8f86"/><rect x="110" y="45" width="75" height="25" fill="#6c8f86"/><rect x="60" y="14" width="80" height="22" fill="#bcd9de"/></svg><h3>和洋室 ツイン</h3><p>ベッド2台と畳の小上がり。足腰にやさしい造り。</p><p class="price">1名 16,000円〜（1泊2食・税込）</p></div>
+<div class="card"><svg viewBox="0 0 200 90" aria-hidden="true"><rect width="200" height="90" fill="#f1eadf"/><circle cx="100" cy="55" r="28" fill="#9fd0d8"/><rect x="60" y="20" width="80" height="12" fill="#8a5a36"/></svg><h3>露天風呂つき客室</h3><p>部屋の庭に専用の小さな露天。2名限定。</p><p class="price">1名 24,000円〜（1泊2食・税込）</p></div></div></section>
+
+<section id="meal"><div class="eyebrow">MEAL</div><h2>お食事</h2>
+<div class="grid2"><div class="card"><h3>夕食：山の恵みの会席</h3><p>地の野菜、川魚、飛騨牛ではなく近隣の牧場の豚など、季節ごとに7品前後。アレルギー・苦手な食材は事前にご相談ください。</p></div>
+<div class="card"><h3>朝食：土鍋ごはんの和定食</h3><p>炊きたてのごはんに焼き魚、手作りの漬物。7:30〜9:00、食事処でどうぞ。</p></div></div></section>
+
+<section id="area"><div class="eyebrow">AREA</div><h2>周辺の観光案内</h2>
+<div class="grid3">
+<div class="card"><h3>せせらぎ遊歩道</h3><p>宿から徒歩5分。朝の散歩におすすめ（約1.5km）。</p></div>
+<div class="card"><h3>石橋の展望台</h3><p>車で10分。夕景と星空の名所です。</p></div>
+<div class="card"><h3>朝市広場</h3><p>毎週土日の8時から。地元の野菜と手作りの菓子。</p></div></div></section>
+
+<section id="access"><div class="eyebrow">ACCESS</div><h2>施設情報・アクセス</h2>
+<div class="grid2"><table><tr><th>住所</th><td>〇〇県〇〇郡〇〇町（架空）</td></tr><tr><th>チェックイン</th><td>15:00〜18:00</td></tr><tr><th>チェックアウト</th><td>10:00</td></tr><tr><th>電車</th><td>最寄り駅から送迎バスで20分（要予約）</td></tr><tr><th>お車</th><td>無料駐車場 10台</td></tr></table>
+<svg viewBox="0 0 400 240" role="img" aria-label="周辺の略図（架空）" style="border:1px solid var(--line);border-radius:14px"><rect width="400" height="240" fill="#eef3ef"/><path d="M0 170c80-30 160 30 400-20" stroke="#9fd0d8" stroke-width="18" fill="none"/><path d="M40 20l140 110 180 20" stroke="#c9c2b0" stroke-width="8" fill="none"/><circle cx="180" cy="130" r="10" fill="#c0392b"/><text x="196" y="126" font-size="14" fill="#1f2a30">そらまどい</text><text x="10" y="230" font-size="11" fill="#5d6b70">架空の略図</text></svg></div></section>
+
+<section id="faq"><div class="eyebrow">FAQ</div><h2>よくある質問</h2>
+<details><summary>子ども連れでも泊まれますか？</summary><p>小学生以上のお子さまからご利用いただけます（架空の設定）。</p></details>
+<details><summary>キャンセル料はかかりますか？</summary><p>前日は宿泊料の30％、当日は100％です（架空の設定）。</p></details>
+<details><summary>一人旅でも予約できますか？</summary><p>はい。和室・和洋室は1名からご利用いただけます。</p></details>
+<details><summary>Wi-Fiはありますか？</summary><p>全室で無料でご利用いただけます。</p></details></section>
+
+<section id="reserve" style="border-top:0;padding-top:0"><div class="cta"><h2 style="margin-top:0">ご予約・お問い合わせ</h2><p>この見本では送信機能を置いていません。実案件では、お名前・日程・人数・ご希望のお部屋を入力できる問い合わせフォームと、予約システムへの導線を設置します。</p><a class="btn" href="#top">ページの先頭へ</a></div></section>
+</main>
+<footer>© 宿 そらまどい（架空） ／ 自主制作の見本</footer></div></body></html>
