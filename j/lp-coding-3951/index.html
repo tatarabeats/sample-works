@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>水辺の散歩道と立ち寄りカフェ案内｜コトリバ地域案内（架空）</title>
+<meta name="description" content="2,000文字規模の標準記事流し込みコーディング自主制作見本です。地域名・施設名・営業時間はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1b263b;
+  --muted:#526075;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --line:#d8e2ee;
+  --blue:#1d4e89;
+  --blue-d:#13355f;
+  --blue-soft:#eaf2fb;
+  --coral:#d95d39;
+  --coral-soft:#fdf0ec;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--blue)}
+img,svg{max-width:100%;height:auto;display:block}
+.wrap{width:min(860px,100% - 32px);margin-inline:auto}
+
+header.topbar{background:var(--blue);color:#fff}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.04em}
+.brand small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.top-links{display:flex;gap:16px;list-style:none;margin:0;padding:0;font-size:13px}
+.top-links a{color:#eaf2fb;text-decoration:none}
+
+.crumb{font-size:12px;color:var(--muted);padding:12px 0}
+.crumb a{color:var(--muted);text-decoration:none}
+
+main.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 34px;margin-bottom:44px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:12px}
+.pill{background:var(--coral-soft);color:var(--coral);font-weight:700;padding:3px 10px;border-radius:999px}
+h1{font-size:clamp(22px,3.2vw,30px);line-height:1.4;margin:0 0 14px}
+.intro{color:#334155;margin:0 0 22px}
+
+.hero-visual{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 26px}
+.hero-visual figcaption{background:#f8fafd;font-size:12px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+
+h2{font-size:clamp(18px,2.4vw,22px);margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue);color:var(--blue-d)}
+h3{font-size:17px;margin:20px 0 8px;color:var(--ink)}
+p{margin:0 0 15px}
+
+/* 画像＋テキスト2カラムブロック */
+.media-block{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start;background:#f8fafd;border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0}
+.media-block.reverse{grid-template-columns:1fr 220px}
+.media-thumb{border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.media-body h3{margin-top:0}
+.media-body p:last-child{margin-bottom:0}
+
+/* 施設一覧テーブル */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:18px 0}
+table.spot{width:100%;min-width:500px;border-collapse:collapse;font-size:14px}
+table.spot th,table.spot td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spot thead th{background:var(--blue-soft);color:var(--blue-d);font-weight:700;white-space:nowrap}
+
+/* メモ・アドバイス */
+.memo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.memo-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.memo-card strong{display:block;color:var(--blue-d);margin-bottom:6px;font-size:15px}
+.memo-card ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tip-bar{background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:14px 16px;font-size:14px;margin:18px 0}
+
+/* 同フォーマット展開カード */
+.page-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 28px}
+.p-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#f8fafd;text-decoration:none;color:var(--ink)}
+.p-card span{display:inline-block;font-size:11px;font-weight:700;color:var(--coral);margin-bottom:4px}
+.p-card b{display:block;font-size:14px;line-height:1.45;margin-bottom:4px}
+.p-card small{font-size:12px;color:var(--muted)}
+
+/* フォーム */
+.req-box{border:1px solid var(--line);border-radius:12px;padding:20px;background:#f8fafd}
+.req-box h3{margin-top:0}
+.req-box label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+.req-box input,.req-box select,.req-box textarea{width:100%;padding:10px 12px;border:1px solid #c4d3e3;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.req-box textarea{min-height:70px;resize:vertical}
+.btn{margin-top:14px;width:100%;background:var(--coral);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:700 14px/1.4 inherit;cursor:pointer}
+.btn:hover{background:#bc4b2b}
+.err{color:#b91c1c;font-size:12px;min-height:16px;margin-top:2px}
+.ok{margin-top:12px;padding:10px 12px;border-radius:8px;background:#e6f6ec;color:#14532d;font-size:13px;font-weight:700}
+
+footer{text-align:center;font-size:12px;color:var(--muted);padding:0 16px 36px}
+
+@media (max-width:720px){
+  .top-links{display:none}
+  main.sheet{padding:20px 16px}
+  .media-block,.media-block.reverse,.memo-grid,.page-cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の地域情報サイト・架空の記事データ。実在の施設・団体ではありません）<a href="../../">見本の一覧</a></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">コトリバ地域案内<small>街歩き・立ち寄りスポットガイド（架空）</small></a>
+    <ul class="top-links">
+      <li><a href="#course">見どころ</a></li>
+      <li><a href="#spots">施設一覧</a></li>
+      <li><a href="#tips">訪問メモ</a></li>
+      <li><a href="#request">情報連絡</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="crumb"><a href="#top">ホーム</a> ＞ <a href="#course">南エリア特集</a> ＞ 水辺の散歩道と立ち寄りカフェ案内</div>
+
+  <main class="sheet">
+    <div class="meta-row">
+      <span class="pill">週末散歩コース</span>
+      <span>更新日：2026年12月08日</span>
+      <span>見本構成：2,000文字規模・標準流し込みフォーマット</span>
+    </div>
+
+    <h1>水辺の散歩道と立ち寄りカフェ案内｜半日で巡るミズナギ運河エリア（架空）</h1>
+
+    <p class="intro">駅から歩いて10分ほどで到着するミズナギ運河沿いは、平坦で歩きやすい遊歩道と小さな個人店が並ぶ静かなエリアです。本ページでは、午前中から午後にかけて無理なく回れる約3kmの散策ルートと、途中で立ち寄りやすい3つのスポットを紹介します。</p>
+
+    <figure class="hero-visual">
+      <svg viewBox="0 0 780 280" role="img" aria-label="ミズナギ運河散策マップイメージ">
+        <rect width="780" height="280" fill="#eaf2fb"/>
+        <path d="M0 160 C180 120, 320 210, 520 155 C640 125, 710 150, 780 140 L780 225 C680 235, 560 205, 420 235 C240 270, 120 210, 0 230 Z" fill="#9bc2e6"/>
+        <path d="M70 118 Q260 88 410 112 T700 96" fill="none" stroke="#d95d39" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+        <g>
+          <circle cx="95" cy="115" r="14" fill="#1d4e89"/>
+          <text x="95" y="120" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+          <text x="95" y="88" text-anchor="middle" fill="#1b263b" font-size="13" font-weight="700">南口駅前</text>
+
+          <circle cx="325" cy="105" r="14" fill="#1d4e89"/>
+          <text x="325" y="110" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+          <text x="325" y="78" text-anchor="middle" fill="#1b263b" font-size="13" font-weight="700">レンガ倉庫広場</text>
+
+          <circle cx="535" cy="106" r="14" fill="#d95d39"/>
+          <text x="535" y="111" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+          <text x="535" y="79" text-anchor="middle" fill="#1b263b" font-size="13" font-weight="700">川沿いカフェ</text>
+
+          <circle cx="690" cy="96" r="14" fill="#1d4e89"/>
+          <text x="690" y="101" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">4</text>
+          <text x="690" y="70" text-anchor="middle" fill="#1b263b" font-size="13" font-weight="700">見晴らし橋</text>
+        </g>
+      </svg>
+      <figcaption>散策ルート全体図（架空エリア）：片道約1.5km・往復約40〜60分の平坦コース</figcaption>
+    </figure>
+
+    <section id="course">
+      <h2>エリアの見どころと巡り方</h2>
+      <p>ミズナギ運河沿いの遊歩道は段差が少なく、ベンチや日陰も一定間隔で配置されているため、休日の軽い散歩コースとして親しまれています。午前10時前後は人通りが落ち着いており、川面の景色を眺めながらゆっくり歩けます。</p>
+
+      <div class="media-block">
+        <div class="media-thumb">
+          <svg viewBox="0 0 220 150" role="img" aria-label="レンガ倉庫広場のイラスト">
+            <rect width="220" height="150" fill="#f3e6df"/>
+            <rect x="28" y="48" width="164" height="78" rx="6" fill="#b85c44"/>
+            <polygon points="20,52 110,18 200,52" fill="#7d3625"/>
+            <rect x="52" y="70" width="32" height="30" rx="3" fill="#fff4eb"/>
+            <rect x="136" y="70" width="32" height="30" rx="3" fill="#fff4eb"/>
+            <rect x="96" y="80" width="28" height="46" rx="3" fill="#4f2419"/>
+          </svg>
+        </div>
+        <div class="media-body">
+          <h3>① レンガ倉庫広場と週末マーケット</h3>
+          <p>運河の中ほどにある旧倉庫を改装した広場では、第2・第4土曜日に地元の焼き菓子や雑貨が集まる小規模マーケットが開かれます。屋根付きの休憩スペースもあり、雨天時でも立ち寄りやすい構成です。</p>
+        </div>
+      </div>
+
+      <div class="media-block reverse">
+        <div class="media-body">
+          <h3>② 焙煎所併設の川沿いカフェ「カモメ焙煎（架空）」</h3>
+          <p>見晴らし橋の手前にある小さな焙煎所では、深煎りから浅煎りまで3種類の豆を日替わりで提供しています。テラス席が6席あり、散歩の途中でテイクアウトして運河沿いのベンチで休憩する利用者も多く見られます。</p>
+        </div>
+        <div class="media-thumb">
+          <svg viewBox="0 0 220 150" role="img" aria-label="川沿いカフェのイラスト">
+            <rect width="220" height="150" fill="#eaf2fb"/>
+            <rect x="58" y="64" width="76" height="54" rx="10" fill="#1d4e89"/>
+            <path d="M134 74 h14 a12 12 0 0 1 0 24 h-14" fill="none" stroke="#1d4e89" stroke-width="6"/>
+            <rect x="44" y="118" width="108" height="10" rx="5" fill="#9bc2e6"/>
+            <path d="M80 54 c-6-10 6-16 0-26 M102 54 c-6-10 6-16 0-26" fill="none" stroke="#d95d39" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="spots">
+      <h2>立ち寄りスポット一覧（架空データ）</h2>
+      <p>営業時間や定休日は季節によって変更される場合があります。訪問前に各施設の案内を確認しておくと安心です。</p>
+
+      <div class="table-wrap">
+        <table class="spot">
+          <thead>
+            <tr>
+              <th>スポット名（架空）</th>
+              <th>ジャンル</th>
+              <th>営業時間</th>
+              <th>定休日</th>
+              <th>駅から徒歩</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>レンガ倉庫広場</strong></td>
+              <td>広場・ギャラリー</td>
+              <td>9:00〜18:00</td>
+              <td>月曜</td>
+              <td>約12分</td>
+            </tr>
+            <tr>
+              <td><strong>カモメ焙煎</strong></td>
+              <td>カフェ・豆販売</td>
+              <td>10:00〜17:30</td>
+              <td>火曜・水曜</td>
+              <td>約16分</td>
+            </tr>
+            <tr>
+              <td><strong>水辺のパン工房 ハル</strong></td>
+              <td>ベーカリー</td>
+              <td>8:30〜16:00</td>
+              <td>木曜</td>
+              <td>約14分</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tips">
+      <h2>訪問前に知っておきたいメモ</h2>
+      <div class="memo-grid">
+        <div class="memo-card">
+          <strong>服装と持ち物の目安</strong>
+          <ul>
+            <li>川沿いは風が出やすいため薄手の羽織ものがあると快適</li>
+            <li>舗装路が中心のためスニーカーなど歩きやすい靴が推奨</li>
+            <li>現金のみの屋台もあるため少額の小銭を用意</li>
+          </ul>
+        </div>
+        <div class="memo-card">
+          <strong>アクセスと混雑時間帯</strong>
+          <ul>
+            <li>最寄り駅（ミズナギ駅南口）から平坦ルートで迷いにくい</li>
+            <li>12:00〜14:00はカフェ席が混み合うため午前利用が狙い目</li>
+            <li>駐輪場は広場北側に20台分の無料スペースあり</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tip-bar">
+        <strong>流し込みフォーマットのポイント（見本メモ）：</strong>
+        本ページは「見出し・リード・図版・交互2カラム・一覧テーブル・2列メモ」を共通CSSクラスで定義しています。原稿テキストと画像を差し替えるだけで50〜60ページ規模の量産に対応できる構成です。
+      </div>
+
+      <h3>同じフォーマットで展開できる他エリア記事例</h3>
+      <div class="page-cards">
+        <a class="p-card" href="#top"><span>北エリア</span><b>古書店通りと喫茶店を巡る雨の日コース</b><small>約2,000字・スポット4件</small></a>
+        <a class="p-card" href="#top"><span>東エリア</span><b>高台の展望公園と朝のパン屋めぐり</b><small>約2,100字・スポット3件</small></a>
+        <a class="p-card" href="#top"><span>西エリア</span><b>旧街道の商店街と季節の和菓子店案内</b><small>約1,900字・スポット4件</small></a>
+      </div>
+    </section>
+
+    <section id="request">
+      <div class="req-box">
+        <h3>掲載情報の修正・追加リクエスト（見本フォーム）</h3>
+        <p class="sample-note" style="margin-top:0">※見本のフォームです。入力した内容はどこにも送信されません（入力確認のみ行います）。</p>
+        <form id="spotForm" novalidate>
+          <label for="sname">お名前</label>
+          <input id="sname" autocomplete="off" placeholder="例）見本 花子">
+          <div class="err" id="e-sname"></div>
+
+          <label for="stype">ご連絡の種類</label>
+          <select id="stype">
+            <option value="">選んでください</option>
+            <option>営業時間・定休日の変更連絡</option>
+            <option>新しいスポットの推薦</option>
+            <option>ページ表示や誤字の報告</option>
+          </select>
+          <div class="err" id="e-stype"></div>
+
+          <label for="smsg">内容（任意）</label>
+          <textarea id="smsg" placeholder="具体的な内容をご記入ください"></textarea>
+
+          <button class="btn" type="submit">入力内容を確認する</button>
+          <div class="ok" id="ok" hidden>入力内容を確認しました。見本ページのため送信は行っていません。</div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© コトリバ地域案内（架空の地域情報サイト）— 自主制作のHTML・CSS流し込みコーディング見本です。地名・店名・営業時間はすべて架空です。</footer>
+
+<script>
+document.getElementById('spotForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  function check(id, msg){
+    document.getElementById('e-' + id).textContent = msg;
+    if(msg) ok = false;
+  }
+  check('sname', document.getElementById('sname').value.trim() ? '' : 'お名前を入力してください');
+  check('stype', document.getElementById('stype').value ? '' : 'ご連絡の種類を選んでください');
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>

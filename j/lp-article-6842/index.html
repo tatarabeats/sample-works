@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>省エネ暖房の選び方と電気代を抑える運用ガイド｜ノノハナ生活図鑑（架空）</title>
+<meta name="description" content="長文解説記事（4,000〜8,000文字規模）のHTML・CSS流し込みコーディング自主制作見本です。媒体名・記事内容・数値はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1f2924;
+  --muted:#56665f;
+  --paper:#f6f8f6;
+  --card:#ffffff;
+  --line:#dbe4de;
+  --brand:#1f5c4b;
+  --brand-d:#154235;
+  --brand-soft:#eaf3ef;
+  --accent:#c07822;
+  --accent-soft:#fdf5ea;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 "Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--brand-d)}
+img,svg{max-width:100%;height:auto;display:block}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* ヘッダー */
+header.site-header{background:var(--card);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.site-logo{text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.04em}
+.site-logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+.site-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-size:14px}
+.site-nav a{text-decoration:none;color:var(--ink);font-weight:600}
+.site-nav a:hover{color:var(--brand)}
+
+/* パンくず */
+.breadcrumb{padding:12px 0;font-size:12px;color:var(--muted)}
+.breadcrumb ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.breadcrumb li+li::before{content:"›";margin-right:6px;color:#98a8a0}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+
+/* 2カラム記事レイアウト */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;padding:8px 0 56px}
+.layout>main,.layout>aside{min-width:0}
+article.entry{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px 36px;min-width:0}
+.entry-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:14px}
+.cat-tag{background:var(--brand-soft);color:var(--brand-d);font-weight:700;padding:3px 10px;border-radius:999px;font-size:12px}
+.entry h1{font-size:clamp(22px,3vw,30px);line-height:1.45;margin:0 0 16px;letter-spacing:.02em}
+.lead{font-size:16px;color:#33423b;margin:0 0 22px;padding-left:14px;border-left:3px solid var(--brand)}
+.eyecatch{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:0 0 24px}
+.eyecatch figcaption{font-size:12px;color:var(--muted);background:#f9fbf9;padding:8px 12px;border-top:1px solid var(--line)}
+
+/* 目次 */
+.toc{background:#f9fbf9;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 28px}
+.toc-title{font-weight:700;font-size:14px;color:var(--brand-d);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.toc ol{margin:0;padding-left:20px;font-size:14px;line-height:1.8}
+.toc a{text-decoration:none;color:var(--ink)}
+.toc a:hover{color:var(--brand);text-decoration:underline}
+
+/* 本文見出し・要素 */
+.entry h2{font-size:clamp(19px,2.2vw,23px);line-height:1.45;margin:38px 0 14px;padding:10px 14px;background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 8px 8px 0}
+.entry h3{font-size:18px;line-height:1.5;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.entry p{margin:0 0 16px}
+.mark{background:linear-gradient(transparent 60%,#fde6b8 60%);font-weight:700;padding:0 2px}
+
+.point-box{background:var(--brand-soft);border:1px solid #c4dcd3;border-radius:12px;padding:18px 20px;margin:20px 0}
+.point-box .box-label{font-size:12px;font-weight:700;color:var(--brand-d);letter-spacing:.08em;margin-bottom:6px}
+.point-box ul{margin:0;padding-left:20px}
+.point-box li{margin-bottom:6px}
+
+.caution-box{background:var(--accent-soft);border:1px solid #efd5b3;border-radius:12px;padding:16px 18px;margin:20px 0;font-size:15px}
+.caution-box strong{color:#8c5210;display:block;margin-bottom:4px}
+
+.figure-card{margin:22px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.figure-card figcaption{font-size:12px;color:var(--muted);padding:8px 12px;background:#f9fbf9;border-top:1px solid var(--line)}
+
+/* 比較表 */
+.table-scroll{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:10px}
+table.spec{width:100%;min-width:520px;border-collapse:collapse;font-size:14px;background:#fff}
+table.spec th,table.spec td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec thead th{background:var(--brand);color:#fff;font-weight:700;white-space:nowrap}
+table.spec tbody tr:nth-child(even){background:#fafcfa}
+
+/* ステップリスト */
+.steps{list-style:none;margin:20px 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:#fafcfa;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step-num{width:40px;height:40px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.steps h4{margin:0 0 4px;font-size:16px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+
+/* FAQ */
+.faq details{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fff}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::after{content:"＋";color:var(--brand);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:10px 0 0;font-size:14px;color:var(--muted)}
+
+/* まとめ・関連記事 */
+.summary-card{background:#1f332c;color:#eef5f2;border-radius:14px;padding:22px 24px;margin:28px 0}
+.summary-card h3{margin:0 0 10px;border:0;padding:0;color:#fff}
+.summary-card ul{margin:0;padding-left:20px;font-size:15px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.rel-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fafcfa;text-decoration:none;color:var(--ink);display:block}
+.rel-card small{display:block;font-size:11px;color:var(--brand);font-weight:700;margin-bottom:4px}
+.rel-card strong{font-size:14px;line-height:1.5;display:block}
+
+/* 記事フィードバックフォーム */
+.feedback-box{margin-top:30px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#f9fbf9}
+.feedback-box h3{margin:0 0 6px;border:0;padding:0}
+.feedback-box label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+.feedback-box input,.feedback-box select,.feedback-box textarea{width:100%;padding:10px 12px;border:1px solid #c8d4cd;border-radius:8px;font:inherit;font-size:14px;background:#fff}
+.feedback-box textarea{min-height:76px;resize:vertical}
+.btn-submit{margin-top:14px;background:var(--brand);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:700 14px/1.4 inherit;cursor:pointer;width:100%}
+.btn-submit:hover{background:var(--brand-d)}
+.err{color:#b91c1c;font-size:12px;min-height:16px;margin-top:2px}
+.ok{margin-top:12px;padding:10px 12px;border-radius:8px;background:#e6f6ec;color:#14532d;font-size:13px;font-weight:700}
+
+/* サイドバー */
+aside.sidebar{display:grid;gap:18px}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.side-card h2{font-size:15px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--brand-soft);color:var(--brand-d)}
+.spec-list{margin:0;padding:0;list-style:none;font-size:13px;display:grid;gap:8px}
+.spec-list li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.spec-list span{color:var(--muted)}
+.rank-list{margin:0;padding-left:18px;font-size:13px;display:grid;gap:8px}
+.rank-list a{text-decoration:none;color:var(--ink)}
+
+footer.site-footer{border-top:1px solid var(--line);background:var(--card);padding:26px 0 36px;text-align:center;font-size:12px;color:var(--muted)}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .site-nav{display:none}
+  article.entry{padding:22px 18px}
+  .related-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の解説メディア・架空の原稿データ。実在の媒体ではありません）<a href="../../">見本の一覧</a></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-logo" href="#top">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#1f5c4b"/>
+        <path d="M9 21c0-6 5-11 14-11-1 8-6 13-12 13-1 0-2-.8-2-2z" fill="#e6f3ee"/>
+        <path d="M11 21l9-8" stroke="#1f5c4b" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>ノノハナ生活図鑑<small>住まいと暮らしの解説メディア（架空）</small></span>
+    </a>
+    <nav class="site-nav" aria-label="カテゴリ">
+      <ul>
+        <li><a href="#sec1">基礎知識</a></li>
+        <li><a href="#sec2">機種比較</a></li>
+        <li><a href="#sec3">運用手順</a></li>
+        <li><a href="#sec4">よくある質問</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="#top">ホーム</a></li>
+      <li><a href="#sec1">住まいと設備</a></li>
+      <li aria-current="page">省エネ暖房の選び方と電気代を抑える運用ガイド</li>
+    </ol>
+  </nav>
+
+  <div class="layout" id="top">
+    <main>
+      <article class="entry">
+        <div class="entry-meta">
+          <span class="cat-tag">住まいと設備</span>
+          <span>公開日：2026年11月12日</span>
+          <span>更新日：2026年12月04日</span>
+          <span>見本構成：長文解説フォーマット</span>
+        </div>
+
+        <h1>省エネ暖房の選び方と電気代を抑える運用ガイド｜間取り別の比較から手入れまで徹底解説</h1>
+
+        <p class="lead">冬の光熱費を無理なく抑えるには、部屋の広さと断熱状態に合った暖房器具を選び、立ち上げ時と維持時の使い分けを整理しておくことが大切です。本記事では、代表的な4種類の暖房器具を比較し、毎日の運用手順と点検のポイントをまとめました。</p>
+
+        <figure class="eyecatch">
+          <svg viewBox="0 0 760 320" role="img" aria-label="部屋の空気循環と断熱イメージ図">
+            <rect width="760" height="320" fill="#eef5f1"/>
+            <rect x="44" y="42" width="672" height="236" rx="14" fill="#ffffff" stroke="#c8dad2" stroke-width="2"/>
+            <rect x="76" y="76" width="160" height="44" rx="8" fill="#1f5c4b"/>
+            <text x="156" y="103" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">エアコン（天井付近）</text>
+            <path d="M180 128 C260 190, 380 215, 520 190" fill="none" stroke="#c07822" stroke-width="4" stroke-dasharray="8 6"/>
+            <polygon points="526,188 510,181 513,198" fill="#c07822"/>
+            <circle cx="576" cy="214" r="34" fill="#eaf3ef" stroke="#1f5c4b" stroke-width="2.5"/>
+            <text x="576" y="219" text-anchor="middle" fill="#154235" font-size="13" font-weight="700">循環扇</text>
+            <path d="M552 174 C490 120, 360 100, 260 110" fill="none" stroke="#1f5c4b" stroke-width="3" stroke-dasharray="6 5"/>
+            <polygon points="252,111 267,104 266,120" fill="#1f5c4b"/>
+            <rect x="76" y="214" width="210" height="36" rx="8" fill="#fdf5ea" stroke="#e8c89e"/>
+            <text x="181" y="237" text-anchor="middle" fill="#8c5210" font-size="13" font-weight="700">足元 20〜22℃ を安定維持</text>
+          </svg>
+          <figcaption>図1：天井付近に溜まりやすい暖気を循環させ、設定温度を上げすぎずに体感温度を保つ配置イメージ（架空データ）</figcaption>
+        </figure>
+
+        <nav class="toc" aria-label="目次">
+          <p class="toc-title">この記事の目次</p>
+          <ol>
+            <li><a href="#sec1">暖房器具を選ぶ前に確認したい3つの前提条件</a></li>
+            <li><a href="#sec2">主要4タイプの暖房器具スペック比較表</a></li>
+            <li><a href="#sec3">電気代を抑える4ステップの運用手順</a></li>
+            <li><a href="#sec4">よくある質問と導入前のチェックポイント</a></li>
+          </ol>
+        </nav>
+
+        <section id="sec1">
+          <h2>1. 暖房器具を選ぶ前に確認したい3つの前提条件</h2>
+          <p>暖房の効率は本体性能だけで決まるわけではありません。同じ消費電力でも、<span class="mark">部屋の畳数・窓の面積・滞在時間の長さ</span>によって適した機種は大きく変わります。買い替えや買い足しの前に、まずは自宅の環境を3つの軸で整理しておきましょう。</p>
+
+          <h3>滞在時間が長いリビングと短時間利用の個室を分ける</h3>
+          <p>1日に6時間以上過ごすリビングでは、初期費用がかかってもランニングコストが低いヒートポンプ式のエアコンを主軸にするのが合理的です。反対に、脱衣所や書斎など30分〜1時間程度の利用が中心であれば、立ち上がりが早い小型ヒーターを組み合わせる方が無駄な予熱を減らせます。</p>
+
+          <div class="point-box">
+            <div class="box-label">選定時のチェックリスト</div>
+            <ul>
+              <li>部屋の広さ（木造・鉄筋コンクリートの違いを含めた適用畳数）</li>
+              <li>窓やサッシからの冷気侵入の有無（厚手カーテン・断熱シートの併用可否）</li>
+              <li>1回あたりの連続使用時間と、1日のオン・オフ回数</li>
+            </ul>
+          </div>
+
+          <h3>契約アンペアと同時使用家電のバランスを見る</h3>
+          <p>冬場は電気ケトルや電子レンジ、ドライヤーなど消費電力の大きい家電が重なりやすい季節です。補助暖房を導入する場合は、最大消費電力（W数）を確認し、ブレーカーが落ちない範囲でコンセント回路を分散させておくと安心して運用できます。</p>
+        </section>
+
+        <section id="sec2">
+          <h2>2. 主要4タイプの暖房器具スペック比較表</h2>
+          <p>代表的な暖房器具の特徴を、立ち上がり速度・1時間あたりの目安コスト・向いている部屋の条件でまとめました。表は横スクロールに対応しているため、スマートフォンでも項目を崩さずに比較できます。</p>
+
+          <div class="table-scroll">
+            <table class="spec">
+              <thead>
+                <tr>
+                  <th>器具タイプ</th>
+                  <th>暖まり方</th>
+                  <th>目安コスト（架空試算）</th>
+                  <th>向いている部屋</th>
+                  <th>手入れの頻度</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>エアコン（暖房）</strong></td>
+                  <td>部屋全体を対流で暖める</td>
+                  <td>約12〜28円 / 時間</td>
+                  <td>リビング・寝室（長時間）</td>
+                  <td>フィルター清掃 2週に1回</td>
+                </tr>
+                <tr>
+                  <td><strong>パネルヒーター</strong></td>
+                  <td>ふく射熱で穏やかに暖める</td>
+                  <td>約22〜35円 / 時間</td>
+                  <td>寝室・子ども部屋（静音重視）</td>
+                  <td>表面のホコリ拭き 月1回</td>
+                </tr>
+                <tr>
+                  <td><strong>セラミックファン</strong></td>
+                  <td>温風で足元を素早く暖める</td>
+                  <td>約28〜38円 / 時間</td>
+                  <td>脱衣所・書斎（短時間）</td>
+                  <td>吸気口清掃 2週に1回</td>
+                </tr>
+                <tr>
+                  <td><strong>電気ひざ掛け・カーペット</strong></td>
+                  <td>接触面を直接暖める</td>
+                  <td>約3〜14円 / 時間</td>
+                  <td>デスク下・ソファ周り（補助）</td>
+                  <td>カバー洗濯 シーズン中2回</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 700 220" role="img" aria-label="1時間あたり目安コストの棒グラフ">
+              <rect width="700" height="220" fill="#ffffff"/>
+              <text x="24" y="34" fill="#1f2924" font-size="14" font-weight="700">1時間あたり運転コストの目安比較（架空モデル値）</text>
+              <g font-size="13" fill="#33423b">
+                <text x="24" y="74">エアコン（安定運転）</text>
+                <rect x="210" y="58" width="170" height="22" rx="4" fill="#1f5c4b"/>
+                <text x="390" y="74" font-weight="700">15円</text>
+
+                <text x="24" y="114">電気カーペット（中）</text>
+                <rect x="210" y="98" width="115" height="22" rx="4" fill="#3d856f"/>
+                <text x="335" y="114" font-weight="700">10円</text>
+
+                <text x="24" y="154">パネルヒーター</text>
+                <rect x="210" y="138" width="300" height="22" rx="4" fill="#c07822"/>
+                <text x="520" y="154" font-weight="700">27円</text>
+
+                <text x="24" y="194">セラミックファン（強）</text>
+                <rect x="210" y="178" width="380" height="22" rx="4" fill="#9a5b14"/>
+                <text x="600" y="194" font-weight="700">34円</text>
+              </g>
+            </svg>
+            <figcaption>図2：安定運転時を想定した1時間あたりの目安比較。主暖房と局所暖房の組み合わせが鍵になります。</figcaption>
+          </figure>
+        </section>
+
+        <section id="sec3">
+          <h2>3. 電気代を抑える4ステップの運用手順</h2>
+          <p>機器をそろえたあとは、毎日の操作ルールをシンプルに決めておくと無理なく継続できます。以下の4ステップを目安に見直してみてください。</p>
+
+          <ol class="steps">
+            <li>
+              <div class="step-num">01</div>
+              <div>
+                <h4>エアコンは「自動運転＋下向き風向」を基本にする</h4>
+                <p>弱運転で時間をかけて暖めるより、自動運転で一気に設定温度へ到達させた方がトータルの消費電力を抑えやすくなります。</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">02</div>
+              <div>
+                <h4>30分程度の外出なら電源を切らずに維持する</h4>
+                <p>室温が大きく下がった状態からの再起動は電力消費が跳ね上がるため、短時間の離席では連続運転の方が安定します。</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">03</div>
+              <div>
+                <h4>サーキュレーターを天井向きに弱運転で併用する</h4>
+                <p>天井付近に滞留した暖気を床面へ戻すことで、設定温度を1〜2℃下げても体感温度を保ちやすくなります。</p>
+              </div>
+            </li>
+            <li>
+              <div class="step-num">04</div>
+              <div>
+                <h4>2週間に1回のフィルター清掃をカレンダー登録する</h4>
+                <p>ホコリが詰まると風量が落ちて効率が下がります。掃除機で軽く吸い取るだけでも運転負荷を軽減できます。</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="caution-box">
+            <strong>安全運用上の注意点</strong>
+            セラミックファンヒーターや電気ストーブの周囲には、カーテンや洗濯物などの可燃物を置かないでください。延長コードのたこ足配線は発熱の原因になるため、暖房器具は壁コンセントへ直接接続することを推奨します。
+          </div>
+        </section>
+
+        <section id="sec4">
+          <h2>4. よくある質問と導入前のチェックポイント</h2>
+          <div class="faq">
+            <details open>
+              <summary>Q. 加湿器を併用すると本当に暖かく感じますか？</summary>
+              <p>A. 湿度を45〜55%程度に保つと肌表面からの水分蒸発が穏やかになり、同じ室温でも体感温度が高く感じられます。結露が出ない範囲で併用するのが効果的です。</p>
+            </details>
+            <details>
+              <summary>Q. 古いエアコンのまま補助暖房を足すのと、買い替えはどちらが良いですか？</summary>
+              <p>A. 製造から10年以上経過した機種を毎日長時間使っている場合、省エネ性能の差が大きくなるため、長期視点では主暖房の更新を検討する価値があります。</p>
+            </details>
+            <details>
+              <summary>Q. 寝室では就寝中も暖房をつけっぱなしにすべきですか？</summary>
+              <p>A. 乾燥やのどの負担を防ぐため、就寝1時間前までに部屋を暖め、入眠後はオフタイマーと起床前のオンタイマーを組み合わせる運用が一般的です。</p>
+            </details>
+          </div>
+
+          <div class="summary-card">
+            <h3>この記事のまとめ</h3>
+            <ul>
+              <li>長時間の主暖房はエアコン、短時間の局所暖房は小型ヒーターや電気ひざ掛けで分担する</li>
+              <li>自動運転・下向き風向・サーキュレーターの3点セットで上下の温度ムラを減らす</li>
+              <li>2週に1回のフィルター清掃と窓際の冷気対策で、無理なく省エネを継続する</li>
+            </ul>
+          </div>
+
+          <h3>あわせて読みたい関連記事（同フォーマット展開例）</h3>
+          <div class="related-grid">
+            <a class="rel-card" href="#top"><small>住まいと設備</small><strong>窓の断熱シートと厚手カーテンの効果比較ガイド</strong></a>
+            <a class="rel-card" href="#top"><small>家事と手入れ</small><strong>加湿器のタイプ別メリットと週1回の掃除手順</strong></a>
+            <a class="rel-card" href="#top"><small>光熱費の見直し</small><strong>冬の待機電力を点検するための部屋別チェック表</strong></a>
+          </div>
+
+          <div class="feedback-box" id="contact">
+            <h3>記事内容に関するお問い合わせ（見本フォーム）</h3>
+            <p class="sample-note" style="margin-top:0">※見本のフォームです。入力した内容はどこにも送信されません（入力確認のみ行います）。</p>
+            <form id="articleForm" novalidate>
+              <label for="fname">お名前</label>
+              <input id="fname" autocomplete="off" placeholder="例）見本 太郎">
+              <div class="err" id="e-fname"></div>
+
+              <label for="fcat">ご用件</label>
+              <select id="fcat">
+                <option value="">選んでください</option>
+                <option>記事の内容について質問したい</option>
+                <option>誤字・表記の修正を連絡したい</option>
+                <option>取り上げてほしいテーマを提案したい</option>
+              </select>
+              <div class="err" id="e-fcat"></div>
+
+              <label for="fbody">メッセージ（任意）</label>
+              <textarea id="fbody" placeholder="ご意見やご質問を入力してください"></textarea>
+
+              <button class="btn-submit" type="submit">入力内容を確認する</button>
+              <div class="ok" id="ok" hidden>入力内容を確認しました。見本ページのため送信は行っていません。</div>
+            </form>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <aside class="sidebar" aria-label="サイドバー">
+      <div class="side-card">
+        <h2>流し込み設計メモ（見本仕様）</h2>
+        <ul class="spec-list">
+          <li><span>HTML構造</span><strong>HTML5セマンティック</strong></li>
+          <li><span>CSS設計</span><strong>共通変数・単一スタイル</strong></li>
+          <li><span>対応幅</span><strong>PC 1280px / SP 390px</strong></li>
+          <li><span>想定文字量</span><strong>4,000〜8,000字対応</strong></li>
+          <li><span>主要パーツ</span><strong>目次・表・図版・FAQ</strong></li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <h2>よく読まれている記事</h2>
+        <ol class="rank-list">
+          <li><a href="#top">冬の結露を防ぐ換気タイミングと朝5分の手入れ</a></li>
+          <li><a href="#top">冷蔵庫の整理で消費電力を抑える収納ルール</a></li>
+          <li><a href="#top">賃貸でも原状回復できる隙間風対策グッズ5選</a></li>
+          <li><a href="#top">LED照明の色温度と部屋別の選び方まとめ</a></li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">© ノノハナ生活図鑑（架空の解説メディア）— 自主制作のHTML・CSS流し込みコーディング見本です。媒体名・本文・数値はすべて架空です。</div>
+</footer>
+
+<script>
+document.getElementById('articleForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  function check(id, msg){
+    document.getElementById('e-' + id).textContent = msg;
+    if(msg) ok = false;
+  }
+  check('fname', document.getElementById('fname').value.trim() ? '' : 'お名前を入力してください');
+  check('fcat', document.getElementById('fcat').value ? '' : 'ご用件を選んでください');
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>
