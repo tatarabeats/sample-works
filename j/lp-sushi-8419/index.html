@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>鮨 澪凪（架空の店舗）｜寿司店ホームページ 自主制作の見本</title>
+<meta name="description" content="上質で落ち着いた寿司店のホームページ自主制作見本です。店名・料理・価格・情報はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --bg:#111214;
+  --surface:#181a1e;
+  --surface-2:#202328;
+  --paper:#f5f0e6;
+  --ink:#ece7dd;
+  --muted:#a69f93;
+  --gold:#c6a469;
+  --gold-d:#a9874c;
+  --line:rgba(198,164,105,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;-webkit-font-smoothing:antialiased}
+.sans{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.logo b{font-size:22px;letter-spacing:.18em;font-weight:600;color:var(--paper)}
+.logo small{font-size:11px;letter-spacing:.22em;color:var(--gold)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:13px;letter-spacing:.08em}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--paper)}
+.btn{display:inline-block;white-space:nowrap;background:var(--gold);color:#14120e;text-decoration:none;padding:11px 24px;border-radius:2px;font:700 13px/1.4 system-ui,-apple-system,"Hiragino Sans","Meiryo",sans-serif;letter-spacing:.1em;border:1px solid var(--gold);cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(245,240,230,.35)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0 76px}
+.hero-eyebrow{font-size:11px;letter-spacing:.32em;color:var(--gold);margin-bottom:14px}
+.hero h1{font-size:clamp(28px,3.8vw,44px);line-height:1.45;margin:0 0 20px;font-weight:500;letter-spacing:.08em;color:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{font-size:15px;color:var(--muted);margin:0 0 30px;max-width:34em}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.hero-art{border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+
+section{padding:76px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:var(--gold);margin-bottom:10px}
+h2{font-size:clamp(22px,2.8vw,32px);font-weight:500;margin:0 0 14px;letter-spacing:.1em;color:var(--paper)}
+.sec-lead{color:var(--muted);margin:0 0 34px;max-width:44em;font-size:14px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillar{background:var(--surface);border:1px solid var(--line);padding:28px 24px;border-radius:4px}
+.pillar-num{font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:10px}
+.pillar h3{margin:0 0 10px;font-size:18px;font-weight:500;color:var(--paper);letter-spacing:.06em}
+.pillar p{margin:0;color:var(--muted);font-size:14px}
+
+.courses{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:32px}
+.course-card{background:var(--surface);border:1px solid var(--line);padding:32px 28px;border-radius:4px;position:relative}
+.course-card.featured{border-color:var(--gold);background:linear-gradient(180deg,#1c1d21 0%,#151619 100%)}
+.course-tag{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--gold);border:1px solid var(--line);padding:3px 10px;margin-bottom:12px}
+.course-card h3{margin:0 0 8px;font-size:21px;font-weight:500;color:var(--paper);letter-spacing:.08em}
+.course-price{font-size:24px;color:var(--gold);letter-spacing:.06em;margin:0 0 16px}
+.course-price small{font-size:12px;color:var(--muted);margin-left:6px}
+.course-list{margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.course-list li{padding:5px 0;display:flex;justify-content:space-between;gap:12px}
+
+.drinks{background:var(--surface-2);border:1px solid var(--line);padding:24px 28px;border-radius:4px;display:grid;grid-template-columns:1fr 1fr;gap:14px 36px}
+.drink-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px dashed rgba(198,164,105,.2);padding:8px 0;font-size:14px}
+.drink-row b{font-weight:500;color:var(--paper)}
+.drink-row span{color:var(--gold);white-space:nowrap}
+
+.space-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.space-points{display:grid;gap:16px}
+.space-item{background:var(--surface);border-left:2px solid var(--gold);padding:16px 20px}
+.space-item h3{margin:0 0 6px;font-size:16px;font-weight:500;color:var(--paper)}
+.space-item p{margin:0;font-size:14px;color:var(--muted)}
+
+.info-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:start}
+table.shop{width:100%;border-collapse:collapse;font-size:14px}
+table.shop th,table.shop td{border-bottom:1px solid var(--line);padding:13px 8px;text-align:left;vertical-align:top}
+table.shop th{width:7.5em;color:var(--gold);font-weight:500}
+table.shop td{color:var(--ink)}
+.map-box{border:1px solid var(--line);border-radius:4px;overflow:hidden}
+
+.reserve-box{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:36px 32px;max-width:700px;margin-inline:auto}
+.form-row{margin-bottom:18px}
+.form-row label{display:block;font-size:13px;color:var(--paper);margin-bottom:6px;letter-spacing:.06em}
+.form-row input,.form-row select{width:100%;padding:11px 14px;background:var(--bg);border:1px solid rgba(198,164,105,.35);color:var(--paper);border-radius:2px;font-size:14px;font-family:inherit}
+.form-row input:focus,.form-row select:focus{outline:none;border-color:var(--gold)}
+.err{color:#f87171;font-size:12px;margin-top:5px;min-height:1.2em}
+.done-box{margin-top:18px;padding:16px;border:1px solid var(--gold);background:rgba(198,164,105,.1);color:var(--paper);font-size:14px;border-radius:2px}
+
+footer{padding:32px 0 48px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted)}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  header.site{padding:14px 0}
+  .hero{grid-template-columns:1fr;gap:28px;padding:28px 0 52px}
+  .hero h1{font-size:clamp(24px,6.8vw,34px)}
+  .pillars,.courses,.drinks,.space-grid,.info-grid{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .reserve-box{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の店舗・架空のデータ。実在の店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top"><b>鮨 澪凪</b><small class="sans">MIONAGI（架空）</small></a>
+    <nav class="sans" aria-label="ページ内ナビゲーション">
+      <ul>
+        <li><a href="#concept">こだわり</a></li>
+        <li><a href="#menu">お品書き</a></li>
+        <li><a href="#space">空間</a></li>
+        <li><a href="#access">店舗情報</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#reserve">ご予約</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="hero-eyebrow sans">SHIBUYA PRIVATE SUSHI COUNTER（架空）</div>
+        <h1>静かな白木で、<br>旬の一貫と向き合う夜。</h1>
+        <p class="lead">都会の喧騒から一歩離れた隠れ家で、赤酢の舎利と旬魚が織りなすおまかせを。肩肘張らずに過ごせる上質な空間で、大切な会食から仕事帰りの一献までお迎えします。</p>
+        <div class="actions">
+          <a class="btn" href="#reserve">お席のご予約</a>
+          <a class="btn ghost" href="#menu">おまかせを見る</a>
+        </div>
+        <div class="hero-meta sans">
+          <span>カウンター8席・個室1室</span>
+          <span>17:30〜23:00</span>
+          <span>完全予約制（見本設定）</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 440" role="img">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1e22"/><stop offset="1" stop-color="#0e0f11"/></linearGradient>
+            <linearGradient id="hinoki" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d7be94"/><stop offset=".5" stop-color="#e5cfa8"/><stop offset="1" stop-color="#c9ad7e"/></linearGradient>
+            <radialGradient id="spot" cx="50%" cy="35%" r="55%"><stop offset="0" stop-color="#f3d8a3" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="560" height="440" fill="url(#wall)"/>
+          <rect width="560" height="440" fill="url(#spot)"/>
+          <!-- 格子背景 -->
+          <g stroke="#2a2824" stroke-width="2" opacity=".7">
+            <line x1="70" y1="0" x2="70" y2="270"/><line x1="140" y1="0" x2="140" y2="270"/><line x1="210" y1="0" x2="210" y2="270"/><line x1="280" y1="0" x2="280" y2="270"/><line x1="350" y1="0" x2="350" y2="270"/><line x1="420" y1="0" x2="420" y2="270"/><line x1="490" y1="0" x2="490" y2="270"/>
+          </g>
+          <!-- 白木カウンター -->
+          <polygon points="0,275 560,275 560,440 0,440" fill="url(#hinoki)"/>
+          <rect x="0" y="275" width="560" height="5" fill="#f3e3c6" opacity=".6"/>
+          <!-- 黒石の鮨台 -->
+          <rect x="82" y="292" width="300" height="86" rx="4" fill="#1b1c1f" stroke="#35373d" stroke-width="2"/>
+          <!-- 握り1: 本鮪中トロ -->
+          <g transform="translate(115,314)">
+            <ellipse cx="30" cy="36" rx="28" ry="12" fill="#f1e6d2"/>
+            <path d="M0 24c8-16 52-18 62 0c-4 12-16 14-31 14s-27-2-31-14z" fill="#c94b45"/>
+            <path d="M12 18c10-4 28-4 40 2" stroke="#f2a29b" stroke-width="2" fill="none" opacity=".7"/>
+          </g>
+          <!-- 握り2: 真鯛 -->
+          <g transform="translate(202,314)">
+            <ellipse cx="30" cy="36" rx="28" ry="12" fill="#f1e6d2"/>
+            <path d="M0 24c8-16 52-18 62 0c-4 12-16 14-31 14s-27-2-31-14z" fill="#e9ddd0"/>
+            <path d="M16 20c10-2 22-2 30 3" stroke="#d19a8a" stroke-width="2" fill="none" opacity=".7"/>
+          </g>
+          <!-- 握り3: 玉子・海苔 -->
+          <g transform="translate(289,314)">
+            <ellipse cx="30" cy="36" rx="28" ry="12" fill="#f1e6d2"/>
+            <path d="M2 22c8-14 48-14 58 0c-4 12-16 14-29 14s-25-2-29-14z" fill="#dfae47"/>
+            <rect x="23" y="13" width="14" height="32" rx="1" fill="#182019"/>
+          </g>
+          <!-- 徳利とお猪口 -->
+          <g transform="translate(425,215)">
+            <path d="M28 10h20l-3 18c14 14 22 36 18 68c-2 14-12 22-25 22s-23-8-25-22c-4-32 4-54 18-68z" fill="#2c2f36" stroke="#c6a469" stroke-width="1.5"/>
+            <ellipse cx="38" cy="10" rx="10" ry="3" fill="#141518"/>
+          </g>
+          <g transform="translate(480,310)">
+            <path d="M4 0h34l-5 24c-2 6-6 9-12 9s-10-3-12-9z" fill="#ece7dd" stroke="#c6a469" stroke-width="1.2"/>
+            <ellipse cx="21" cy="2" rx="15" ry="3" fill="#d9cfb8"/>
+          </g>
+          <!-- 暖簾風の金印 -->
+          <rect x="44" y="42" width="54" height="54" rx="2" fill="none" stroke="#c6a469" stroke-width="1.5"/>
+          <text x="71" y="77" text-anchor="middle" fill="#c6a469" font-size="22" font-family="serif">凪</text>
+        </svg>
+      </div>
+    </div>
+
+    <section id="concept">
+      <div class="eyebrow sans">CONCEPT</div>
+      <h2>澪凪の三つの設え</h2>
+      <p class="sec-lead sans">厳選した季節の魚介に丁寧な江戸前の仕事を施し、落ち着いた距離感でおもてなしいたします。</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num sans">01 / SHARI &amp; NETA</div>
+          <h3>旬魚と赤酢の舎利</h3>
+          <p class="sans">毎朝仕入れる天然の魚介を、熟成や昆布締めで最も旨味が開く状態に仕立てます。まろやかな赤酢の舎利と一体になる一貫をお届けします。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num sans">02 / HOSPITALITY</div>
+          <h3>堅苦しくない上質感</h3>
+          <p class="sans">高級店の品格は保ちながら、初めての方でも気負わず会話を楽しめる空気づくりを大切にしています。アレルギーやお好みも柔軟に承ります。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num sans">03 / PAIRING</div>
+          <h3>鮨に寄り添う銘酒</h3>
+          <p class="sans">全国各地の純米酒を中心に、白ワインやシャンパーニュも厳選。お料理の流れに合わせたペアリングのご提案も可能です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="eyebrow sans">OMAKASE MENU</div>
+      <h2>お品書き</h2>
+      <p class="sec-lead sans">季節の移ろいに合わせて内容が変わるおまかせコースをご用意しております。</p>
+      <div class="courses">
+        <div class="course-card">
+          <span class="course-tag sans">STANDARD</span>
+          <h3>夜のおまかせ「凪」</h3>
+          <p class="course-price sans">16,500円<small>（税込・サービス料別）</small></p>
+          <ul class="course-list sans">
+            <li><span>先付け・季節の小鉢</span><span>3品</span></li>
+            <li><span>旬の逸品（焼き物・蒸し物）</span><span>2品</span></li>
+            <li><span>江戸前握り</span><span>10貫</span></li>
+            <li><span>巻物・玉子・お椀・甘味</span><span>一式</span></li>
+          </ul>
+        </div>
+        <div class="course-card featured">
+          <span class="course-tag sans">SIGNATURE</span>
+          <h3>特別おまかせ「澪」</h3>
+          <p class="course-price sans">22,000円<small>（税込・サービス料別）</small></p>
+          <ul class="course-list sans">
+            <li><span>先付け・お造り盛り合わせ</span><span>4品</span></li>
+            <li><span>厳選逸品（のどぐろ塩焼き等）</span><span>3品</span></li>
+            <li><span>特選江戸前握り（雲丹・鮪含む）</span><span>12貫</span></li>
+            <li><span>巻物・玉子・お椀・季節の甘味</span><span>一式</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="drinks sans">
+        <div class="drink-row"><b>厳選日本酒ペアリング（5種）</b><span>5,500円</span></div>
+        <div class="drink-row"><b>グラスシャンパーニュ</b><span>2,200円</span></div>
+        <div class="drink-row"><b>季節の純米大吟醸（一合）</b><span>1,800円〜</span></div>
+        <div class="drink-row"><b>ノンアルコール茶ペアリング（3種）</b><span>2,800円</span></div>
+      </div>
+      <p class="sample-note sans">※料理名・価格は自主制作見本のための架空の設定です。</p>
+    </section>
+
+    <section id="space">
+      <div class="eyebrow sans">SPACE</div>
+      <h2>空間のご案内</h2>
+      <div class="space-grid">
+        <div class="space-points">
+          <div class="space-item">
+            <h3>白木カウンター（8席）</h3>
+            <p class="sans">職人の手仕事を間近に望む一枚板のカウンター。お一人様でのご利用や、ご夫婦・大切な方との語らいに最適です。</p>
+          </div>
+          <div class="space-item">
+            <h3>完全個室（2〜6名様）</h3>
+            <p class="sans">周囲を気にせずお話しいただける落ち着いた個室を1室ご用意。ご接待や会食、記念日の席に広くご利用いただいております。</p>
+          </div>
+          <div class="space-item">
+            <h3>貸切のご相談</h3>
+            <p class="sans">6〜10名様での貸切も事前相談にて承ります。ご予算や進行に合わせた調整も可能です。</p>
+          </div>
+        </div>
+        <div class="map-box" aria-hidden="true">
+          <svg viewBox="0 0 500 320" role="img">
+            <rect width="500" height="320" fill="#16181c"/>
+            <rect x="28" y="28" width="444" height="264" fill="none" stroke="#c6a469" stroke-opacity=".35"/>
+            <!-- カウンター図 -->
+            <rect x="64" y="76" width="230" height="34" rx="2" fill="#d7be94"/>
+            <text x="179" y="98" text-anchor="middle" fill="#14120e" font-size="13" font-family="sans-serif" font-weight="700">白木カウンター（8席）</text>
+            <g fill="#2b2e35" stroke="#c6a469" stroke-width="1">
+              <circle cx="84" cy="134" r="10"/><circle cx="112" cy="134" r="10"/><circle cx="140" cy="134" r="10"/><circle cx="168" cy="134" r="10"/><circle cx="196" cy="134" r="10"/><circle cx="224" cy="134" r="10"/><circle cx="252" cy="134" r="10"/><circle cx="280" cy="134" r="10"/>
+            </g>
+            <!-- 個室図 -->
+            <rect x="330" y="70" width="112" height="164" rx="2" fill="#20232a" stroke="#c6a469" stroke-width="1.5"/>
+            <rect x="356" y="106" width="60" height="92" rx="2" fill="#3a3329"/>
+            <text x="386" y="156" text-anchor="middle" fill="#ece7dd" font-size="12" font-family="sans-serif">完全個室</text>
+            <text x="386" y="174" text-anchor="middle" fill="#a69f93" font-size="11" font-family="sans-serif">2〜6名様</text>
+            <text x="179" y="248" text-anchor="middle" fill="#a69f93" font-size="12" font-family="sans-serif">空間イメージ（見本用レイアウト図）</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="access">
+      <div class="eyebrow sans">ACCESS</div>
+      <h2>店舗情報</h2>
+      <div class="info-grid">
+        <table class="shop sans">
+          <tr><th>店名</th><td>鮨 澪凪（みおなぎ）（架空）</td></tr>
+          <tr><th>所在地</th><td>東京都渋谷区〇〇 1-2-3 〇〇ビル 2F（架空の住所）</td></tr>
+          <tr><th>アクセス</th><td>各線 渋谷駅 徒歩5分（見本設定）</td></tr>
+          <tr><th>営業時間</th><td>17:30〜23:00（最終入店 21:00）</td></tr>
+          <tr><th>定休日</th><td>日曜日・祝日</td></tr>
+          <tr><th>席数</th><td>カウンター8席・完全個室1室（最大6名）</td></tr>
+        </table>
+        <div class="map-box" aria-label="アクセス地図（見本イラスト）">
+          <svg viewBox="0 0 480 280" role="img">
+            <rect width="480" height="280" fill="#181a1f"/>
+            <path d="M0 190h480M0 84h480M135 0v280M330 0v280" stroke="#282b33" stroke-width="20"/>
+            <path d="M0 190h480M0 84h480M135 0v280M330 0v280" stroke="#3f434e" stroke-width="1.5" stroke-dasharray="6 6"/>
+            <rect x="44" y="206" width="76" height="46" rx="3" fill="#2b2f38" stroke="#c6a469" stroke-opacity=".5"/>
+            <text x="82" y="234" text-anchor="middle" fill="#ece7dd" font-size="12" font-family="sans-serif">〇〇駅</text>
+            <circle cx="242" cy="134" r="16" fill="#c6a469"/>
+            <text x="242" y="139" text-anchor="middle" fill="#14120e" font-size="13" font-family="serif" font-weight="700">凪</text>
+            <text x="348" y="54" fill="#a69f93" font-size="11" font-family="sans-serif">地図は見本用のイラスト</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve">
+      <div class="eyebrow sans" style="text-align:center">RESERVATION</div>
+      <h2 style="text-align:center">ご予約・お問い合わせ</h2>
+      <p class="sec-lead sans" style="text-align:center;margin-inline:auto">ご希望のコースとご連絡先をご入力ください。見本ページのため実際には送信されません。</p>
+      <div class="reserve-box sans">
+        <form id="rf" novalidate>
+          <div class="form-row">
+            <label for="n">お名前（必須）</label>
+            <input id="n" name="name" type="text" placeholder="例：見本 太郎">
+            <div class="err" id="en"></div>
+          </div>
+          <div class="form-row">
+            <label for="e">メールアドレス（必須）</label>
+            <input id="e" name="email" type="email" placeholder="例：sample@example.com">
+            <div class="err" id="ee"></div>
+          </div>
+          <div class="form-row">
+            <label for="c">ご希望のコース（必須）</label>
+            <select id="c" name="course">
+              <option value="">選択してください</option>
+              <option value="nagi">夜のおまかせ「凪」（16,500円）</option>
+              <option value="mionagi">特別おまかせ「澪」（22,000円）</option>
+              <option value="other">個室・貸切のご相談</option>
+            </select>
+            <div class="err" id="ec"></div>
+          </div>
+          <button class="btn" type="submit" style="width:100%">予約内容を確認する（見本）</button>
+          <div class="done-box" id="done" hidden>ご入力ありがとうございます。自主制作の見本ページのため、実際の送信・予約は行われません。</div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="sans">© 鮨 澪凪（架空の店舗）— このページは自主制作の見本です。店名・料理・価格・住所はすべて架空です。</footer>
+
+<script>
+document.getElementById('rf').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var n = document.getElementById('n').value.trim();
+  var e = document.getElementById('e').value.trim();
+  var c = document.getElementById('c').value;
+  var ok = true;
+  document.getElementById('en').textContent = n ? '' : 'お名前を入力してください';
+  document.getElementById('ee').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? '' : 'メールアドレスを正しく入力してください';
+  document.getElementById('ec').textContent = c ? '' : 'コースを選択してください';
+  if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) || !c) ok = false;
+  document.getElementById('done').hidden = !ok;
+});
+</script>
+</body>
+</html>

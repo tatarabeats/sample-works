@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>夜活コワーキングカフェ ヨルノハ（架空）｜LP・広告バナー 自主制作の見本</title>
+<meta name="description" content="仕事帰りに24時まで使える夜活コワーキングカフェのLP・広告バナー自主制作見本です。店舗・料金・情報はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --bg:#0d1321;
+  --bg-2:#131b2e;
+  --card:#1a243b;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --amber:#f59e0b;
+  --amber-l:#fcd34d;
+  --amber-d:#d97706;
+  --line:rgba(248,250,252,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1040px,100% - 36px);margin-inline:auto}
+
+header.site{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;border-radius:8px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);display:grid;place-items:center;color:var(--amber-l);font-weight:800;font-size:15px}
+.logo b{font-size:17px;letter-spacing:.06em}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:.12em;font-weight:400}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:13px;color:var(--muted)}
+nav a{text-decoration:none}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;white-space:nowrap;background:var(--amber);color:#111827;text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--amber-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(248,250,252,.3)}
+.btn.ghost:hover{border-color:var(--amber-l);color:var(--amber-l)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 64px}
+.pill{display:inline-block;background:rgba(245,158,11,.14);color:var(--amber-l);border:1px solid rgba(245,158,11,.35);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:16px}
+.hero h1{font-size:clamp(26px,3.8vw,42px);line-height:1.35;margin:0 0 16px;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+.hero h1 em{font-style:normal;color:var(--amber-l)}
+.hero p.lead{color:var(--muted);margin:0 0 26px;font-size:15px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--amber-l)}
+.stat span{font-size:11px;color:var(--muted)}
+.hero-art{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.26em;color:var(--amber-l);margin-bottom:8px}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 12px;line-height:1.35}
+.sec-lead{color:var(--muted);margin:0 0 30px;font-size:14px}
+
+.pains{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.pain-tag{font-size:11px;color:var(--amber-l);font-weight:700;margin-bottom:8px}
+.pain h3{margin:0 0 8px;font-size:16px}
+.pain p{margin:0;font-size:13.5px;color:var(--muted)}
+
+.features{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;gap:16px;align-items:flex-start}
+.feat-ico{flex:0 0 44px;height:44px;border-radius:10px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);display:grid;place-items:center}
+.feat h3{margin:0 0 6px;font-size:16px}
+.feat p{margin:0;font-size:13.5px;color:var(--muted)}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column}
+.plan.rec{border-color:var(--amber);background:linear-gradient(180deg,#212d4a 0%,#161f35 100%)}
+.plan-badge{display:inline-block;align-self:flex-start;background:var(--amber);color:#111827;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+.plan h3{margin:0 0 6px;font-size:18px}
+.plan .price{font-size:26px;font-weight:800;color:var(--amber-l);margin:8px 0 14px}
+.plan .price small{font-size:12px;color:var(--muted);font-weight:400}
+.plan ul{margin:0;padding:0 0 0 18px;font-size:13.5px;color:var(--muted)}
+.plan li{margin-bottom:6px}
+
+.banners{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.banner-card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.banner-card svg{border-radius:10px;width:100%}
+.banner-cap{font-size:12px;color:var(--muted);margin-top:10px}
+
+.reserve-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:30px;align-items:start}
+table.shop{width:100%;border-collapse:collapse;font-size:14px}
+table.shop th,table.shop td{border-bottom:1px solid var(--line);padding:11px 6px;text-align:left;vertical-align:top}
+table.shop th{width:7em;color:var(--amber-l);font-weight:600}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.form-row{margin-bottom:15px}
+.form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.form-row input,.form-row select{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(248,250,252,.2);background:var(--bg);color:var(--ink);font-size:14px;font-family:inherit}
+.form-row input:focus,.form-row select:focus{outline:none;border-color:var(--amber)}
+.err{color:#fca5a5;font-size:12px;margin-top:4px;min-height:1.1em}
+.done-box{margin-top:14px;padding:14px;border-radius:10px;border:1px solid var(--amber);background:rgba(245,158,11,.12);font-size:13.5px}
+
+footer{padding:28px 0 44px;border-top:1px solid var(--line);text-align:center;font-size:12px;color:var(--muted)}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;gap:24px;padding:26px 0 48px}
+  .hero h1{font-size:clamp(24px,6.8vw,32px)}
+  .pains,.features,.plans,.banners,.reserve-wrap{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の店舗・架空のデータ。実在の店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">Y</span>
+      <span><b>ヨルノハ</b><small>NIGHT COWORKING CAFE（架空）</small></span>
+    </a>
+    <nav aria-label="ページ内ナビゲーション">
+      <ul>
+        <li><a href="#features">特徴</a></li>
+        <li><a href="#plan">料金</a></li>
+        <li><a href="#banners">広告バナー例</a></li>
+        <li><a href="#reserve">予約・店舗</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#reserve">今夜使ってみる</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="pill">毎日 24:00 まで営業 ・ 予約なしドロップインOK</span>
+        <h1>仕事帰りの2時間を、<br><em>一番はかどる</em>夜活に。</h1>
+        <p class="lead">「カフェが早く閉まる」「帰宅するとくつろいでしまう」を解決。半個室ワークブースと挽きたてコーヒーを備えた、勉強・副業のための夜活コワーキングカフェです。</p>
+        <div class="actions">
+          <a class="btn" href="#reserve">ドロップイン体験を予約</a>
+          <a class="btn ghost" href="#plan">料金プランを見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>24:00</b><span>まで営業</span></div>
+          <div class="stat"><b>100%</b><span>全席電源＆高速Wi-Fi</span></div>
+          <div class="stat"><b>550円〜</b><span>1時間ドロップイン</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 540 400" role="img">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1120"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+            <radialGradient id="lamp" cx="50%" cy="22%" r="65%"><stop offset="0" stop-color="#fbbf24" stop-opacity=".42"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="540" height="400" fill="url(#sky)"/>
+          <!-- 夜の窓 -->
+          <rect x="40" y="34" width="190" height="175" rx="8" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+          <path d="M168 68a24 24 0 1 0 22 32a18 18 0 1 1-22-32z" fill="#fde68a"/>
+          <g fill="#f8fafc" opacity=".7"><circle cx="80" cy="70" r="2"/><circle cx="118" cy="58" r="1.5"/><circle cx="96" cy="112" r="1.5"/><circle cx="195" cy="130" r="2"/></g>
+          <rect x="52" y="156" width="32" height="53" fill="#1e293b"/><rect x="92" y="138" width="40" height="71" fill="#1e293b"/><rect x="142" y="164" width="34" height="45" fill="#1e293b"/>
+          <g fill="#fbbf24" opacity=".6"><rect x="60" y="168" width="6" height="6"/><rect x="102" y="152" width="6" height="6"/><rect x="116" y="168" width="6" height="6"/><rect x="154" y="176" width="6" height="6"/></g>
+          <!-- デスクランプの光 -->
+          <rect width="540" height="400" fill="url(#lamp)"/>
+          <!-- ペンダントランプ -->
+          <line x1="365" y1="0" x2="365" y2="96" stroke="#64748b" stroke-width="3"/>
+          <path d="M320 132c0-24 20-38 45-38s45 14 45 38z" fill="#f59e0b"/>
+          <ellipse cx="365" cy="132" rx="45" ry="7" fill="#fef3c7"/>
+          <!-- 木目デスク -->
+          <rect x="0" y="286" width="540" height="114" fill="#2c221b"/>
+          <rect x="0" y="286" width="540" height="4" fill="#524033"/>
+          <!-- ノートPC -->
+          <rect x="180" y="196" width="164" height="106" rx="8" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+          <rect x="192" y="208" width="140" height="82" rx="3" fill="#1e293b"/>
+          <rect x="204" y="220" width="70" height="8" rx="2" fill="#f59e0b"/>
+          <rect x="204" y="236" width="110" height="6" rx="2" fill="#64748b"/>
+          <rect x="204" y="248" width="94" height="6" rx="2" fill="#475569"/>
+          <rect x="204" y="260" width="80" height="6" rx="2" fill="#475569"/>
+          <path d="M158 302h208l14 14H144z" fill="#334155"/>
+          <!-- コーヒーカップ -->
+          <rect x="394" y="256" width="46" height="48" rx="6" fill="#f8fafc"/>
+          <path d="M440 268h10a10 10 0 0 1 0 20h-10" fill="none" stroke="#f8fafc" stroke-width="5"/>
+          <path d="M408 246c-4-9 4-14 0-22M424 246c-4-9 4-14 0-22" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".7"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="pain">
+      <div class="eyebrow">PROBLEM</div>
+      <h2>仕事帰りの作業、こんな悩みはありませんか？</h2>
+      <div class="pains">
+        <div class="pain">
+          <div class="pain-tag">お悩み 01</div>
+          <h3>カフェが20時〜21時で閉まる</h3>
+          <p>残業終わりに立ち寄っても、集中してきた頃に閉店時間。腰を据えて取り組める場所が見つからない。</p>
+        </div>
+        <div class="pain">
+          <div class="pain-tag">お悩み 02</div>
+          <h3>家に帰るとつい休んでしまう</h3>
+          <p>帰宅するとソファやスマホに手が伸びてしまい、資格勉強や副業の作業がなかなか進まない。</p>
+        </div>
+        <div class="pain">
+          <div class="pain-tag">お悩み 03</div>
+          <h3>電源やWi-Fiが不安定</h3>
+          <p>一般的なカフェはコンセント席が埋まっていて、オンライン教材や作業ツールが止まりがち。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="eyebrow">FEATURES</div>
+      <h2>ヨルノハが夜活に選ばれる4つの理由</h2>
+      <p class="sec-lead">「あと2時間だけ集中したい」を叶える設備と空気感を整えました。</p>
+      <div class="features">
+        <div class="feat">
+          <div class="feat-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M14 3a8 8 0 1 0 7 11a6.5 6.5 0 1 1-7-11z" fill="#fcd34d"/></svg>
+          </div>
+          <div>
+            <h3>毎日24時まで営業</h3>
+            <p>18時以降の利用が中心。仕事終わりでも時間を気にせず、自分のペースで区切りよく進められます。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2" fill="none" stroke="#fcd34d" stroke-width="2"/><path d="M8 20h8" stroke="#fcd34d" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>集中できる半個室ワークブース</h3>
+            <p>視線を遮る仕切り付きデスクと、Web会議対応の個室ブースを完備。静かな作業エリアと分けています。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9c5-4 11-4 16 0M7 13c3-2.5 7-2.5 10 0M10.5 17a1.5 1.5 0 1 0 3 0" stroke="#fcd34d" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h3>全席電源・高速Wi-Fi・モニター貸出</h3>
+            <p>コンセント・USB-Cポートを全席に設置。外部モニターや膝掛けの無料貸出もあります。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="5" y="7" width="11" height="11" rx="2" fill="none" stroke="#fcd34d" stroke-width="2"/><path d="M16 9h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#fcd34d" stroke-width="2"/></svg>
+          </div>
+          <div>
+            <h3>夜向けのカフェドリンク飲み放題</h3>
+            <p>深煎りコーヒーのほか、夜でも飲みやすいデカフェやハーブティーをフリードリンクでご用意しています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="eyebrow">PRICING</div>
+      <h2>わかりやすい料金プラン</h2>
+      <p class="sec-lead">入会金なし・1時間から気軽に使えるドロップインと、通いやすいナイト会員をご用意。</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>ドロップイン</h3>
+          <div class="price">550円<small> / 1時間（税込）</small></div>
+          <ul>
+            <li>予約不要でそのまま利用OK</li>
+            <li>フリードリンク込み</li>
+            <li>延長 30分ごと 275円</li>
+          </ul>
+        </div>
+        <div class="plan rec">
+          <span class="plan-badge">一番人気</span>
+          <h3>ナイトパス（18:00〜24:00）</h3>
+          <div class="price">1,320円<small> / 1回（税込）</small></div>
+          <ul>
+            <li>最大6時間ゆったり利用</li>
+            <li>半個室ワークブース優先利用</li>
+            <li>デカフェ・ハーブティー飲み放題</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3>月額ナイト会員</h3>
+          <div class="price">9,800円<small> / 月（税込）</small></div>
+          <ul>
+            <li>平日・土日 18:00〜24:00 通い放題</li>
+            <li>専用ロッカー利用オプション可</li>
+            <li>月単位でいつでも解約可能</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sample-note">※プラン名・料金は自主制作見本のための架空の設定です。</p>
+    </section>
+
+    <section id="banners">
+      <div class="eyebrow">AD BANNER SAMPLES</div>
+      <h2>SNS・Web広告バナー展開イメージ（3種）</h2>
+      <p class="sec-lead">LPとトーンを揃えた広告バナーの制作イメージです（すべて架空のコピー・見本レイアウト）。</p>
+      <div class="banners">
+        <div class="banner-card">
+          <svg viewBox="0 0 360 220" role="img" aria-label="バナー案1 24時まで営業訴求">
+            <rect width="360" height="220" fill="#0f172a"/>
+            <circle cx="310" cy="40" r="60" fill="#f59e0b" opacity=".2"/>
+            <rect x="20" y="20" width="128" height="24" rx="12" fill="#f59e0b"/>
+            <text x="84" y="36" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">24:00まで営業</text>
+            <text x="20" y="88" fill="#f8fafc" font-size="22" font-weight="700">仕事帰りの2時間で</text>
+            <text x="20" y="118" fill="#fcd34d" font-size="24" font-weight="800">副業・勉強が進む。</text>
+            <text x="20" y="152" fill="#94a3b8" font-size="12">全席電源・高速Wi-Fi・半個室ブース</text>
+            <rect x="20" y="170" width="160" height="32" rx="16" fill="#f8fafc"/>
+            <text x="100" y="191" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">1時間 550円〜 体験</text>
+          </svg>
+          <div class="banner-cap">案1：24時営業×仕事帰り訴求（検索・ディスプレイ向け）</div>
+        </div>
+        <div class="banner-card">
+          <svg viewBox="0 0 360 220" role="img" aria-label="バナー案2 悩み共感訴求">
+            <rect width="360" height="220" fill="#1e293b"/>
+            <rect x="0" y="0" width="8" height="220" fill="#f59e0b"/>
+            <text x="24" y="46" fill="#94a3b8" font-size="13">「帰宅するとつい休んでしまう…」</text>
+            <text x="24" y="86" fill="#f8fafc" font-size="22" font-weight="700">家でもカフェでもない</text>
+            <text x="24" y="116" fill="#fcd34d" font-size="22" font-weight="800">夜の集中スペース。</text>
+            <rect x="24" y="138" width="312" height="58" rx="8" fill="#0f172a"/>
+            <text x="40" y="164" fill="#f8fafc" font-size="13" font-weight="700">ナイトパス 18:00〜24:00</text>
+            <text x="40" y="184" fill="#fcd34d" font-size="13">1回 1,320円（ドリンク飲み放題付）</text>
+          </svg>
+          <div class="banner-cap">案2：悩み共感×ナイトパス訴求（SNSフィード向け）</div>
+        </div>
+        <div class="banner-card">
+          <svg viewBox="0 0 360 220" role="img" aria-label="バナー案3 ドロップイン気軽さ訴求">
+            <rect width="360" height="220" fill="#172033"/>
+            <rect x="18" y="18" width="324" height="184" rx="10" fill="none" stroke="#f59e0b" stroke-opacity=".5"/>
+            <text x="180" y="64" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700" letter-spacing="2">NIGHT COWORKING CAFE</text>
+            <text x="180" y="102" text-anchor="middle" fill="#f8fafc" font-size="23" font-weight="800">今夜から、予約なしで。</text>
+            <text x="180" y="132" text-anchor="middle" fill="#cbd5e1" font-size="13">デカフェ無料・駅チカ3分・入会金0円</text>
+            <rect x="95" y="152" width="170" height="34" rx="17" fill="#f59e0b"/>
+            <text x="180" y="174" text-anchor="middle" fill="#111827" font-size="13" font-weight="700">詳しく見る →</text>
+          </svg>
+          <div class="banner-cap">案3：予約不要・駅チカ訴求（リターゲティング向け）</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve">
+      <div class="eyebrow">ACCESS &amp; TRIAL</div>
+      <h2>店舗情報・ドロップイン予約</h2>
+      <div class="reserve-wrap">
+        <div>
+          <table class="shop">
+            <tr><th>店名</th><td>夜活コワーキングカフェ ヨルノハ（架空）</td></tr>
+            <tr><th>所在地</th><td>東京都〇〇区△△ 2-4-6 3F（架空の住所）</td></tr>
+            <tr><th>アクセス</th><td>〇〇駅 北口より徒歩3分</td></tr>
+            <tr><th>営業時間</th><td>17:00〜24:00（最終受付 23:00）</td></tr>
+            <tr><th>設備</th><td>半個室18席・Web会議ブース3室・全席電源</td></tr>
+          </table>
+          <p class="sample-note">※見本ページのため、住所・設備は架空の設定です。</p>
+        </div>
+        <div class="form-card">
+          <form id="cf" novalidate>
+            <div class="form-row">
+              <label for="n">お名前（必須）</label>
+              <input id="n" name="name" type="text" placeholder="例：見本 太郎">
+              <div class="err" id="en"></div>
+            </div>
+            <div class="form-row">
+              <label for="e">メールアドレス（必須）</label>
+              <input id="e" name="email" type="email" placeholder="例：sample@example.com">
+              <div class="err" id="ee"></div>
+            </div>
+            <div class="form-row">
+              <label for="p">ご希望のプラン（必須）</label>
+              <select id="p" name="plan">
+                <option value="">選択してください</option>
+                <option value="dropin">ドロップイン（1時間 550円）</option>
+                <option value="nightpass">ナイトパス（18:00〜24:00 1,320円）</option>
+                <option value="member">月額ナイト会員の見学・相談</option>
+              </select>
+              <div class="err" id="ep"></div>
+            </div>
+            <button class="btn" type="submit" style="width:100%">体験予約を確認する（見本）</button>
+            <div class="done-box" id="done" hidden>ご入力ありがとうございます。自主制作の見本ページのため、実際の送信・予約は行われません。</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© 夜活コワーキングカフェ ヨルノハ（架空の店舗）— このページは自主制作の見本です。店舗・料金・バナー内容はすべて架空です。</footer>
+
+<script>
+document.getElementById('cf').addEventListener('submit', function(ev) {
+  ev.preventDefault();
+  var n = document.getElementById('n').value.trim();
+  var e = document.getElementById('e').value.trim();
+  var p = document.getElementById('p').value;
+  var ok = true;
+  document.getElementById('en').textContent = n ? '' : 'お名前を入力してください';
+  document.getElementById('ee').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? '' : 'メールアドレスを正しく入力してください';
+  document.getElementById('ep').textContent = p ? '' : 'プランを選択してください';
+  if (!n || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) || !p) ok = false;
+  document.getElementById('done').hidden = !ok;
+});
+</script>
+</body>
+</html>
