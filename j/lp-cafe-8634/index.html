@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>珈琲と焼菓子 カルメリア（架空）｜カフェ公式サイト 自主制作の見本</title>
+<meta name="description" content="カフェ・飲食店の公式サイト制作の自主制作見本です。店舗・メニュー・価格・所在地はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --bg:#f9f5ee;
+  --surface:#fffdf9;
+  --ink:#2a211b;
+  --muted:#6d5f54;
+  --accent:#3b5c49;
+  --accent-d:#294234;
+  --warm:#9d5a34;
+  --line:#e4d9c9;
+  --soft:#f1e9dc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+.serif{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1080px,100% - 36px);margin-inline:auto}
+
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.logo strong{font-size:21px;letter-spacing:.12em}
+.logo small{font-size:11px;letter-spacing:.18em;color:var(--muted);margin-top:2px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:500}
+nav a{text-decoration:none;padding:4px 0}
+nav a:hover{color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--accent);color:#fff;text-decoration:none;padding:12px 24px;border-radius:999px;font:700 14px/1.3 system-ui,-apple-system,"Hiragino Sans","Meiryo",sans-serif;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--accent-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--soft)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:48px 0 68px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--warm);background:var(--soft);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:clamp(28px,3.8vw,44px);line-height:1.4;margin:0 0 18px;letter-spacing:.04em;word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{font-size:16px;color:var(--muted);margin:0 0 28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 13px;font-size:13px;color:var(--ink)}
+.hero-art{border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(42,33,27,.14);border:1px solid var(--line);background:#2d221b}
+
+section{padding:68px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
+h2{font-size:clamp(23px,2.8vw,32px);margin:0 0 14px;letter-spacing:.04em}
+.sec-lead{margin:0 0 32px;color:var(--muted);max-width:640px;font-size:15px}
+
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card h3{margin:16px 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.menu-group{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.menu-group h3{margin:0 0 14px;font-size:18px;padding-bottom:10px;border-bottom:2px solid var(--accent);display:flex;justify-content:space-between;align-items:baseline}
+.menu-group h3 span{font-size:12px;font-weight:600;letter-spacing:.15em;color:var(--muted)}
+.menu-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.menu-row:last-child{border-bottom:0;padding-bottom:0}
+.menu-row b{font-size:15.5px;display:block}
+.menu-row small{font-size:13px;color:var(--muted)}
+.menu-row .price{font-weight:700;white-space:nowrap;color:var(--ink)}
+
+.seasonal{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.seasonal-card{background:var(--ink);color:#f7f1e6;border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.seasonal-card .tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.15em;background:rgba(255,255,255,.14);color:#f5d5b4;padding:4px 10px;border-radius:999px}
+.seasonal-card h3{margin:0;font-size:19px}
+.seasonal-card p{margin:0;font-size:14px;color:#dfd4c5}
+.seasonal-card .price{font-size:20px;font-weight:700;color:#f5d5b4}
+
+.faq-list{display:grid;gap:12px;max-width:820px}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+details.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";color:var(--accent);font-weight:700;flex-shrink:0}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:12px 0 0;color:var(--muted);font-size:14.5px;padding-top:10px;border-top:1px solid var(--line)}
+
+.access-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+table.shop{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table.shop th,table.shop td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+table.shop tr:last-child th,table.shop tr:last-child td{border-bottom:0}
+table.shop th{width:7.5em;color:var(--muted);font-weight:600;background:var(--soft)}
+.map-box{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+
+.contact-box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:34px;max-width:760px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field.full{grid-column:1 / -1}
+label{font-size:14px;font-weight:700}
+label .req{color:var(--warm);font-size:12px;margin-left:6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:11px 13px;border-radius:10px;border:1px solid #cfc2b0;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.err{display:block;min-height:18px;font-size:12.5px;color:#b91c1c;font-weight:600}
+.done-box{margin-top:18px;padding:16px 18px;border-radius:12px;background:#edf6f0;border:1px solid #a8cfb6;color:#1e4630;font-size:14.5px}
+
+footer{padding:32px 0 48px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid var(--line);margin-top:40px}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:28px 0 48px;gap:26px}
+  .hero h1{font-size:clamp(24px,6.8vw,34px)}
+  .cards-3,.menu-grid,.seasonal,.access-grid,.form-grid{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .contact-box{padding:22px 18px}
+  table.shop th{width:6.2em}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の店舗・架空のデータ。実在の店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">
+      <strong class="serif">カルメリア</strong>
+      <small>CARMELIA ROASTERY &amp; BAKE</small>
+    </a>
+    <nav aria-label="ページ内ナビゲーション">
+      <ul>
+        <li><a href="#concept">店舗のこだわり</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#access">アクセス</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">ご予約・お問い合わせ</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="kicker">SPECIALTY COFFEE &amp; DAILY BAKE</span>
+        <h1 class="serif">挽きたての一杯と、<br>焼き上がりの香りを<wbr>日常に。</h1>
+        <p class="lead">店内の小型焙煎機で毎朝焼き上げる浅煎り・中深煎りの珈琲と、季節の果物を使った焼菓子。朝の出勤前にも、午後の読書にも立ち寄れる街角のカフェです。</p>
+        <div class="actions">
+          <a class="btn" href="#contact">席を予約する</a>
+          <a class="btn ghost" href="#menu">メニューを見る</a>
+        </div>
+        <div class="hero-meta">
+          <span class="pill">自家焙煎豆 6種常備</span>
+          <span class="pill">8:30〜19:00</span>
+          <span class="pill">Wi-Fi・電源席あり</span>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 560 430" role="img">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3c2d23"/>
+              <stop offset="1" stop-color="#201712"/>
+            </linearGradient>
+            <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6c4931"/>
+              <stop offset="1" stop-color="#483020"/>
+            </linearGradient>
+            <linearGradient id="coffeeGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5d321c"/>
+              <stop offset="1" stop-color="#2b1409"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="430" fill="url(#bgGrad)"/>
+          <circle cx="440" cy="95" r="78" fill="#526e5c" opacity=".28"/>
+          <circle cx="115" cy="120" r="56" fill="#c28558" opacity=".18"/>
+          <rect x="0" y="308" width="560" height="122" fill="url(#tableGrad)"/>
+          <line x1="0" y1="308" x2="560" y2="308" stroke="#8a6042" stroke-width="2"/>
+
+          <!-- Steam -->
+          <g fill="none" stroke="#f5eadc" stroke-width="3" stroke-linecap="round" opacity=".55">
+            <path d="M175 135c-10-18 12-28 0-48"/>
+            <path d="M205 128c-10-18 12-28 0-48"/>
+            <path d="M358 182c-8-14 10-22 0-38"/>
+          </g>
+
+          <!-- Pour-over carafe & dripper -->
+          <path d="M148 164h92l-18 46h-56z" fill="#f4eee4"/>
+          <ellipse cx="194" cy="164" rx="46" ry="8" fill="#dfd3c3"/>
+          <path d="M168 210h52l22 108c2 10-5 18-16 18h-64c-11 0-18-8-16-18z" fill="rgba(255,255,255,.16)" stroke="#f4eee4" stroke-width="3"/>
+          <path d="M162 256h64l13 62c1 7-4 13-12 13h-66c-8 0-13-6-12-13z" fill="url(#coffeeGrad)"/>
+          <path d="M238 232c24 0 28 54 4 64" fill="none" stroke="#f4eee4" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Ceramic latte cup -->
+          <ellipse cx="362" cy="336" rx="68" ry="12" fill="#e5d9c8"/>
+          <path d="M312 246h100v54c0 22-22 36-50 36s-50-14-50-36z" fill="#f7f2ea"/>
+          <path d="M412 262c22 0 24 38 0 42" fill="none" stroke="#f7f2ea" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="362" cy="246" rx="50" ry="10" fill="#a6724c"/>
+          <path d="M352 246c6-7 14-7 20 0-6 7-14 7-20 0z" fill="#f7f2ea"/>
+
+          <!-- Baked tart on plate -->
+          <ellipse cx="470" cy="348" rx="54" ry="10" fill="#d8cab6"/>
+          <path d="M430 330h80l-7 16h-66z" fill="#b87c4b"/>
+          <ellipse cx="470" cy="330" rx="40" ry="9" fill="#d9a166"/>
+          <circle cx="462" cy="328" r="6" fill="#6a2e2e"/>
+          <circle cx="477" cy="331" r="5" fill="#46694f"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="concept">
+      <div class="eyebrow">CONCEPT</div>
+      <h2 class="serif">カルメリアの3つのこだわり</h2>
+      <p class="sec-lead">一杯の珈琲と小さな焼菓子が、忙しい一日の区切りになるように。豆の選定から空間づくりまで丁寧に整えています。</p>
+      <div class="cards-3">
+        <div class="card">
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#e8efe9"/>
+            <ellipse cx="23" cy="23" rx="9" ry="13" transform="rotate(-24 23 23)" fill="#6f4328"/>
+            <path d="M19 13c4 6 4 14 8 20" stroke="#f9f5ee" stroke-width="2" fill="none"/>
+          </svg>
+          <h3>毎朝焼く小ロット自家焙煎</h3>
+          <p>産地の個性が引き立つよう、生豆の状態に合わせて1kg単位で焙煎。雑味の少ない澄んだ後味に仕上げています。</p>
+        </div>
+        <div class="card">
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#f3e6d8"/>
+            <path d="M12 27h22l-3 8H15z" fill="#9d5a34"/>
+            <path d="M11 27c2-9 22-9 24 0z" fill="#d89d64"/>
+          </svg>
+          <h3>珈琲に寄り添う手作り焼菓子</h3>
+          <p>北海道産バターと旬の果物を使い、甘さを控えめに焼き上げています。カヌレやタルトは10時頃に焼き上がります。</p>
+        </div>
+        <div class="card">
+          <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+            <circle cx="23" cy="23" r="22" fill="#e8efe9"/>
+            <rect x="12" y="16" width="22" height="14" rx="3" fill="none" stroke="#3b5c49" stroke-width="2.5"/>
+            <path d="M16 34h14M23 30v4" stroke="#3b5c49" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h3>一人でも気兼ねない席設計</h3>
+          <p>窓際のカウンターには電源とWi-Fiを完備。奥には会話を楽しめるテーブル席を用意し、過ごし方に合わせて選べます。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="eyebrow">MENU</div>
+      <h2 class="serif">メニュー紹介</h2>
+      <p class="sec-lead">ハンドドリップは常時6種類の豆からお選びいただけます。テイクアウトも全品対応しています。</p>
+      <div class="menu-grid">
+        <div class="menu-group">
+          <h3>珈琲・ドリンク <span>DRINK</span></h3>
+          <div class="menu-row"><div><b>カルメリアブレンド（Hot / Ice）</b><small>ナッツのような香ばしさと柔らかな甘み</small></div><div class="price">550円</div></div>
+          <div class="menu-row"><div><b>シングルオリジン ハンドドリップ</b><small>エチオピア・コロンビアなど季節の豆</small></div><div class="price">640円</div></div>
+          <div class="menu-row"><div><b>カフェラテ（Hot / Ice）</b><small>低温殺菌牛乳を使用・オーツミルク変更可</small></div><div class="price">620円</div></div>
+          <div class="menu-row"><div><b>自家製レモネードソーダ</b><small>国産レモンをはちみつに漬け込みました</small></div><div class="price">580円</div></div>
+          <div class="menu-row"><div><b>デカフェ ハンドドリップ</b><small>カフェイン99%除去・メキシコ産</small></div><div class="price">620円</div></div>
+        </div>
+
+        <div class="menu-group">
+          <h3>焼菓子・軽食 <span>BAKE &amp; FOOD</span></h3>
+          <div class="menu-row"><div><b>焼きたてカヌレ</b><small>外は香ばしく、中はしっとりとした食感</small></div><div class="price">360円</div></div>
+          <div class="menu-row"><div><b>季節のフルーツタルト</b><small>仕入れにより果物が変わります</small></div><div class="price">640円</div></div>
+          <div class="menu-row"><div><b>焦がしバターのフィナンシェ</b><small>アーモンドの香りが広がる定番の焼菓子</small></div><div class="price">320円</div></div>
+          <div class="menu-row"><div><b>厚切りトーストと自家製ジャム</b><small>8:30〜11:30 モーニング限定</small></div><div class="price">520円</div></div>
+          <div class="menu-row"><div><b>クロックムッシュプレート</b><small>季節のスープ・サラダ付き（11:30〜）</small></div><div class="price">1,180円</div></div>
+        </div>
+      </div>
+
+      <div class="seasonal">
+        <div class="seasonal-card">
+          <span class="tag">SEASONAL SET</span>
+          <h3 class="serif">午後の珈琲と焼菓子ペアリングセット</h3>
+          <p>お好みのハンドドリップ1杯と、本日のタルト・フィナンシェの盛り合わせ。</p>
+          <div class="price">1,250円（税込）</div>
+        </div>
+        <div class="seasonal-card">
+          <span class="tag">COFFEE BEANS</span>
+          <h3 class="serif">自家焙煎コーヒー豆（100g / 200g）</h3>
+          <p>店頭でお好みの挽き目にお挽きします。ギフト用の簡易ラッピングも承ります。</p>
+          <div class="price">880円〜（税込）</div>
+        </div>
+      </div>
+      <p class="sample-note">※メニュー名・価格は見本のための架空の内容です。</p>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">FAQ</div>
+      <h2 class="serif">よくある質問</h2>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>予約なしでも利用できますか？</summary>
+          <p>はい、ご予約なしでもご利用いただけます。土日祝の13:00〜16:00頃は混み合うことが多いため、3名様以上でのご来店は事前のご予約をおすすめしております。</p>
+        </details>
+        <details class="faq">
+          <summary>テイクアウトや珈琲豆だけの購入はできますか？</summary>
+          <p>ドリンク・焼菓子ともにテイクアウト可能です。珈琲豆のみのご購入も歓迎しております。店頭でお使いの器具に合わせた挽き目にお挽きします。</p>
+        </details>
+        <details class="faq">
+          <summary>Wi-Fiや電源席はありますか？</summary>
+          <p>店内全域で無料Wi-Fiをご利用いただけます。窓際カウンター6席にはコンセントとUSBポートをご用意しています。</p>
+        </details>
+        <details class="faq">
+          <summary>カフェインレスのメニューやアレルギー対応はありますか？</summary>
+          <p>メキシコ産のデカフェ珈琲やハーブティーをご用意しています。焼菓子のアレルギー表記は店頭カードに記載しており、スタッフからもご案内いたします。</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="access">
+      <div class="eyebrow">ACCESS</div>
+      <h2 class="serif">アクセス・営業時間</h2>
+      <div class="access-grid">
+        <table class="shop">
+          <tr><th>店舗名</th><td>珈琲と焼菓子 カルメリア（架空）</td></tr>
+          <tr><th>所在地</th><td>架空県〇〇市△△町 2-14-8 1F（架空の住所）</td></tr>
+          <tr><th>アクセス</th><td>〇〇駅 南口より徒歩4分</td></tr>
+          <tr><th>営業時間</th><td>8:30〜19:00（L.O. 18:30）</td></tr>
+          <tr><th>定休日</th><td>水曜日・第2木曜日</td></tr>
+          <tr><th>席数</th><td>22席（カウンター6席・テーブル16席）</td></tr>
+          <tr><th>お支払い</th><td>現金・各種クレジットカード・電子マネー</td></tr>
+        </table>
+
+        <div class="map-box" aria-label="店舗周辺の案内図（見本のイラスト）">
+          <svg viewBox="0 0 480 310" role="img">
+            <rect width="480" height="310" fill="#f1eadf"/>
+            <path d="M0 215h480M0 95h480M135 0v310M340 0v310" stroke="#fffdf9" stroke-width="24"/>
+            <path d="M0 215h480M0 95h480M135 0v310M340 0v310" stroke="#dfd3c2" stroke-width="2" stroke-dasharray="6 7"/>
+            <rect x="34" y="232" width="84" height="54" rx="8" fill="#d3dfd6"/>
+            <text x="76" y="264" font-size="14" font-weight="700" text-anchor="middle" fill="#294234">〇〇駅</text>
+            <rect x="366" y="24" width="88" height="48" rx="8" fill="#e5d7c4"/>
+            <text x="410" y="53" font-size="13" text-anchor="middle" fill="#6d5f54">中央公園</text>
+            <circle cx="242" cy="148" r="18" fill="#3b5c49"/>
+            <path d="M242 175l-10-14h20z" fill="#3b5c49"/>
+            <text x="242" y="153" font-size="12" font-weight="700" text-anchor="middle" fill="#fff">店</text>
+            <text x="242" y="196" font-size="12" font-weight="700" text-anchor="middle" fill="#2a211b">カルメリア（架空）</text>
+            <text x="365" y="294" font-size="11" text-anchor="middle" fill="#7c6e62">※見本用の架空地図イラスト</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="eyebrow">RESERVATION &amp; CONTACT</div>
+      <h2 class="serif">ご予約・お問い合わせ</h2>
+      <p class="sec-lead">お席のご予約や焼菓子のお取り置きはこちらから承ります。見本ページのため、送信しても実際には送られません。</p>
+      <div class="contact-box">
+        <form id="cafeForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="n">お名前<span class="req">必須</span></label>
+              <input id="n" name="name" type="text" placeholder="例：山田 花子">
+              <span class="err" id="err-n"></span>
+            </div>
+            <div class="field">
+              <label for="e">メールアドレス<span class="req">必須</span></label>
+              <input id="e" name="email" type="email" placeholder="例：sample@example.com">
+              <span class="err" id="err-e"></span>
+            </div>
+            <div class="field">
+              <label for="t">お電話番号<span class="req">必須</span></label>
+              <input id="t" name="tel" type="tel" placeholder="例：090-0000-0000">
+              <span class="err" id="err-t"></span>
+            </div>
+            <div class="field">
+              <label for="k">ご用件<span class="req">必須</span></label>
+              <select id="k" name="kind">
+                <option value="">選択してください</option>
+                <option value="席の予約">お席のご予約</option>
+                <option value="テイクアウト">テイクアウト・お取り置き</option>
+                <option value="その他">貸切・その他のお問い合わせ</option>
+              </select>
+              <span class="err" id="err-k"></span>
+            </div>
+            <div class="field full">
+              <label for="m">ご希望日時・人数・メッセージ（任意）</label>
+              <textarea id="m" name="message" rows="3" placeholder="例：土曜日14時頃、2名で利用希望です。"></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">入力内容を確認する（見本）</button>
+          <div class="done-box" id="done" hidden>
+            <strong>受付確認の表示テストが完了しました。</strong><br>
+            自主制作の見本ページのため、入力内容はどこにも送信・保存されません。
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>© 珈琲と焼菓子 カルメリア（架空）— このページは自主制作の見本です。店舗・メニュー・価格・所在地はすべて架空です。</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('cafeForm');
+  const done = document.getElementById('done');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const n = document.getElementById('n').value.trim();
+    const e = document.getElementById('e').value.trim();
+    const t = document.getElementById('t').value.trim();
+    const k = document.getElementById('k').value;
+    document.getElementById('err-n').textContent = n ? '' : 'お名前を入力してください';
+    document.getElementById('err-e').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? '' : '正しいメールアドレスを入力してください';
+    document.getElementById('err-t').textContent = t ? '' : 'お電話番号を入力してください';
+    document.getElementById('err-k').textContent = k ? '' : 'ご用件を選択してください';
+    const ok = n && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && t && k;
+    done.hidden = !ok;
+  });
+})();
+</script>
+</body>
+</html>

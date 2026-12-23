@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>株式会社ベルノア貿易（架空）｜輸入・卸売企業コーポレートサイト 自主制作の見本</title>
+<meta name="description" content="輸入食品・化粧品・健康関連商品を扱う卸売企業のコーポレートサイト自主制作見本です。社名・事業内容・取扱商品・所在地はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --bg:#f5f7fa;
+  --surface:#ffffff;
+  --ink:#142235;
+  --navy:#193556;
+  --navy-d:#10243d;
+  --accent:#216583;
+  --muted:#556578;
+  --line:#dce3ec;
+  --soft:#edf2f7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1100px,100% - 36px);margin-inline:auto}
+
+header.site{background:var(--surface);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--navy);display:grid;place-items:center;flex-shrink:0}
+.logo-text{display:flex;flex-direction:column;line-height:1.2}
+.logo-text strong{font-size:17px;letter-spacing:.04em;color:var(--navy)}
+.logo-text small{font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:600}
+nav a{text-decoration:none}
+nav a:hover{color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--navy);color:#fff;text-decoration:none;padding:11px 22px;border-radius:8px;font:700 14px/1.3 system-ui,-apple-system,"Hiragino Sans","Meiryo",sans-serif;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--navy-d)}
+.btn.outline{background:var(--surface);color:var(--navy);border:1px solid var(--navy)}
+.btn.outline:hover{background:var(--soft)}
+
+.hero-band{background:linear-gradient(135deg,#ffffff 0%,#eef4f9 100%);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:54px 0 62px}
+.kicker{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--accent);background:#e3eff5;padding:5px 12px;border-radius:6px;margin-bottom:16px}
+.hero h1{font-size:clamp(26px,3.5vw,40px);line-height:1.38;margin:0 0 18px;letter-spacing:.02em;color:var(--navy);word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{font-size:15.5px;color:var(--muted);margin:0 0 26px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.metric strong{display:block;font-size:18px;color:var(--navy);line-height:1.3}
+.metric span{font-size:12px;color:var(--muted)}
+.hero-visual{border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px rgba(20,34,53,.1);background:var(--navy)}
+
+section{padding:64px 0}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--accent);margin-bottom:6px}
+h2{font-size:clamp(22px,2.7vw,30px);margin:0 0 12px;color:var(--navy);letter-spacing:.02em}
+.sec-lead{margin:0 0 32px;color:var(--muted);max-width:680px;font-size:15px}
+
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.biz-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+section.alt .biz-card{background:var(--bg)}
+.biz-num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.14em}
+.biz-card h3{margin:0;font-size:18px;color:var(--navy)}
+.biz-card p{margin:0;font-size:14.5px;color:var(--muted)}
+
+.cms-note{margin-top:26px;background:#eef5f9;border:1px solid #c9dfec;border-radius:12px;padding:16px 20px;font-size:14px;color:var(--navy)}
+.cms-note strong{display:block;margin-bottom:4px}
+
+.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.prod-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:136px 1fr}
+.prod-thumb{background:var(--soft);display:grid;place-items:center;padding:16px}
+.prod-body{padding:20px 22px}
+.prod-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--accent);background:#e3eff5;padding:2px 9px;border-radius:4px;margin-bottom:8px}
+.prod-body h3{margin:0 0 6px;font-size:17.5px;color:var(--navy)}
+.prod-body p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.prod-list{margin:0;padding:0;list-style:none;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--ink)}
+.prod-list li{background:var(--soft);padding:3px 9px;border-radius:4px}
+
+.company-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+table.profile{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+table.profile th,table.profile td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top}
+table.profile tr:last-child th,table.profile tr:last-child td{border-bottom:0}
+table.profile th{width:8.5em;background:var(--soft);color:var(--navy);font-weight:700}
+
+.news-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+.news-box h3{margin:0 0 14px;font-size:16.5px;color:var(--navy);padding-bottom:10px;border-bottom:2px solid var(--navy)}
+.news-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.news-item:last-child{border-bottom:0;padding-bottom:0}
+.news-item time{display:block;font-size:12px;color:var(--accent);font-weight:700}
+
+.contact-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:32px;max-width:780px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field.full{grid-column:1 / -1}
+label{font-size:14px;font-weight:700;color:var(--navy)}
+label .req{color:#b45309;font-size:12px;margin-left:6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 13px;border-radius:8px;border:1px solid #c3cedc;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.err{display:block;min-height:18px;font-size:12.5px;color:#b91c1c;font-weight:600}
+.done-box{margin-top:16px;padding:16px 18px;border-radius:10px;background:#edf6f0;border:1px solid #a7d0b5;color:#1b4332;font-size:14.5px}
+
+footer{background:var(--navy);color:#d7e1ec;padding:32px 0;font-size:13px;text-align:center}
+
+@media (max-width:860px){
+  nav ul{display:none}
+  .hero{grid-template-columns:1fr;padding:32px 0 42px;gap:24px}
+  .hero h1{font-size:clamp(23px,6.5vw,32px)}
+  .metrics{grid-template-columns:1fr}
+  .biz-grid,.prod-grid,.company-grid,.form-grid{grid-template-columns:1fr}
+  .prod-card{grid-template-columns:1fr}
+  .prod-thumb{padding:20px}
+  section{padding:46px 0}
+  .contact-card{padding:22px 18px}
+  table.profile th{width:6.8em}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の企業・架空のデータ。実在の企業ではありません）<a href="../../">見本の一覧</a></div>
+
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 4l5 12h4l5-12h-3l-4 9-4-9z" fill="#ffffff"/></svg>
+      </span>
+      <span class="logo-text">
+        <strong>株式会社ベルノア貿易</strong>
+        <small>VELNOA TRADING CO., LTD.</small>
+      </span>
+    </a>
+    <nav aria-label="主要メニュー">
+      <ul>
+        <li><a href="#business">事業内容</a></li>
+        <li><a href="#products">取扱商品</a></li>
+        <li><a href="#company">会社概要</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero-band">
+    <div class="wrap hero">
+      <div>
+        <span class="kicker">IMPORT &amp; WHOLESALE CORPORATE</span>
+        <h1>国内外の良品を、<br>確かな品質管理で<wbr>次の売り場へ。</h1>
+        <p class="lead">株式会社ベルノア貿易（架空）は、食品・飲料・化粧品・健康関連商品を幅広く取り扱う輸入・卸売企業です。海外メーカーの開拓から国内小売店様への安定供給まで一貫して支援します。</p>
+        <div class="actions">
+          <a class="btn" href="#contact">お取引・仕入れのご相談</a>
+          <a class="btn outline" href="#products">取扱商品を見る</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>4分野</strong><span>食品・飲料・化粧品・健康関連</span></div>
+          <div class="metric"><strong>60社以上</strong><span>国内外の提携メーカー（架空）</span></div>
+          <div class="metric"><strong>小ロット対応</strong><span>専門店から大型小売まで卸売</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 540 400" role="img">
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#193556"/>
+              <stop offset="1" stop-color="#10243d"/>
+            </linearGradient>
+          </defs>
+          <rect width="540" height="400" fill="url(#sea)"/>
+          <g stroke="rgba(255,255,255,.1)" stroke-width="1" fill="none">
+            <circle cx="270" cy="200" r="140"/>
+            <circle cx="270" cy="200" r="95"/>
+            <ellipse cx="270" cy="200" rx="140" ry="52"/>
+            <ellipse cx="270" cy="200" rx="58" ry="140"/>
+            <line x1="80" y1="200" x2="460" y2="200"/>
+          </g>
+          <!-- Trade route arcs -->
+          <path d="M115 240 Q 210 95 345 145" fill="none" stroke="#63b3cd" stroke-width="3" stroke-dasharray="6 6"/>
+          <path d="M345 145 Q 405 180 425 255" fill="none" stroke="#a6dce8" stroke-width="3"/>
+          <circle cx="115" cy="240" r="7" fill="#63b3cd"/>
+          <circle cx="345" cy="145" r="9" fill="#ffffff"/>
+          <circle cx="425" cy="255" r="7" fill="#63b3cd"/>
+
+          <!-- Floating category cards -->
+          <rect x="44" y="54" width="166" height="66" rx="10" fill="rgba(255,255,255,.94)"/>
+          <rect x="60" y="70" width="28" height="28" rx="6" fill="#216583"/>
+          <text x="98" y="83" font-size="13" font-weight="700" fill="#193556">輸入食品・飲料</text>
+          <text x="98" y="101" font-size="11" fill="#556578">欧州・アジアの厳選食材</text>
+
+          <rect x="318" y="276" width="180" height="66" rx="10" fill="rgba(255,255,255,.94)"/>
+          <rect x="334" y="292" width="28" height="28" rx="6" fill="#3b7a8c"/>
+          <text x="372" y="305" font-size="13" font-weight="700" fill="#193556">化粧品・健康関連</text>
+          <text x="372" y="323" font-size="11" fill="#556578">品質確認済みの定番商品</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="business">
+    <div class="wrap">
+      <div class="eyebrow">BUSINESS</div>
+      <h2>事業内容</h2>
+      <p class="sec-lead">海外ブランドの発掘から輸入手続き、国内での安定した卸売供給まで、取引先様のニーズに合わせた流通体制を整えています。</p>
+      <div class="biz-grid">
+        <div class="biz-card">
+          <span class="biz-num">01 / IMPORT</span>
+          <h3>海外商品の輸入・調達</h3>
+          <p>欧州・アジア・北米を中心としたメーカーと直接交渉し、日本の市場に適した食品・化粧品・健康関連商品を調達します。</p>
+        </div>
+        <div class="biz-card">
+          <span class="biz-num">02 / WHOLESALE</span>
+          <h3>国内小売・法人向け卸売</h3>
+          <p>百貨店・専門店・ドラッグストア・オンライン小売事業者様に向けて、小ロットから大口案件まで柔軟に卸売供給を行います。</p>
+        </div>
+        <div class="biz-card">
+          <span class="biz-num">03 / SUPPORT</span>
+          <h3>品質確認・表示対応サポート</h3>
+          <p>輸入時の成分確認や日本語ラベル表示の整備など、法令に沿ったチェック体制で安心してお取り扱いいただける状態を整えます。</p>
+        </div>
+      </div>
+      <div class="cms-note">
+        <strong>更新しやすい構成の想定（見本注記）</strong>
+        WordPress 等の管理画面から、取扱商品の追加・差し替えや「お知らせ」の更新を専門知識なしで続けられる設計を想定しています。
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="alt">
+    <div class="wrap">
+      <div class="eyebrow">PRODUCTS</div>
+      <h2>取扱商品</h2>
+      <p class="sec-lead">食卓を彩る輸入食品から毎日のスキンケア・健康関連商品まで、4つのカテゴリーを中心に展開しています。</p>
+      <div class="prod-grid">
+        <article class="prod-card">
+          <div class="prod-thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <rect x="26" y="14" width="28" height="52" rx="6" fill="#216583"/>
+              <rect x="33" y="8" width="14" height="8" rx="2" fill="#193556"/>
+              <rect x="30" y="30" width="20" height="20" rx="3" fill="#ffffff"/>
+              <circle cx="40" cy="40" r="5" fill="#d9a04c"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-tag">FOOD</span>
+            <h3>輸入食品・調味料</h3>
+            <p>オリーブオイル、パスタソース、焼菓子、ドライフルーツなど、小売店で定番化しやすい海外食材を取り扱っています。</p>
+            <ul class="prod-list"><li>常温食材</li><li>ギフト向け菓子</li><li>調味料</li></ul>
+          </div>
+        </article>
+
+        <article class="prod-card">
+          <div class="prod-thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <path d="M26 24h28l-4 42H30z" fill="#3a7c8c"/>
+              <rect x="22" y="18" width="36" height="8" rx="3" fill="#193556"/>
+              <circle cx="40" cy="44" r="9" fill="#eef6f9"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-tag">BEVERAGE</span>
+            <h3>飲料・ティー・コーヒー</h3>
+            <p>ハーブティー、スパークリングウォーター、果汁飲料など、飲食店やセレクトショップ向けの飲料を幅広く揃えています。</p>
+            <ul class="prod-list"><li>ハーブティー</li><li>果汁飲料</li><li>ボトルウォーター</li></ul>
+          </div>
+        </article>
+
+        <article class="prod-card">
+          <div class="prod-thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <rect x="28" y="24" width="24" height="40" rx="10" fill="#5e87a1"/>
+              <rect x="34" y="14" width="12" height="12" rx="2" fill="#193556"/>
+              <rect x="32" y="38" width="16" height="14" rx="3" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-tag">COSMETICS</span>
+            <h3>化粧品・スキンケア</h3>
+            <p>植物由来成分を中心としたハンドクリーム、シートマスク、ボディケア製品など、国内外の話題ブランドを卸売しています。</p>
+            <ul class="prod-list"><li>スキンケア</li><li>ボディケア</li><li>ヘアケア</li></ul>
+          </div>
+        </article>
+
+        <article class="prod-card">
+          <div class="prod-thumb" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="24" fill="#2d6e6e"/>
+              <path d="M40 26v28M26 40h28" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-tag">WELLNESS</span>
+            <h3>健康関連商品</h3>
+            <p>プロテインフード、栄養補助食品、リラックス雑貨など、日々の健康維持を支えるアイテムを厳選しています。</p>
+            <ul class="prod-list"><li>栄養補助食品</li><li>ヘルシースナック</li><li>ウェルネス雑貨</li></ul>
+          </div>
+        </article>
+      </div>
+      <p class="sample-note">※取扱カテゴリー・説明は見本のための架空の内容です。</p>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="wrap">
+      <div class="eyebrow">COMPANY</div>
+      <h2>会社概要</h2>
+      <div class="company-grid">
+        <table class="profile">
+          <tr><th>会社名</th><td>株式会社ベルノア貿易（架空）</td></tr>
+          <tr><th>設立</th><td>2018年4月（架空）</td></tr>
+          <tr><th>所在地</th><td>東京都〇〇区△△ 3-8-12 ベルノアビル4F（架空の住所）</td></tr>
+          <tr><th>事業内容</th><td>食品・飲料・化粧品・健康関連商品の輸入および国内卸売事業</td></tr>
+          <tr><th>主な取引先</th><td>国内小売店、専門店、百貨店、オンライン販売事業者（架空）</td></tr>
+          <tr><th>営業時間</th><td>平日 9:30〜18:00（土日祝休業）</td></tr>
+        </table>
+
+        <aside class="news-box">
+          <h3>お知らせ（架空の文例）</h3>
+          <div class="news-item">
+            <time datetime="2026-12-01">2026.12.01</time>
+            冬季限定・輸入菓子シリーズの法人向け案内を開始しました。
+          </div>
+          <div class="news-item">
+            <time datetime="2026-10-15">2026.10.15</time>
+            欧州スキンケアブランドの国内卸売取扱いを開始しました。
+          </div>
+          <div class="news-item">
+            <time datetime="2026-08-20">2026.08.20</time>
+            コーポレートサイトの見本構成を公開しました。
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="eyebrow">CONTACT</div>
+      <h2>お問い合わせ</h2>
+      <p class="sec-lead">お取引のご相談、取扱商品カタログのご請求、メーカー様からの商品ご提案はこちらからご連絡ください。見本ページのため実際には送信されません。</p>
+      <div class="contact-card">
+        <form id="corpForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="n">ご担当者様氏名・貴社名<span class="req">必須</span></label>
+              <input id="n" name="name" type="text" placeholder="例：〇〇商事 佐藤 健">
+              <span class="err" id="err-n"></span>
+            </div>
+            <div class="field">
+              <label for="e">メールアドレス<span class="req">必須</span></label>
+              <input id="e" name="email" type="email" placeholder="例：info@example.com">
+              <span class="err" id="err-e"></span>
+            </div>
+            <div class="field">
+              <label for="t">お電話番号<span class="req">必須</span></label>
+              <input id="t" name="tel" type="tel" placeholder="例：03-0000-0000">
+              <span class="err" id="err-t"></span>
+            </div>
+            <div class="field">
+              <label for="k">お問い合わせ種別<span class="req">必須</span></label>
+              <select id="k" name="kind">
+                <option value="">選択してください</option>
+                <option value="仕入れ・卸売のご相談">仕入れ・卸売のご相談</option>
+                <option value="メーカー様からのご提案">メーカー様からの商品ご提案</option>
+                <option value="その他">取材・その他のお問い合わせ</option>
+              </select>
+              <span class="err" id="err-k"></span>
+            </div>
+            <div class="field full">
+              <label for="m">お問い合わせ内容（任意）</label>
+              <textarea id="m" name="message" rows="3" placeholder="ご希望の商品カテゴリーや数量の目安などをご記入ください。"></textarea>
+            </div>
+          </div>
+          <button class="btn" type="submit">送信内容を確認する（見本）</button>
+          <div class="done-box" id="done" hidden>
+            <strong>お問い合わせ確認の表示テストが完了しました。</strong><br>
+            自主制作の見本ページのため、入力内容はどこにも送信・保存されません。
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 株式会社ベルノア貿易（架空）— このページは自主制作の見本です。社名・事業数値・取扱商品・所在地はすべて架空です。</footer>
+
+<script>
+(function(){
+  const form = document.getElementById('corpForm');
+  const done = document.getElementById('done');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const n = document.getElementById('n').value.trim();
+    const e = document.getElementById('e').value.trim();
+    const t = document.getElementById('t').value.trim();
+    const k = document.getElementById('k').value;
+    document.getElementById('err-n').textContent = n ? '' : 'ご担当者様氏名・貴社名を入力してください';
+    document.getElementById('err-e').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? '' : '正しいメールアドレスを入力してください';
+    document.getElementById('err-t').textContent = t ? '' : 'お電話番号を入力してください';
+    document.getElementById('err-k').textContent = k ? '' : 'お問い合わせ種別を選択してください';
+    const ok = n && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) && t && k;
+    done.hidden = !ok;
+  });
+})();
+</script>
+</body>
+</html>
