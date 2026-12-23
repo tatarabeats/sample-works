@@ -160,11 +160,11 @@ table.info th{width:7.5em;background:#f2f1ec;color:var(--muted);font-weight:700}
   font:14px/1.5 inherit;color:var(--ink);background:#fff;
 }
 .field textarea{min-height:84px;resize:vertical}
+.err{display:block;color:#b91c1c;font-size:12.5px;min-height:1em}
 .form-result{
-  display:none;margin-top:16px;padding:14px 16px;border-radius:10px;
+  margin-top:16px;padding:14px 16px;border-radius:10px;
   background:var(--soft);border:1px solid #b5d8ce;color:var(--accent-d);font-size:14px;font-weight:600;
 }
-.form-result.show{display:block}
 
 footer{
   border-top:1px solid var(--line);padding:26px 0 42px;text-align:center;
@@ -376,15 +376,16 @@ footer{
       <div class="sec-head" style="justify-content:center;text-align:center">
         <div>
           <div class="eyebrow">PRE-OPEN INQUIRY</div>
-          <h2>オープン前のお問い合わせ（見本フォーム）</h2>
+          <h2>オープン前のお問い合わせ</h2>
         </div>
       </div>
       <div class="form-box">
-        <form id="demo-form">
+        <form id="demo-form" novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="name">お名前（架空の入力で試せます）</label>
               <input id="name" name="name" type="text" placeholder="例：山田 太郎" required>
+              <span class="err" id="name-err"></span>
             </div>
             <div class="field">
               <label for="scene">ご利用予定のシーン</label>
@@ -400,7 +401,7 @@ footer{
             <textarea id="message" name="message" placeholder="例：オープン日の案内を受け取りたい、アレルギー対応について知りたい など"></textarea>
           </div>
           <button class="btn warm" type="submit">内容を確認する（見本・送信されません）</button>
-          <div id="form-result" class="form-result" role="status" aria-live="polite"></div>
+          <div id="ok" class="form-result" role="status" aria-live="polite" hidden></div>
         </form>
         <p class="sample-note">※自主制作の見本のため、ボタンを押しても外部へ送信されません。画面内で入力確認の表示のみ動きます。</p>
       </div>
@@ -425,11 +426,19 @@ document.querySelectorAll('.tab-btn').forEach(function(btn){
 
 document.getElementById('demo-form').addEventListener('submit', function(e){
   e.preventDefault();
-  var name = document.getElementById('name').value.trim() || 'お客様';
+  var nameInput = document.getElementById('name');
+  var errEl = document.getElementById('name-err');
+  var result = document.getElementById('ok');
+  var name = nameInput.value.trim();
+  if (!name) {
+    errEl.textContent = 'お名前を入力してください';
+    result.hidden = true;
+    return;
+  }
+  errEl.textContent = '';
   var scene = document.getElementById('scene').value;
-  var result = document.getElementById('form-result');
   result.textContent = name + '様（' + scene + '）の入力を確認しました。見本ページのため実際の送信は行われません。';
-  result.classList.add('show');
+  result.hidden = false;
 });
 </script>
 </body>
