@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ビスポークテーラー 綾織堂（架空の店舗）｜オーダースーツHP 自主制作の見本</title>
+<meta name="description" content="オーダースーツ事業のホームページ制作の自主制作見本です。店舗名・サービス・料金・店舗情報はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --navy:#0f1b2d;
+  --navy-mid:#1b2d47;
+  --gold:#b8925a;
+  --gold-d:#93703d;
+  --gold-soft:#efe6d6;
+  --paper:#f7f5f0;
+  --card:#ffffff;
+  --ink:#1c222b;
+  --muted:#5c6675;
+  --line:#e2ddd2;
+  --err:#b91c1c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:16px/1.8 "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+
+/* Header */
+header.site{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid var(--line);
+}
+.logo{
+  font-size:21px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-decoration:none;
+  color:var(--navy);
+}
+.logo small{
+  display:block;
+  font:600 10px/1.2 system-ui,-apple-system,sans-serif;
+  letter-spacing:.24em;
+  color:var(--gold-d);
+  margin-top:2px;
+}
+nav ul{
+  display:flex;
+  gap:24px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  font-size:14px;
+}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{color:var(--gold-d)}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  background:var(--navy);
+  color:#fff;
+  text-decoration:none;
+  padding:12px 26px;
+  border-radius:4px;
+  font:600 14px/1.4 system-ui,-apple-system,"Hiragino Sans","Meiryo",sans-serif;
+  letter-spacing:.06em;
+  border:1px solid var(--navy);
+  cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.btn:hover{background:var(--navy-mid);border-color:var(--navy-mid)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.gold:hover{background:var(--gold-d);border-color:var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.ghost:hover{background:rgba(15,27,45,.06)}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:44px;
+  align-items:center;
+  padding:52px 0 72px;
+}
+.hero-tag{
+  display:inline-block;
+  font:700 11px/1 system-ui,-apple-system,sans-serif;
+  letter-spacing:.26em;
+  color:var(--gold-d);
+  border-bottom:1px solid var(--gold);
+  padding-bottom:6px;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(28px,3.8vw,44px);
+  line-height:1.42;
+  margin:0 0 20px;
+  letter-spacing:.05em;
+  color:var(--navy);
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+.hero p.lead{
+  font-size:16px;
+  color:var(--muted);
+  margin:0 0 30px;
+}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+.hero-meta span{
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:7px 13px;
+  font-size:12px;
+  color:var(--navy);
+  border-radius:3px;
+}
+.hero-visual{
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 24px 54px rgba(15,27,45,.18);
+  border:1px solid rgba(184,146,90,.35);
+}
+
+/* Sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{margin-bottom:36px}
+.eyebrow{
+  font:700 11px/1 system-ui,-apple-system,sans-serif;
+  letter-spacing:.3em;
+  color:var(--gold-d);
+  margin-bottom:10px;
+}
+h2{
+  font-size:clamp(23px,3vw,32px);
+  margin:0 0 10px;
+  letter-spacing:.06em;
+  color:var(--navy);
+}
+.sec-lead{margin:0;color:var(--muted);font-size:15px}
+
+/* Features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:28px 24px;
+}
+.feature-icon{
+  width:46px;
+  height:46px;
+  border-radius:6px;
+  background:var(--navy);
+  display:grid;
+  place-items:center;
+  margin-bottom:16px;
+}
+.feature h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.feature p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Plans & Pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:36px}
+.plan{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:28px 24px;
+  display:flex;
+  flex-direction:column;
+}
+.plan.featured{
+  background:var(--navy);
+  color:#f5f2ec;
+  border-color:var(--navy);
+  box-shadow:0 16px 36px rgba(15,27,45,.18);
+}
+.plan-label{
+  font:700 11px/1 system-ui,-apple-system,sans-serif;
+  letter-spacing:.18em;
+  color:var(--gold-d);
+  margin-bottom:8px;
+}
+.plan.featured .plan-label{color:#e0c08c}
+.plan h3{margin:0 0 10px;font-size:20px}
+.plan .price{
+  font:700 28px/1.2 system-ui,-apple-system,sans-serif;
+  color:var(--navy);
+  margin:6px 0 14px;
+}
+.plan.featured .price{color:#f3d7a8}
+.plan .price small{font-size:13px;font-weight:400;margin-left:4px}
+.plan p.desc{margin:0 0 18px;font-size:14px;color:var(--muted)}
+.plan.featured p.desc{color:#cbd5e1}
+.plan ul{
+  list-style:none;
+  margin:0 0 22px;
+  padding:0;
+  font-size:14px;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+}
+.plan.featured ul{border-top-color:rgba(255,255,255,.16)}
+.plan li{padding:5px 0;padding-left:18px;position:relative}
+.plan li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+.plan .btn{margin-top:auto;width:100%}
+
+.options-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:26px 28px;
+}
+.options-box h3{margin:0 0 14px;font-size:17px;color:var(--navy)}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 36px}
+.opt-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  border-bottom:1px dashed var(--line);
+  padding:9px 0;
+  font-size:14.5px;
+}
+.opt-row strong{font-family:system-ui,sans-serif;color:var(--navy);white-space:nowrap}
+
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:24px 20px;
+  position:relative;
+}
+.step-num{
+  display:inline-block;
+  font:700 12px/1 system-ui,-apple-system,sans-serif;
+  letter-spacing:.16em;
+  color:#fff;
+  background:var(--gold);
+  padding:5px 10px;
+  border-radius:3px;
+  margin-bottom:14px;
+}
+.step h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.step-time{
+  margin-top:12px;
+  font:600 12px/1.4 system-ui,-apple-system,sans-serif;
+  color:var(--gold-d);
+}
+
+/* Contact & Shop */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:32px;
+  align-items:start;
+}
+.form-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:30px 28px;
+}
+.field{margin-bottom:18px}
+.field label{
+  display:block;
+  font:600 13.5px/1.5 system-ui,-apple-system,"Hiragino Sans",sans-serif;
+  color:var(--navy);
+  margin-bottom:6px;
+}
+.req{
+  display:inline-block;
+  font-size:11px;
+  background:var(--navy);
+  color:#fff;
+  padding:1px 6px;
+  border-radius:3px;
+  margin-left:6px;
+  vertical-align:middle;
+}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:11px 13px;
+  border:1px solid #cbd2dc;
+  border-radius:4px;
+  background:#fff;
+  color:var(--ink);
+  font:15px/1.5 system-ui,-apple-system,"Hiragino Sans",sans-serif;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:2px solid rgba(184,146,90,.45);
+  border-color:var(--gold-d);
+}
+.err{
+  color:var(--err);
+  font:600 12.5px/1.4 system-ui,-apple-system,sans-serif;
+  margin-top:5px;
+  min-height:1em;
+}
+#done{
+  margin-top:18px;
+  padding:16px 18px;
+  background:#ecfdf5;
+  border:1px solid #6ee7b7;
+  color:#065f46;
+  border-radius:6px;
+  font:600 14px/1.6 system-ui,-apple-system,sans-serif;
+}
+
+.shop-card{
+  background:var(--navy);
+  color:#f5f2ec;
+  border-radius:8px;
+  padding:28px 26px;
+}
+.shop-card h3{
+  margin:0 0 16px;
+  font-size:19px;
+  color:#f3d7a8;
+  letter-spacing:.08em;
+}
+table.shop{width:100%;border-collapse:collapse;font-size:14px}
+table.shop th,table.shop td{
+  border-bottom:1px solid rgba(255,255,255,.14);
+  padding:11px 6px;
+  text-align:left;
+  vertical-align:top;
+}
+table.shop th{width:6.5em;color:#cbd5e1;font-weight:400}
+.shop-note{
+  margin-top:16px;
+  font-size:12.5px;
+  color:#cbd5e1;
+  line-height:1.7;
+}
+
+footer{
+  padding:32px 0 48px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+
+@media (max-width:860px){
+  header.site{flex-wrap:wrap;gap:12px}
+  nav{display:none}
+  .hero{grid-template-columns:1fr;padding:30px 0 52px;gap:28px}
+  .hero h1{font-size:clamp(24px,6.8vw,34px)}
+  .features,.plans,.flow,.contact-grid,.opt-grid{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .form-card,.shop-card,.options-box{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の店舗・架空のデータ。実在の店舗ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">綾織堂<small>BESPOKE TAILOR AYAORIDO</small></a>
+    <nav class="sans" aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#feature">こだわり</a></li>
+        <li><a href="#plan">サービス・料金</a></li>
+        <li><a href="#flow">納品までの流れ</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <a class="btn gold" href="#contact">来店・採寸予約</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <div class="hero-tag">BESPOKE ORDER SUIT</div>
+        <h1>一着の輪郭が、<br>佇まいを変える。</h1>
+        <p class="lead">肩の傾斜から袖の落ち方まで20箇所以上を立体採寸し、国内外180種以上の生地から仕立てるオーダースーツ専門店（架空）です。初めての一着も専任フィッターが丁寧にご案内します。</p>
+        <div class="actions">
+          <a class="btn gold" href="#contact">来店・採寸を予約する</a>
+          <a class="btn ghost" href="#plan">料金プランを見る</a>
+        </div>
+        <div class="hero-meta sans">
+          <span>初回カウンセリング・採寸 無料</span>
+          <span>仕上がり目安 約4週間</span>
+          <span>納品後30日間 お直し保証</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 560 440" role="img" aria-label="オーダースーツと生地見本のイラスト">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0f1b2d"/>
+              <stop offset="1" stop-color="#1f3452"/>
+            </linearGradient>
+            <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#273954"/>
+              <stop offset="1" stop-color="#131f31"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#dfc08c"/>
+              <stop offset="1" stop-color="#a57c42"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="440" fill="url(#bg)"/>
+          <!-- Subtle pinstripe -->
+          <g stroke="#ffffff" stroke-opacity=".04" stroke-width="1">
+            <line x1="40" y1="0" x2="40" y2="440"/><line x1="80" y1="0" x2="80" y2="440"/>
+            <line x1="120" y1="0" x2="120" y2="440"/><line x1="160" y1="0" x2="160" y2="440"/>
+            <line x1="200" y1="0" x2="200" y2="440"/><line x1="240" y1="0" x2="240" y2="440"/>
+            <line x1="280" y1="0" x2="280" y2="440"/><line x1="320" y1="0" x2="320" y2="440"/>
+            <line x1="360" y1="0" x2="360" y2="440"/><line x1="400" y1="0" x2="400" y2="440"/>
+            <line x1="440" y1="0" x2="440" y2="440"/><line x1="480" y1="0" x2="480" y2="440"/>
+            <line x1="520" y1="0" x2="520" y2="440"/>
+          </g>
+          <!-- Frame accent -->
+          <rect x="22" y="22" width="516" height="396" fill="none" stroke="url(#gold)" stroke-opacity=".35" stroke-width="1"/>
+          <!-- Jacket silhouette -->
+          <g transform="translate(135,54)">
+            <!-- Shirt & Tie -->
+            <polygon points="145,28 112,72 145,172 178,72" fill="#f7f5f0"/>
+            <polygon points="145,50 135,66 145,160 155,66" fill="#9a7440"/>
+            <polygon points="138,44 152,44 149,54 141,54" fill="#b8925a"/>
+            <!-- Left & Right jacket body -->
+            <path d="M112,44 L44,74 L24,254 L68,258 L82,148 L80,320 L145,320 L145,172 Z" fill="url(#suit)" stroke="#385075" stroke-width="1.2"/>
+            <path d="M178,44 L246,74 L266,254 L222,258 L208,148 L210,320 L145,320 L145,172 Z" fill="url(#suit)" stroke="#385075" stroke-width="1.2"/>
+            <!-- Lapels -->
+            <polygon points="112,44 88,92 104,104 94,116 145,172" fill="#1b2c45" stroke="#b8925a" stroke-opacity=".55" stroke-width="1"/>
+            <polygon points="178,44 202,92 186,104 196,116 145,172" fill="#1b2c45" stroke="#b8925a" stroke-opacity=".55" stroke-width="1"/>
+            <!-- Pocket square -->
+            <polygon points="172,130 198,136 196,142 170,136" fill="#e5caa0"/>
+            <!-- Buttons -->
+            <circle cx="145" cy="196" r="4.5" fill="url(#gold)"/>
+            <circle cx="145" cy="230" r="4.5" fill="url(#gold)"/>
+          </g>
+          <!-- Fabric swatches bottom-left -->
+          <g transform="translate(46,296)">
+            <rect x="0" y="0" width="54" height="82" rx="4" fill="#2c3e55" stroke="#dfc08c" stroke-width="1" transform="rotate(-10 27 41)"/>
+            <rect x="20" y="6" width="54" height="82" rx="4" fill="#47423e" stroke="#dfc08c" stroke-width="1" transform="rotate(4 47 47)"/>
+            <rect x="40" y="12" width="54" height="82" rx="4" fill="#6b5643" stroke="#dfc08c" stroke-width="1" transform="rotate(14 67 53)"/>
+          </g>
+          <!-- Measuring tape curve bottom-right -->
+          <g transform="translate(384,316)">
+            <path d="M0,44 C32,12 88,12 128,44" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+            <g stroke="#0f1b2d" stroke-width="1.4">
+              <line x1="18" y1="31" x2="21" y2="39"/><line x1="36" y1="22" x2="38" y2="31"/>
+              <line x1="56" y1="18" x2="56" y2="27"/><line x1="76" y1="18" x2="76" y2="27"/>
+              <line x1="96" y1="23" x2="94" y2="32"/><line x1="114" y1="32" x2="111" y2="40"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <section id="feature">
+      <div class="sec-head">
+        <div class="eyebrow">CRAFTSMANSHIP</div>
+        <h2>綾織堂が選ばれる三つの理由</h2>
+        <p class="sec-lead">既製品では届かない着心地と、長く着続けられる堅牢な仕立てを追求しています。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5caa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7h18M3 17h18M7 7v4M11 7v2.5M15 7v4M19 7v2.5M3 7v10M21 7v10"/>
+            </svg>
+          </div>
+          <h3>20箇所以上の立体採寸</h3>
+          <p>なで肩・いかり肩・反身など、人それぞれの骨格と姿勢の癖を細かく計測。動きやすく美しいシルエットを設計します。</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5caa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>
+            </svg>
+          </div>
+          <h3>国内外180種以上の生地</h3>
+          <p>耐久性に優れた国産ウールから、光沢としなやかさが際立つ欧州生地まで幅広く常備。用途や季節に合わせてご提案します。</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e5caa0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.6-3.8"/>
+            </svg>
+          </div>
+          <h3>納品後30日間のお直し保証</h3>
+          <p>着用してみて気になった袖丈やウエストの微調整は、お渡しから30日間無料で承ります。採寸データも5年間保管します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head">
+        <div class="eyebrow">SERVICE &amp; PRICE</div>
+        <h2>サービス内容・料金プラン</h2>
+        <p class="sec-lead">表示価格はすべて税込・架空の料金設定です。ご予算と着用シーンに応じてお選びいただけます。</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-label">STANDARD</div>
+          <h3>ビジネスオーダー</h3>
+          <div class="price">¥49,800<small>〜（税込）</small></div>
+          <p class="desc">毎日のビジネスシーンで活躍する、防シワ性・耐久性を備えた定番ウール仕立て。</p>
+          <ul class="sans">
+            <li>国産ウール生地 60種から選択</li>
+            <li>ジャケット＋スラックス 上下セット</li>
+            <li>ボタン・裏地 標準仕様込み</li>
+            <li>仕上がり目安：約4週間</li>
+          </ul>
+          <a class="btn ghost" href="#contact">このプランで相談する</a>
+        </div>
+
+        <div class="plan featured">
+          <div class="plan-label">RECOMMENDED</div>
+          <h3>プレミアムビスポーク</h3>
+          <div class="price">¥88,000<small>〜（税込）</small></div>
+          <p class="desc">厳選したイタリア・英国製インポート生地と、軽い着心地を生む毛芯仕立ての一着。</p>
+          <ul class="sans">
+            <li>欧州インポート生地 90種から選択</li>
+            <li>本切羽・キュプラ裏地 標準装備</li>
+            <li>中間フィッティング（仮縫い確認）付き</li>
+            <li>仕上がり目安：約5週間</li>
+          </ul>
+          <a class="btn gold" href="#contact">このプランで相談する</a>
+        </div>
+
+        <div class="plan">
+          <div class="plan-label">FORMAL</div>
+          <h3>フォーマル・礼装オーダー</h3>
+          <div class="price">¥74,000<small>〜（税込）</small></div>
+          <p class="desc">式典・披露宴・冠婚葬祭にふさわしい、深い黒と品格あるシルエットの礼装プラン。</p>
+          <ul class="sans">
+            <li>濃染ブラック・タキシード生地対応</li>
+            <li>ベスト追加・拝絹仕様カスタマイズ可</li>
+            <li>体型変化に備えたアジャスター対応</li>
+            <li>仕上がり目安：約4〜5週間</li>
+          </ul>
+          <a class="btn ghost" href="#contact">このプランで相談する</a>
+        </div>
+      </div>
+
+      <div class="options-box">
+        <h3>主なカスタマイズ・オプション（架空料金）</h3>
+        <div class="opt-grid sans">
+          <div class="opt-row"><span>ベスト追加（スリーピース仕様）</span><strong>+ ¥16,500</strong></div>
+          <div class="opt-row"><span>スペアスラックス追加</span><strong>+ ¥18,700</strong></div>
+          <div class="opt-row"><span>袖口 本切羽仕様</span><strong>+ ¥4,400</strong></div>
+          <div class="opt-row"><span>キュプラ総裏地・水牛ボタン変更</span><strong>+ ¥5,500</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <div class="sec-head">
+        <div class="eyebrow">ORDER FLOW</div>
+        <h2>オーダーから納品までの流れ</h2>
+        <p class="sec-lead">初めてオーダースーツを作る方も、4つのステップで無理なく進められます。</p>
+      </div>
+      <div class="flow">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h3>ご予約・ヒアリング</h3>
+          <p>フォームよりご希望日時をお知らせください。当日は着用シーン・お好みの雰囲気・ご予算を丁寧に伺います。</p>
+          <div class="step-time">所要目安：約15分</div>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h3>生地・デザイン選定</h3>
+          <p>実物の生地見本に触れながら、色柄・襟型・裏地・ボタンなどを一つずつ選んでいきます。</p>
+          <div class="step-time">所要目安：約25分</div>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h3>立体採寸・補正確認</h3>
+          <p>ゲージ服をご試着いただきながら20箇所以上を採寸。肩や背中のフィット感を細かく調整します。</p>
+          <div class="step-time">所要目安：約20分</div>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 04</div>
+          <h3>仕上げ・ご試着お渡し</h3>
+          <p>国内提携工房で縫製後、店頭にて最終フィッティング。気になる点があればその場で微調整を承ります。</p>
+          <div class="step-time">納期目安：約4〜5週間</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-head">
+        <div class="eyebrow">CONTACT &amp; RESERVATION</div>
+        <h2>お問い合わせ・来店採寸予約</h2>
+        <p class="sec-lead">生地の下見のみ・料金のご相談も承っております。下記フォームは見本のため実際には送信されません。</p>
+      </div>
+      <div class="contact-grid">
+        <div class="form-card">
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label for="name">お名前<span class="req">必須</span></label>
+              <input id="name" name="name" type="text" placeholder="例：見本 太郎" autocomplete="off">
+              <div class="err" id="err-name"></div>
+            </div>
+            <div class="field">
+              <label for="email">メールアドレス<span class="req">必須</span></label>
+              <input id="email" name="email" type="email" placeholder="例：sample@example.com" autocomplete="off">
+              <div class="err" id="err-email"></div>
+            </div>
+            <div class="field">
+              <label for="t">お電話番号<span class="req">必須</span></label>
+              <input id="t" name="tel" type="tel" placeholder="例：090-0000-0000" autocomplete="off">
+              <div class="err" id="err-t"></div>
+            </div>
+            <div class="field">
+              <label for="menu">ご希望の内容<span class="req">必須</span></label>
+              <select id="menu" name="menu">
+                <option value="">選択してください</option>
+                <option value="visit">来店・採寸予約（ビジネスオーダー）</option>
+                <option value="bespoke">来店・採寸予約（プレミアムビスポーク）</option>
+                <option value="formal">フォーマル・礼装のご相談</option>
+                <option value="inquiry">生地・料金・納期のお問い合わせ</option>
+              </select>
+              <div class="err" id="err-menu"></div>
+            </div>
+            <div class="field">
+              <label for="msg">ご希望日時・ご相談内容（任意）</label>
+              <textarea id="msg" name="msg" rows="4" placeholder="ご希望の曜日や時間帯、着用予定の時期などがあればご記入ください。"></textarea>
+            </div>
+            <button type="submit" class="btn gold" style="width:100%">入力内容を確認して送信する（見本）</button>
+            <div id="done" hidden>お問い合わせを受け付けました（自主制作見本の確認表示です。実際の送信は行われていません）。</div>
+          </form>
+        </div>
+
+        <aside class="shop-card">
+          <h3>綾織堂 サロン案内（架空）</h3>
+          <table class="shop sans">
+            <tr><th>店舗名</th><td>ビスポークテーラー 綾織堂（架空）</td></tr>
+            <tr><th>所在地</th><td>〒000-0000 架空都見本区織町 2-14-8 2F</td></tr>
+            <tr><th>営業時間</th><td>11:00 〜 20:00（最終受付 19:00）</td></tr>
+            <tr><th>定休日</th><td>水曜日・年末年始</td></tr>
+            <tr><th>アクセス</th><td>見本駅 東口より徒歩4分</td></tr>
+            <tr><th>予約制</th><td>優先予約制（当日来店は空き状況によりご案内）</td></tr>
+          </table>
+          <p class="shop-note sans">※このページはオーダースーツ事業向けホームページ制作の自主制作見本です。記載の店舗名・住所・料金・プランはすべて架空の内容です。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sans">
+    <p>&copy; ビスポークテーラー 綾織堂（架空の店舗） — 自主制作の見本ページ</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('contactForm');
+  var done = document.getElementById('done');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    var checks = [
+      ['name', 'お名前を入力してください。', function(v){ return v.length > 0; }],
+      ['email', '正しい形式のメールアドレスを入力してください。', function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }],
+      ['t', 'お電話番号を入力してください。', function(v){ return /^[0-9+\-\s()]{8,}$/.test(v); }],
+      ['menu', 'ご希望の内容を選択してください。', function(v){ return v.length > 0; }]
+    ];
+    checks.forEach(function(c){
+      var el = document.getElementById(c[0]);
+      var err = document.getElementById('err-' + c[0]);
+      var val = (el.value || '').trim();
+      if (!c[2](val)) {
+        err.textContent = c[1];
+        ok = false;
+      } else {
+        err.textContent = '';
+      }
+    });
+    done.hidden = !ok;
+  });
+})();
+</script>
+</body>
+</html>
