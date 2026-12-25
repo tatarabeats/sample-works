@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>株式会社メルヴァス通商（架空）｜輸入・卸売企業コーポレートサイト 自主制作の見本</title>
+<meta name="description" content="食品・化粧品・生活雑貨を取り扱う輸入卸売企業のコーポレートサイト自主制作見本です。社名・取扱商品・数値・所在地はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --white:#ffffff;
+  --bg:#f7f9fc;
+  --navy:#0f2b4c;
+  --navy-dark:#091d36;
+  --blue:#1d6fa5;
+  --blue-soft:#eaf4fb;
+  --ink:#1a2738;
+  --muted:#56667a;
+  --line:#dce4ee;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:15.5px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.wrap{width:min(1120px,100% - 36px);margin-inline:auto}
+
+/* ヘッダー */
+header.site{background:var(--white);border-bottom:1px solid var(--line);position:relative;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:36px;height:36px;border-radius:8px;background:var(--navy);display:grid;place-items:center;flex-shrink:0}
+.brand-name{display:flex;flex-direction:column;line-height:1.2}
+.brand-name strong{font-size:16.5px;color:var(--navy);letter-spacing:.03em}
+.brand-name span{font-size:10px;color:var(--muted);letter-spacing:.14em}
+nav.main-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:14px;font-weight:600;color:var(--ink)}
+nav.main-nav a{text-decoration:none;padding:4px 0}
+nav.main-nav a:hover{color:var(--blue)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:11px 22px;border-radius:8px;font:700 14px/1.3 inherit;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s}
+.btn-primary{background:var(--navy);color:var(--white)}
+.btn-primary:hover{background:var(--navy-dark)}
+.btn-outline{background:var(--white);color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--blue-soft)}
+
+/* ファーストビュー */
+.hero{background:linear-gradient(145deg,#ffffff 0%,#eef5fb 100%);border-bottom:1px solid var(--line);padding:56px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.eyebrow-pill{display:inline-block;background:var(--blue-soft);color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.14em;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.hero h1{margin:0 0 18px;font-size:clamp(26px,3.6vw,42px);line-height:1.35;color:var(--navy);letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{margin:0 0 26px;color:var(--muted);font-size:15.5px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat-box{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.stat-box strong{display:block;font-size:19px;color:var(--navy);line-height:1.3}
+.stat-box span{font-size:12px;color:var(--muted)}
+.hero-visual{background:var(--navy);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(15,43,76,.14);border:1px solid #1e426c}
+
+/* 共通セクション */
+section{padding:68px 0}
+section.tinted{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:32px}
+.sec-en{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--blue);margin-bottom:4px}
+.sec-head h2{margin:0 0 10px;font-size:clamp(22px,2.8vw,30px);color:var(--navy);line-height:1.35}
+.sec-head p{margin:0;color:var(--muted);max-width:680px}
+
+/* 事業内容 */
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.biz-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.biz-step{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.12em;margin-bottom:8px}
+.biz-card h3{margin:0 0 10px;font-size:18px;color:var(--navy)}
+.biz-card p{margin:0;font-size:14.5px;color:var(--muted)}
+.wp-note{margin-top:26px;background:var(--blue-soft);border:1px solid #c5dff0;border-radius:var(--radius);padding:18px 22px;display:flex;gap:14px;align-items:flex-start}
+.wp-badge{background:var(--navy);color:var(--white);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-top:2px}
+.wp-note p{margin:0;font-size:14px;color:var(--navy)}
+
+/* 取扱商品 */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-btn{background:var(--white);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:999px;font:600 13.5px/1.2 inherit;cursor:pointer;transition:all .15s}
+.filter-btn.active,.filter-btn:hover{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.prod-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.prod-card[hidden]{display:none}
+.prod-thumb{background:var(--bg);padding:18px;border-bottom:1px solid var(--line);display:grid;place-items:center}
+.prod-body{padding:18px 20px;display:flex;flex-direction:column;flex:1}
+.prod-cat{display:inline-block;align-self:flex-start;background:var(--blue-soft);color:var(--blue);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:4px;margin-bottom:8px}
+.prod-body h3{margin:0 0 6px;font-size:16.5px;color:var(--navy)}
+.prod-body p{margin:0 0 12px;font-size:14px;color:var(--muted);flex:1}
+.prod-meta{font-size:12.5px;color:var(--ink);border-top:1px solid var(--line);padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.detail-btn{background:none;border:0;color:var(--blue);font:700 13px/1 inherit;cursor:pointer;padding:4px 0;text-decoration:underline}
+
+/* 商品詳細パネル */
+.detail-box{margin-top:22px;background:var(--white);border:1px solid var(--blue);border-radius:var(--radius);padding:22px 24px}
+.detail-box[hidden]{display:none}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.detail-head h3{margin:0;font-size:18px;color:var(--navy)}
+.close-detail{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+.detail-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;font-size:13.5px}
+.detail-specs div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.detail-specs strong{display:block;font-size:11.5px;color:var(--muted)}
+
+/* お知らせ */
+.news-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.news-item{border-bottom:1px solid var(--line)}
+.news-trigger{width:100%;background:none;border:0;text-align:left;padding:16px 8px;display:grid;grid-template-columns:108px 92px 1fr auto;gap:12px;align-items:center;cursor:pointer;font:inherit;color:var(--ink)}
+.news-trigger:hover{background:var(--bg)}
+.news-date{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.news-tag{font-size:11.5px;font-weight:700;text-align:center;padding:3px 8px;border-radius:4px;background:var(--blue-soft);color:var(--blue)}
+.news-title{font-weight:600;font-size:15px;color:var(--navy)}
+.news-plus{font-weight:700;color:var(--blue);font-size:16px}
+.news-detail{padding:0 12px 16px 224px;font-size:14px;color:var(--muted)}
+.news-detail[hidden]{display:none}
+
+/* 会社概要・採用情報 */
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.info-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:14.5px}
+.info-table th,.info-table td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+.info-table th{width:8.5em;background:var(--bg);color:var(--navy);font-weight:700}
+.recruit-card{background:var(--navy);color:var(--white);border-radius:var(--radius);padding:28px}
+.recruit-card .sec-en{color:#8cc8f2}
+.recruit-card h3{margin:4px 0 12px;font-size:21px;line-height:1.4}
+.recruit-card p{margin:0 0 18px;font-size:14.5px;color:#d6e3f0}
+.recruit-roles{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.recruit-roles li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:11px 14px;font-size:14px}
+.recruit-roles strong{display:block;color:var(--white)}
+.recruit-roles span{font-size:12.5px;color:#c4d7ea}
+
+/* お問い合わせ */
+.contact-box{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:34px;display:grid;grid-template-columns:.85fr 1.15fr;gap:32px}
+.contact-info h3{margin:0 0 10px;font-size:20px;color:var(--navy)}
+.contact-info p{margin:0 0 16px;font-size:14.5px;color:var(--muted)}
+.flow-list{margin:0;padding:0 0 0 18px;font-size:14px;color:var(--ink);display:grid;gap:8px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13.5px;font-weight:700;color:var(--navy);margin-bottom:5px}
+.req-mark{color:#b91c1c;margin-left:4px;font-size:12px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #c2cfde;border-radius:8px;font:14.5px/1.5 inherit;color:var(--ink);background:var(--white)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.err{color:#b91c1c;font-size:12.5px;min-height:1.2em;margin-top:4px}
+#ok{margin-top:14px;background:var(--blue-soft);border:1px solid var(--blue);color:var(--navy);border-radius:10px;padding:14px 16px;font-size:14px;font-weight:600}
+
+/* フッター */
+footer.site{background:var(--navy-dark);color:#c5d4e5;padding:42px 0 36px;font-size:13.5px}
+.footer-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-links{display:flex;flex-wrap:wrap;gap:14px 20px;list-style:none;margin:0;padding:0}
+.footer-links a{text-decoration:none;color:#dce7f3}
+.footer-links a:hover{text-decoration:underline}
+.footer-copy{margin-top:18px;font-size:12.5px;color:#93a9c2}
+
+@media (max-width:960px){
+  nav.main-nav{display:none}
+  .hero-grid,.biz-grid,.prod-grid,.two-col,.contact-box{grid-template-columns:1fr}
+  .detail-specs{grid-template-columns:1fr}
+  .news-trigger{grid-template-columns:96px 84px 1fr auto}
+  .news-detail{padding:0 8px 16px 8px}
+}
+@media (max-width:520px){
+  .header-inner{padding:12px 0}
+  .brand-name strong{font-size:14.5px}
+  header.site .btn{padding:9px 14px;font-size:13px}
+  .hero{padding:36px 0 44px}
+  .hero-stats{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .contact-box{padding:22px}
+  .news-trigger{grid-template-columns:1fr auto;gap:6px 10px}
+  .news-date,.news-tag{grid-column:1}
+  .news-tag{justify-self:start}
+  .news-title{grid-column:1}
+  .news-plus{grid-column:2;grid-row:1 / span 3}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の輸入・卸売企業・架空のデータ。実在の会社ではありません）<a href="../../">見本の一覧</a></div>
+
+<header class="site">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#8cc8f2" stroke-width="2"/>
+          <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" stroke="#ffffff" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <span class="brand-name">
+        <strong>株式会社メルヴァス通商（架空）</strong>
+        <span>MERVALS TRADING CO., LTD.</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主要メニュー">
+      <ul>
+        <li><a href="#business">事業内容</a></li>
+        <li><a href="#products">取扱商品</a></li>
+        <li><a href="#news">お知らせ</a></li>
+        <li><a href="#company">会社概要</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow-pill">IMPORT &amp; WHOLESALE TRADING</span>
+        <h1>世界の確かな品質を、<br>日本の売場へ届ける<wbr>輸入卸売パートナー。</h1>
+        <p class="lead">株式会社メルヴァス通商（架空）は、欧州・北米・アジアの厳選された食品・化粧品・生活雑貨を輸入し、国内の専門店・百貨店・EC事業者様へ安定供給する専門商社です。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">新規お取引・お見積りのご相談</a>
+          <a class="btn btn-outline" href="#products">取扱商品を見る</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>42ブランド</strong><span>欧州・アジア直輸入（架空）</span></div>
+          <div class="stat-box"><strong>380社以上</strong><span>国内卸売取引先（架空）</span></div>
+          <div class="stat-box"><strong>国内全数検品</strong><span>薬機法・食品表示対応</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 480 360" role="img" aria-label="輸入食品・化粧品・生活雑貨のグローバル流通イメージ">
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f2b4c"/>
+              <stop offset="100%" stop-color="#1d6fa5"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="360" fill="url(#sea)"/>
+          <circle cx="385" cy="75" r="95" fill="#ffffff" opacity=".06"/>
+          <circle cx="90" cy="295" r="110" fill="#8cc8f2" opacity=".08"/>
+          <path d="M40 245 Q160 190 265 215 T445 150" stroke="#8cc8f2" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+          <circle cx="78" cy="227" r="6" fill="#ffffff"/>
+          <circle cx="242" cy="211" r="6" fill="#ffffff"/>
+          <circle cx="412" cy="164" r="7" fill="#7dd3fc"/>
+          <!-- 商品カード1: 食品 -->
+          <g transform="translate(42 46)">
+            <rect width="122" height="136" rx="12" fill="#ffffff"/>
+            <rect x="14" y="14" width="94" height="68" rx="8" fill="#eaf4fb"/>
+            <rect x="48" y="24" width="26" height="48" rx="5" fill="#1d6fa5"/>
+            <rect x="54" y="18" width="14" height="8" rx="2" fill="#0f2b4c"/>
+            <rect x="52" y="38" width="18" height="18" rx="2" fill="#ffffff"/>
+            <text x="14" y="103" font-size="12" font-weight="700" fill="#0f2b4c" font-family="system-ui">輸入食品</text>
+            <text x="14" y="121" font-size="10.5" fill="#56667a" font-family="system-ui">オイル・紅茶・菓子</text>
+          </g>
+          <!-- 商品カード2: 化粧品 -->
+          <g transform="translate(179 72)">
+            <rect width="122" height="136" rx="12" fill="#ffffff"/>
+            <rect x="14" y="14" width="94" height="68" rx="8" fill="#eef6fc"/>
+            <rect x="44" y="30" width="34" height="42" rx="8" fill="#0f2b4c"/>
+            <rect x="53" y="21" width="16" height="10" rx="2" fill="#8cc8f2"/>
+            <circle cx="61" cy="51" r="8" fill="#ffffff" opacity=".88"/>
+            <text x="14" y="103" font-size="12" font-weight="700" fill="#0f2b4c" font-family="system-ui">化粧品・コスメ</text>
+            <text x="14" y="121" font-size="10.5" fill="#56667a" font-family="system-ui">スキンケア・ボディ</text>
+          </g>
+          <!-- 商品カード3: 生活雑貨 -->
+          <g transform="translate(316 46)">
+            <rect width="122" height="136" rx="12" fill="#ffffff"/>
+            <rect x="14" y="14" width="94" height="68" rx="8" fill="#eaf4fb"/>
+            <rect x="36" y="36" width="50" height="34" rx="6" fill="#2c7fb8"/>
+            <path d="M46 36c0-9 30-9 30 0" stroke="#0f2b4c" stroke-width="3" fill="none"/>
+            <text x="14" y="103" font-size="12" font-weight="700" fill="#0f2b4c" font-family="system-ui">生活雑貨</text>
+            <text x="14" y="121" font-size="10.5" fill="#56667a" font-family="system-ui">テーブル・リネン</text>
+          </g>
+          <!-- 下部バー -->
+          <rect x="42" y="274" width="396" height="46" rx="10" fill="#ffffff" opacity=".12"/>
+          <text x="62" y="302" font-size="13" font-weight="700" fill="#ffffff" font-family="system-ui">海外調達 → 通関・国内検品 → 全国小売・ECへ卸売供給</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section id="business">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-en">ABOUT &amp; BUSINESS</div>
+        <h2>会社紹介・事業内容</h2>
+        <p>海外メーカーとの直接交渉から、国内法規に沿った表示・検品、小ロットからの卸売供給まで一貫体制で支援します。</p>
+      </div>
+      <div class="biz-grid">
+        <article class="biz-card">
+          <div class="biz-step">SERVICE 01</div>
+          <h3>海外ブランド直輸入・調達</h3>
+          <p>欧州・アジアの展示会や現地パートナー網を通じ、日本の生活者に合う食品・化粧品・生活雑貨を独自に選定し輸入します。</p>
+        </article>
+        <article class="biz-card">
+          <div class="biz-step">SERVICE 02</div>
+          <h3>通関・法定表示・品質管理</h3>
+          <p>食品衛生法・薬機法に基づく成分確認、日本語法定ラベル貼付、定温倉庫での全数検品を行い、安心して販売できる状態でお届けします。</p>
+        </article>
+        <article class="biz-card">
+          <div class="biz-step">SERVICE 03</div>
+          <h3>国内卸売・売場提案</h3>
+          <p>百貨店・ライフスタイルショップ・ドラッグストア・EC店舗向けに、季節ごとの什器・POP提案や小ロット導入にも対応しています。</p>
+        </article>
+      </div>
+      <div class="wp-note">
+        <span class="wp-badge">WordPress運用設計</span>
+        <p><strong>社内担当者様で更新しやすい設計（見本の想定仕様）：</strong>「取扱商品」と「お知らせ」をカスタム投稿タイプで分離し、管理画面から写真・カテゴリ・最小ロット・概要文を入力するだけで一覧ページと詳細ページへ自動反映される構成を想定しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="tinted">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-en">PRODUCTS</div>
+        <h2>取扱商品一覧（架空のラインナップ）</h2>
+        <p>カテゴリで絞り込み、「商品詳細を見る」から規格・最小ロット（MOQ）などの詳細情報を確認できます。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="商品カテゴリ絞り込み">
+        <button class="filter-btn active" type="button" data-cat="all">すべて</button>
+        <button class="filter-btn" type="button" data-cat="food">輸入食品</button>
+        <button class="filter-btn" type="button" data-cat="cosme">化粧品</button>
+        <button class="filter-btn" type="button" data-cat="living">生活雑貨</button>
+      </div>
+
+      <div class="prod-grid">
+        <article class="prod-card" data-cat="food">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <rect x="64" y="18" width="32" height="68" rx="6" fill="#0f2b4c"/>
+              <rect x="72" y="10" width="16" height="10" rx="2" fill="#1d6fa5"/>
+              <rect x="69" y="38" width="22" height="26" rx="2" fill="#ffffff"/>
+              <circle cx="80" cy="51" r="6" fill="#8cc8f2"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">輸入食品</span>
+            <h3>アルヴァ EXVオリーブオイル（架空）</h3>
+            <p>南欧の単一農園で低温圧搾した香り高いオイル。ギフト需要の高い遮光瓶仕様です。</p>
+            <div class="prod-meta"><span>原産国：スペイン（架空）</span><button class="detail-btn" type="button" data-id="p1">商品詳細を見る</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="food">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <rect x="52" y="24" width="56" height="60" rx="8" fill="#1d6fa5"/>
+              <rect x="58" y="16" width="44" height="10" rx="3" fill="#0f2b4c"/>
+              <rect x="64" y="42" width="32" height="22" rx="3" fill="#ffffff"/>
+              <path d="M72 53h16" stroke="#1d6fa5" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">輸入食品</span>
+            <h3>ノルディック ハーブティー缶（架空）</h3>
+            <p>カフェインレスの有機カモミールとベリーをブレンド。雑貨店での併売に適しています。</p>
+            <div class="prod-meta"><span>原産国：フランス（架空）</span><button class="detail-btn" type="button" data-id="p2">商品詳細を見る</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="cosme">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <rect x="62" y="30" width="36" height="54" rx="9" fill="#0f2b4c"/>
+              <rect x="73" y="14" width="14" height="18" rx="3" fill="#8cc8f2"/>
+              <rect x="68" y="48" width="24" height="18" rx="3" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">化粧品</span>
+            <h3>セレーネ ボタニカルセラム（架空）</h3>
+            <p>植物由来保湿成分を配合した美容液。日本語法定表示ラベル・成分試験済みです。</p>
+            <div class="prod-meta"><span>原産国：韓国（架空）</span><button class="detail-btn" type="button" data-id="p3">商品詳細を見る</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="cosme">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <path d="M58 20h44l-8 54H66z" fill="#1d6fa5"/>
+              <rect x="70" y="74" width="20" height="12" rx="2" fill="#0f2b4c"/>
+              <rect x="68" y="34" width="24" height="20" rx="2" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">化粧品</span>
+            <h3>シトラス ハンドクリーム（架空）</h3>
+            <p>べたつきにくい使用感で通年展開しやすいハンドケア商品。テスター什器も用意しています。</p>
+            <div class="prod-meta"><span>原産国：ドイツ（架空）</span><button class="detail-btn" type="button" data-id="p4">商品詳細を見る</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="living">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <rect x="44" y="28" width="72" height="48" rx="8" fill="#8cc8f2"/>
+              <rect x="52" y="36" width="56" height="32" rx="4" fill="#ffffff"/>
+              <path d="M60 46h40M60 56h28" stroke="#1d6fa5" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">生活雑貨</span>
+            <h3>リネンキッチンクロス 2枚組（架空）</h3>
+            <p>吸水性と速乾性に優れた天然リネン100%。落ち着いたネイビー・ホワイトの定番配色です。</p>
+            <div class="prod-meta"><span>原産国：リトアニア（架空）</span><button class="detail-btn" type="button" data-id="p5">商品詳細を見る</button></div>
+          </div>
+        </article>
+
+        <article class="prod-card" data-cat="living">
+          <div class="prod-thumb">
+            <svg width="160" height="100" viewBox="0 0 160 100" aria-hidden="true">
+              <rect x="54" y="30" width="52" height="52" rx="8" fill="#ffffff" stroke="#0f2b4c" stroke-width="3"/>
+              <rect x="50" y="20" width="60" height="12" rx="4" fill="#0f2b4c"/>
+              <rect x="64" y="44" width="32" height="24" rx="4" fill="#eaf4fb"/>
+            </svg>
+          </div>
+          <div class="prod-body">
+            <span class="prod-cat">生活雑貨</span>
+            <h3>耐熱ガラス保存キャニスター（架空）</h3>
+            <p>匂い移りしにくい密閉パッキン付き。食品売場とキッチン雑貨売場の双方で展開できます。</p>
+            <div class="prod-meta"><span>原産国：チェコ（架空）</span><button class="detail-btn" type="button" data-id="p6">商品詳細を見る</button></div>
+          </div>
+        </article>
+      </div>
+
+      <div id="prod-detail" class="detail-box" hidden aria-live="polite">
+        <div class="detail-head">
+          <h3 id="d-title"></h3>
+          <button type="button" class="close-detail" id="close-detail">閉じる</button>
+        </div>
+        <p id="d-desc" style="margin:0;font-size:14.5px;color:var(--muted)"></p>
+        <div class="detail-specs">
+          <div><strong>参考上代（架空）</strong><span id="d-price"></span></div>
+          <div><strong>最小ロット（MOQ）</strong><span id="d-moq"></span></div>
+          <div><strong>内容量・規格</strong><span id="d-spec"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-en">NEWS</div>
+        <h2>お知らせ一覧</h2>
+        <p>展示会への出展情報や新規取扱ブランドのご案内です（クリックで詳細本文を開閉できます）。</p>
+      </div>
+      <ul class="news-list">
+        <li class="news-item">
+          <button type="button" class="news-trigger" aria-expanded="false">
+            <span class="news-date">2026.12.10</span>
+            <span class="news-tag">新商品</span>
+            <span class="news-title">2027年春夏向け 輸入食品・ライフスタイル雑貨の新規カタログを公開しました</span>
+            <span class="news-plus">+</span>
+          </button>
+          <div class="news-detail" hidden>食品12品目・生活雑貨18品目を追加した法人様向けデジタルカタログをご用意しました。ご希望の方はお問い合わせフォームより「商品サンプル・資料請求」をお選びください（架空のお知らせです）。</div>
+        </li>
+        <li class="news-item">
+          <button type="button" class="news-trigger" aria-expanded="false">
+            <span class="news-date">2026.11.22</span>
+            <span class="news-tag">展示会</span>
+            <span class="news-title">「東京インポートグッズ見本市 2027（架空）」への出展が決定しました</span>
+            <span class="news-plus">+</span>
+          </button>
+          <div class="news-detail" hidden>バイヤー様向けの試食・テスター体験ブースを出展予定です。事前の商談予約もフォームより承っております（架空のお知らせです）。</div>
+        </li>
+        <li class="news-item">
+          <button type="button" class="news-trigger" aria-expanded="false">
+            <span class="news-date">2026.10.15</span>
+            <span class="news-tag">お知らせ</span>
+            <span class="news-title">コーポレートサイトをリニューアルいたしました</span>
+            <span class="news-plus">+</span>
+          </button>
+          <div class="news-detail" hidden>取扱商品のカテゴリ検索や法人お問い合わせ導線を刷新し、スマートフォン・タブレットからも見やすい構成に改めました（架空のお知らせです）。</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="company" class="tinted">
+    <div class="wrap two-col">
+      <div>
+        <div class="sec-head" style="margin-bottom:20px">
+          <div class="sec-en">COMPANY</div>
+          <h2>会社概要（架空）</h2>
+        </div>
+        <table class="info-table">
+          <tr><th>会社名</th><td>株式会社メルヴァス通商（架空）</td></tr>
+          <tr><th>設立</th><td>2016年4月（架空）</td></tr>
+          <tr><th>資本金</th><td>3,000万円（架空）</td></tr>
+          <tr><th>所在地</th><td>〒100-0000 東京都中央区架空町 2-8-14 メルヴァスビル 5F</td></tr>
+          <tr><th>事業内容</th><td>輸入食品・化粧品・生活雑貨の輸入および国内卸売、販促支援</td></tr>
+          <tr><th>主な取引先</th><td>国内百貨店・ライフスタイルショップ・専門店・EC事業者</td></tr>
+        </table>
+      </div>
+      <div id="recruit" class="recruit-card">
+        <div class="sec-en">RECRUIT</div>
+        <h3>採用情報（架空）</h3>
+        <p>海外ブランドの価値を日本の売場へつなぐ仲間を募集しています。少人数ならではの裁量と安定した取引基盤が特長です。</p>
+        <ul class="recruit-roles">
+          <li><strong>法人営業（卸売・バイヤー対応）</strong><span>正社員／既存取引先フォローおよび新規販路開拓</span></li>
+          <li><strong>輸入事務・品質管理スタッフ</strong><span>正社員／海外メーカー連絡・通関手配・表示確認</span></li>
+        </ul>
+        <a class="btn btn-outline" href="#contact">採用について問い合わせる</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-en">CONTACT</div>
+        <h2>お問い合わせ</h2>
+        <p>新規お取引・商品サンプルのご依頼・採用に関するご質問はこちらから受け付けております（見本のため実送信は行いません）。</p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-info">
+          <h3>お取引開始までの流れ</h3>
+          <p>法人・個人事業主のバイヤー様からのご相談に、原則2営業日以内に担当よりご連絡いたします。</p>
+          <ol class="flow-list">
+            <li>フォームよりご希望のカテゴリ・販路をご連絡</li>
+            <li>卸価格表・商品カタログのご送付</li>
+            <li>サンプル確認・お見積りのご提示</li>
+            <li>口座開設・ご発注（小ロット対応可）</li>
+          </ol>
+        </div>
+        <form id="contact-form" novalidate>
+          <div class="field">
+            <label for="company-name">貴社名・店舗名<span class="req-mark">必須</span></label>
+            <input id="company-name" type="text" placeholder="例：株式会社〇〇商店">
+            <div class="err" id="err-company"></div>
+          </div>
+          <div class="field">
+            <label for="person-name">ご担当者名<span class="req-mark">必須</span></label>
+            <input id="person-name" type="text" placeholder="例：見本 太郎">
+            <div class="err" id="err-person"></div>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス<span class="req-mark">必須</span></label>
+            <input id="email" type="email" placeholder="example@example.com">
+            <div class="err" id="err-email"></div>
+          </div>
+          <div class="field">
+            <label for="topic">お問い合わせ種別<span class="req-mark">必須</span></label>
+            <select id="topic">
+              <option value="">選択してください</option>
+              <option value="trade">新規お取引・お見積りのご相談</option>
+              <option value="sample">商品サンプル・カタログ請求</option>
+              <option value="product">取扱商品に関するお問い合わせ</option>
+              <option value="recruit">採用・その他のお問い合わせ</option>
+            </select>
+            <div class="err" id="err-topic"></div>
+          </div>
+          <div class="field">
+            <label for="message">ご相談内容（任意）</label>
+            <textarea id="message" rows="3" placeholder="ご検討中の商品カテゴリや販路などをご記入ください"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%">入力内容を確認して送信する（見本）</button>
+          <div id="ok" hidden>お問い合わせ内容を確認しました（自主制作の見本のため、実際の送信は行われていません）。</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <strong style="color:#ffffff;font-size:15.5px">株式会社メルヴァス通商（架空）</strong>
+        <div style="margin-top:4px;font-size:12.5px">輸入食品・化粧品・生活雑貨の専門卸売コーポレートサイト見本</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#top">トップ</a></li>
+        <li><a href="#business">会社紹介・事業内容</a></li>
+        <li><a href="#products">取扱商品一覧</a></li>
+        <li><a href="#news">お知らせ一覧</a></li>
+        <li><a href="#company">会社概要</a></li>
+        <li><a href="#recruit">採用情報</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </div>
+    <div class="footer-copy">※本ページはポートフォリオ用の自主制作見本です。記載の会社名・商品情報・所在地・数値はすべて架空のものです。</div>
+  </div>
+</footer>
+
+<script>
+const PRODUCTS = {
+  p1: { title: 'アルヴァ EXVオリーブオイル（架空）', desc: '収穫から6時間以内にコールドプレス製法で搾油したエクストラバージンオリーブオイル。食品専門店・ギフト売場向け。', price: '2,400円（税抜）', moq: '12本〜（1ケース）', spec: '250ml／遮光ガラス瓶・賞味期限18か月' },
+  p2: { title: 'ノルディック ハーブティー缶（架空）', desc: '有機原料を使用したティーバッグ15包入り。ギフト包装しやすいマット塗装のスチール缶を採用しています。', price: '1,650円（税抜）', moq: '20缶〜', spec: '30g（2g×15包）／常温保管' },
+  p3: { title: 'セレーネ ボタニカルセラム（架空）', desc: '敏感肌向け処方を想定した保湿美容液。国内での薬機法対応・日本語法定表示貼付済みで納品します。', price: '3,800円（税抜）', moq: '12本〜', spec: '50ml／化粧箱入り・テスター提供可' },
+  p4: { title: 'シトラス ハンドクリーム（架空）', desc: '天然柑橘精油の香りが特長のハンドクリーム。レジ横や季節ギフトコーナーでの展開実績を想定した商品です。', price: '1,400円（税抜）', moq: '24本〜', spec: '60g／アルミチューブ・什器対応可' },
+  p5: { title: 'リネンキッチンクロス 2枚組（架空）', desc: '洗うほど柔らかくなる欧州産リネン100%クロス。フック掛け用ループ付きで日常使いに適しています。', price: '2,200円（税抜）', moq: '10セット〜', spec: '45×65cm／2枚帯巻き仕様' },
+  p6: { title: '耐熱ガラス保存キャニスター（架空）', desc: '冷蔵・食洗機対応の厚手耐熱ガラス容器。スタッキングしやすいフラット蓋で売場陳列もすっきり収まります。', price: '1,900円（税抜）', moq: '12個〜', spec: '800ml／シリコンパッキン付' }
+};
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.prod-card').forEach(card => {
+      card.hidden = cat !== 'all' && card.dataset.cat !== cat;
+    });
+  });
+});
+
+const detailBox = document.getElementById('prod-detail');
+document.querySelectorAll('.detail-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = PRODUCTS[btn.dataset.id];
+    if (!item) return;
+    document.getElementById('d-title').textContent = item.title;
+    document.getElementById('d-desc').textContent = item.desc;
+    document.getElementById('d-price').textContent = item.price;
+    document.getElementById('d-moq').textContent = item.moq;
+    document.getElementById('d-spec').textContent = item.spec;
+    detailBox.hidden = false;
+    detailBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+document.getElementById('close-detail').addEventListener('click', () => { detailBox.hidden = true; });
+
+document.querySelectorAll('.news-trigger').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const panel = btn.nextElementSibling;
+    const open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('.news-plus').textContent = open ? '−' : '+';
+  });
+});
+
+document.getElementById('contact-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const c = document.getElementById('company-name').value.trim();
+  const p = document.getElementById('person-name').value.trim();
+  const m = document.getElementById('email').value.trim();
+  const t = document.getElementById('topic').value;
+  document.getElementById('err-company').textContent = c ? '' : '貴社名・店舗名を入力してください。';
+  document.getElementById('err-person').textContent = p ? '' : 'ご担当者名を入力してください。';
+  document.getElementById('err-email').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) ? '' : '正しいメールアドレスを入力してください。';
+  document.getElementById('err-topic').textContent = t ? '' : 'お問い合わせ種別を選択してください。';
+  const ok = Boolean(c && p && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m) && t);
+  document.getElementById('ok').hidden = !ok;
+});
+</script>
+</body>
+</html>
