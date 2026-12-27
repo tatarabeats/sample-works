@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>複数CSV自動取り込み・集計・PDF帳票出力（Excel VBA）｜自主制作の見本</title>
+<meta name="description" content="複数拠点のCSVを自動取り込みし、重複や入力ミスを検出して拠点月別集計・取引先別PDF帳票を出力するExcel VBAツールの自主制作見本です。データはすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1e293b;
+  --muted:#64748b;
+  --line:#cbd5e1;
+  --accent:#1d4ed8;
+  --accent-bg:#eff6ff;
+  --soft:#f8fafc;
+  --warn:#9a3412;
+  --warn-bg:#fef3c7;
+  --ok:#166534;
+  --ok-bg:#dcfce7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto;padding:28px 0 64px}
+h1{font-size:clamp(22px,3.2vw,32px);line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 22px;max-width:78ch}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 26px}
+.flow span{background:var(--accent-bg);color:var(--accent);border:1px solid #bfdbfe;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+.flow i{color:var(--muted);font-style:normal}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.kpi .val{font-size:22px;font-weight:800;color:var(--ink)}
+.kpi.warn .val{color:var(--warn)}
+h2{font-size:19px;margin:38px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:8px}
+.badge{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.meta{color:var(--muted);font-size:13px;margin:0 0 12px}
+textarea{width:100%;min-height:220px;font:13px/1.6 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--soft);color:var(--ink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.btn.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:20px}
+.tabs button{border:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0;padding:9px 15px;cursor:pointer;font-size:14px;color:var(--ink)}
+.tabs button[aria-selected=true]{background:#fff;border-bottom-color:#fff;font-weight:800;color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:14px;margin-top:-1px;overflow-x:auto;background:#fff}
+table{border-collapse:collapse;font-size:13px;min-width:680px;width:100%}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;white-space:nowrap}
+th{background:#f1f5f9;font-weight:700}
+tr.rv td{background:var(--warn-bg)}
+tr.sum-total td{background:#eff6ff;font-weight:800}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.pill-ok{display:inline-block;background:var(--ok-bg);color:var(--ok);padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
+.pill-ng{display:inline-block;background:#fee2e2;color:#991b1b;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
+.manual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+.card ol,.card ul{margin:0;padding-left:1.25em;font-size:13.5px}
+.card li{margin-bottom:6px}
+ul.checks{columns:2;padding-left:1.25em;font-size:14px;margin:10px 0 0}
+ul.checks li{margin-bottom:4px;break-inside:avoid}
+ul.checks li.ng{color:#b91c1c}
+.code-tabs{display:flex;gap:6px;margin:12px 0 0}
+.code-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer;font-size:13px;font-weight:700}
+.code-tabs button[aria-selected=true]{background:#0f172a;color:#fff;border-color:#0f172a}
+.code{max-height:380px;overflow:auto;background:#0f172a;color:#e2e8f0;border-radius:0 10px 10px 10px;padding:16px;font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre;margin:0}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:13.5px}
+.links a{color:var(--accent);font-weight:600}
+@media (max-width:820px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .manual-grid{grid-template-columns:1fr}
+  ul.checks{columns:1}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の会社・データ。実在の企業の業務ではありません）<a href="../../">見本の一覧</a></div>
+<div class="wrap">
+  <h1>複数CSVの自動取り込み・集計・PDF帳票出力（Excel VBA）</h1>
+  <p class="lead">架空の卸売会社「株式会社カゼノハ商事（架空）」の月次受発注業務を想定した業務自動化マクロの見本です。複数拠点のCSVをフォルダから一括読み込みし、全角数値・日付揺れを正規化、重複伝票や欠損行を自動検出したうえで、拠点月別集計と取引先別PDF請求書を一括生成します。</p>
+  <div class="flow">
+    <span>複数CSVフォルダ読込</span><i>→</i>
+    <span>表記統一・重複/欠損チェック</span><i>→</i>
+    <span>配列で高速集計（拠点×月）</span><i>→</i>
+    <span>取引先別帳票・PDF出力</span>
+  </div>
+
+  <div class="kpi-grid" id="kpis">
+    <div class="kpi"><div class="label">取込行数</div><div class="val" id="k-total">-</div></div>
+    <div class="kpi"><div class="label">正常件数</div><div class="val" id="k-valid">-</div></div>
+    <div class="kpi warn"><div class="label">要確認（異常・重複）</div><div class="val" id="k-review">-</div></div>
+    <div class="kpi"><div class="label">正常分の税込合計</div><div class="val" id="k-amount">-</div></div>
+  </div>
+
+  <h2><span class="badge">STEP 1</span> 動作デモ（VBA と同一ロジックをブラウザで即時実行）</h2>
+  <p class="meta">下の架空CSVデータ（20行・東日本/西日本拠点の混在）を編集して「取り込み・集計を実行」を押すと、整形・異常検出・集計・帳票出力結果がその場で更新されます。入力内容は外部へ送信されません。</p>
+  <textarea id="src" spellcheck="false" aria-label="複数拠点の受発注CSVデータ"></textarea>
+  <div class="actions">
+    <button class="btn" id="run" type="button">取り込み・集計を実行</button>
+    <button class="btn sub" id="reset" type="button">見本の20行に戻す</button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-p="p-clean">整形データ（異常検出）</button>
+    <button role="tab" aria-selected="false" data-p="p-sum">拠点×月別集計</button>
+    <button role="tab" aria-selected="false" data-p="p-inv">取引先別帳票・PDF出力一覧</button>
+  </div>
+  <div class="panel" id="p-clean"></div>
+  <div class="panel" id="p-sum" hidden></div>
+  <div class="panel" id="p-inv" hidden></div>
+
+  <h2><span class="badge">STEP 2</span> 操作手順の簡易マニュアル</h2>
+  <div class="manual-grid">
+    <div class="card">
+      <h3>1. 事前準備（初回のみ）</h3>
+      <ol>
+        <li>マクロ有効ブック（<code>.xlsm</code>）と同じフォルダに <code>csv_in</code> フォルダを作成します。</li>
+        <li>VBE（Alt+F11）から <code>OrderAggregator.bas</code> をインポートします。</li>
+        <li>帳票用の <code>帳票PDFテンプレート</code> シートを用意します。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>2. 月次の実行手順</h3>
+      <ol>
+        <li>各拠点から届いたCSVファイルをすべて <code>csv_in</code> フォルダへ入れます。</li>
+        <li>マクロ <code>RunMonthlyOrderAutomation</code> を実行します。</li>
+        <li>完了メッセージ後、<code>pdf_out</code> フォルダに取引先別PDFが出力されます。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>3. 要確認行が出たときの対処</h3>
+      <ul>
+        <li>「整形データ」シートで黄色ハイライトの行を確認します。</li>
+        <li>右端「要確認の理由」（重複伝票・日付不正・数量異常など）を修正します。</li>
+        <li>修正後に再実行すると、最新の状態で集計とPDFが上書きされます。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="badge">STEP 3</span> 自動テストの検証結果</h2>
+  <p class="meta">全角数値変換・重複伝票検出・欠損行除外・集計一致・見出し固定までを自動検証した結果です（<a href="test-gas.cjs">test-gas.cjs</a> / <a href="result.json">result.json</a>）。</p>
+  <ul class="checks" id="checks"><li>読み込み中…</li></ul>
+
+  <h2><span class="badge">STEP 4</span> ソースコード（Excel VBA / 検証用 JS）</h2>
+  <div class="links">
+    <a href="OrderAggregator.bas">OrderAggregator.bas（Excel VBA 標準モジュール）</a>
+    <a href="Code.js">Code.js（ブラウザ・GAS共通ロジック）</a>
+    <a href="sample-orders.csv">sample-orders.csv（架空データ20行）</a>
+  </div>
+  <div class="code-tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-c="vba">OrderAggregator.bas（VBA）</button>
+    <button role="tab" aria-selected="false" data-c="js">Code.js（検証用JS）</button>
+  </div>
+  <pre class="code" id="code-vba">読み込み中…</pre>
+  <pre class="code" id="code-js" hidden>読み込み中…</pre>
+</div>
+
+<script src="Code.js"></script>
+<script>
+(function () {
+  var srcEl = document.getElementById('src');
+  var original = '';
+  function parse(t) {
+    return t.trim().split(/\r?\n/).map(function (l) { return l.split(','); });
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function fmtNum(n) {
+    return typeof n === 'number' ? n.toLocaleString('ja-JP') : esc(n);
+  }
+  function makeTable(head, rows, rowCls, cellFormatter) {
+    return '<table><thead><tr>' +
+      head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' +
+      rows.map(function (r, idx) {
+        var cls = rowCls ? rowCls(r, idx) : '';
+        return '<tr' + cls + '>' + r.map(function (c, ci) {
+          var isNum = typeof c === 'number';
+          var body = cellFormatter ? cellFormatter(c, ci, r) : fmtNum(c);
+          return '<td' + (isNum ? ' class="num"' : '') + '>' + body + '</td>';
+        }).join('') + '</tr>';
+      }).join('') +
+      '</tbody></table>';
+  }
+
+  function run() {
+    var rows = parse(srcEl.value).slice(1);
+    var res = buildOrderReport(rows);
+    document.getElementById('k-total').textContent = res.stats.totalRows + ' 件';
+    document.getElementById('k-valid').textContent = res.stats.validRows + ' 件';
+    document.getElementById('k-review').textContent = res.stats.reviewRows + ' 件';
+    document.getElementById('k-amount').textContent = res.stats.grandTotal.toLocaleString('ja-JP') + ' 円';
+
+    document.getElementById('p-clean').innerHTML = makeTable(
+      VBA_CONFIG.headers,
+      res.clean,
+      function (r) { return r[8] === '要確認' ? ' class="rv"' : ''; },
+      function (c, ci) {
+        if (ci === 8) {
+          return c === '正常'
+            ? '<span class="pill-ok">正常</span>'
+            : '<span class="pill-ng">要確認</span>';
+        }
+        return fmtNum(c);
+      }
+    );
+
+    document.getElementById('p-sum').innerHTML = makeTable(
+      res.summary[0],
+      res.summary.slice(1),
+      function (r, i) { return i === res.summary.length - 2 ? ' class="sum-total"' : ''; }
+    ) + '<p class="meta" style="margin-top:10px">※ 要確認（重複・異常値・欠損）の行は自動集計から除外しています。</p>';
+
+    document.getElementById('p-inv').innerHTML = makeTable(
+      res.invoices[0],
+      res.invoices.slice(1)
+    ) + '<p class="meta" style="margin-top:10px">※ 実Excel環境では <code>ExportAsFixedFormat Type:=xlTypePDF</code> により <code>pdf_out</code> フォルダへ各社PDFを自動保存します。</p>';
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) {
+        x.setAttribute('aria-selected', x === b);
+        document.getElementById(x.dataset.p).hidden = x !== b;
+      });
+    });
+  });
+
+  document.querySelectorAll('.code-tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.code-tabs button').forEach(function (x) {
+        x.setAttribute('aria-selected', x === b);
+      });
+      document.getElementById('code-vba').hidden = b.dataset.c !== 'vba';
+      document.getElementById('code-js').hidden = b.dataset.c !== 'js';
+    });
+  });
+
+  document.getElementById('run').addEventListener('click', run);
+  document.getElementById('reset').addEventListener('click', function () {
+    srcEl.value = original;
+    run();
+  });
+
+  fetch('sample-orders.csv').then(function (r) { return r.text(); }).then(function (t) {
+    original = t;
+    srcEl.value = t;
+    run();
+  });
+  fetch('OrderAggregator.bas').then(function (r) { return r.text(); }).then(function (t) {
+    document.getElementById('code-vba').textContent = t;
+  });
+  fetch('Code.js').then(function (r) { return r.text(); }).then(function (t) {
+    document.getElementById('code-js').textContent = t;
+  });
+  fetch('result.json').then(function (r) { return r.json(); }).then(function (d) {
+    var ok = d.checks.filter(function (c) { return c[1]; }).length;
+    document.getElementById('checks').innerHTML = d.checks.map(function (c) {
+      return '<li class="' + (c[1] ? '' : 'ng') + '">' + (c[1] ? '合格：' : '不合格：') + esc(c[0]) + '</li>';
+    }).join('') + '<li><b>合計: 合格 ' + ok + ' / ' + d.checks.length + '</b></li>';
+  });
+})();
+</script>
+</body>
+</html>
