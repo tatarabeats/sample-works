@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ハルモ内装設計（架空）｜小規模事業者向けホームページ 自主制作の見本</title>
+<meta name="description" content="小規模事業者向けのホームページ（トップページ＋下層ページ・WordPress運用想定）の自主制作見本です。会社名・事例・数値はすべて架空です。">
+<link rel="stylesheet" href="../../assets/sample.css">
+<style>
+:root{
+  --ink:#1f2926;
+  --muted:#5c6964;
+  --brand:#2c5e4f;
+  --brand-d:#1e4438;
+  --accent:#c47a3b;
+  --paper:#f8f7f3;
+  --surface:#ffffff;
+  --soft:#eef3f0;
+  --line:#dde3df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;color:var(--brand-d);white-space:nowrap}
+.logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.08em}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+nav a{text-decoration:none;font-weight:600}
+nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:var(--brand);color:#fff;text-decoration:none;padding:12px 24px;border-radius:10px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--brand-d)}
+.btn.sub{background:var(--surface);color:var(--brand-d);border:1.5px solid var(--brand)}
+.btn.sub:hover{background:var(--soft)}
+
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;margin:8px 0 28px}
+.tag-pill{display:inline-block;background:var(--soft);color:var(--brand-d);font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.04em}
+.hero h1{font-size:clamp(26px,3.8vw,42px);line-height:1.42;margin:14px 0 16px;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+.hero p.lead{margin:0 0 26px;color:var(--muted);font-size:15.5px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metric b{display:block;font-size:20px;color:var(--brand-d);line-height:1.3}
+.metric span{font-size:12px;color:var(--muted)}
+.hero-visual{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#f1f4f2}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--accent);margin-bottom:6px}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.4;margin:0 0 12px}
+.sec-lead{color:var(--muted);margin:0 0 30px;font-size:15px}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card .icon-box{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+.works-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.works-thumb{background:#eaece9;border-bottom:1px solid var(--line)}
+.works-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.works-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.works-cat{background:var(--soft);color:var(--brand-d);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.works-spec{font-size:12px;color:var(--muted)}
+.works-body h3{margin:0 0 8px;font-size:17px;line-height:1.45}
+.works-body p{margin:0;font-size:14px;color:var(--muted)}
+
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.news-list{display:grid;gap:12px}
+.news-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.news-item time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.news-badge{background:#f7efe7;color:#9a5822;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;flex-shrink:0}
+.news-item span.title{font-size:14.5px;font-weight:600}
+
+.company-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.company-box h3{margin:0 0 14px;font-size:18px}
+table.info{width:100%;border-collapse:collapse;font-size:14px}
+table.info th,table.info td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.info tr:last-child th,table.info tr:last-child td{border-bottom:0}
+table.info th{width:7em;color:var(--muted);font-weight:600}
+.sitemap-note{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;color:var(--muted)}
+.sitemap-note b{display:block;color:var(--ink);margin-bottom:4px}
+
+.contact-wrap{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:42px;display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:start}
+.contact-side h2{margin-bottom:12px}
+.contact-side p{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+.step-mini{display:grid;gap:10px}
+.step-mini div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.step-mini b{color:var(--brand-d);margin-right:8px}
+
+form label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+form input,form select,form textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:15px;font-family:inherit}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--brand);outline-offset:1px;background:#fff}
+.field{margin-bottom:10px}
+.err{color:#b43a3a;font-size:12.5px;min-height:1.35em;margin-top:4px}
+.done{background:var(--soft);border:1px solid #b8d3c6;color:var(--brand-d);border-radius:12px;padding:16px;margin-top:14px;font-size:14px;font-weight:600}
+
+footer{padding:34px 0 56px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}
+footer p{margin:4px 0}
+
+@media (max-width:900px){
+  nav ul{display:none}
+  .hero,.two-col,.contact-wrap{grid-template-columns:1fr;padding:28px}
+  .grid-3{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media (max-width:520px){
+  .wrap{width:min(1120px,100% - 28px)}
+  .logo{font-size:15px}
+  header.site .btn{padding:9px 14px;font-size:13px}
+  .hero{padding:22px}
+  .hero h1{font-size:clamp(22px,6.5vw,30px)}
+  .metrics{grid-template-columns:1fr}
+  .contact-wrap{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">自主制作の見本です（架空の事業者・架空の事例です。実在の企業ではありません）<a href="../../">見本の一覧</a></div>
+
+<div class="wrap">
+  <header class="site">
+    <a class="logo" href="#top">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#2c5e4f"/>
+        <path d="M8 24V15l10-6 10 6v9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M14 24v-6h8v6" fill="none" stroke="#f3c699" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <span>ハルモ内装設計<small>小規模店舗・オフィスの空間改修（架空）</small></span>
+    </a>
+    <nav aria-label="ページ内メニュー">
+      <ul>
+        <li><a href="#service">事業内容</a></li>
+        <li><a href="#works">施工事例</a></li>
+        <li><a href="#news">お知らせ・会社概要</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#contact">無料相談</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="tag-pill">小規模事業者向け ホームページ見本（WordPress運用想定）</span>
+        <h1>小さな店舗と仕事場に、<br>長く愛される<wbr>内装を。</h1>
+        <p class="lead">ハルモ内装設計（架空）は、10〜30坪の店舗・小規模オフィス・住まいの部分改修に特化した設計事務所です。現地調査から設計・施工管理まで一貫して対応します。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">現地調査・お見積り相談</a>
+          <a class="btn sub" href="#works">施工事例を見る</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>140件+</b><span>改修実績（架空）</span></div>
+          <div class="metric"><b>2週間〜</b><span>部分改修の工期目安</span></div>
+          <div class="metric"><b>一貫対応</b><span>設計から施工管理まで</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 480 380" role="img">
+          <rect width="480" height="380" fill="#eef3f0"/>
+          <g stroke="#d5dfd9" stroke-width="1">
+            <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/>
+            <line x1="0" y1="240" x2="480" y2="240"/><line x1="0" y1="300" x2="480" y2="300"/>
+            <line x1="80" y1="0" x2="80" y2="380"/><line x1="160" y1="0" x2="160" y2="380"/><line x1="240" y1="0" x2="240" y2="380"/>
+            <line x1="320" y1="0" x2="320" y2="380"/><line x1="400" y1="0" x2="400" y2="380"/>
+          </g>
+          <rect x="46" y="48" width="388" height="284" rx="14" fill="#ffffff" stroke="#2c5e4f" stroke-width="2.5"/>
+          <rect x="66" y="68" width="210" height="140" rx="8" fill="#f8f7f3" stroke="#b9c8c0" stroke-width="1.5"/>
+          <rect x="292" y="68" width="122" height="140" rx="8" fill="#2c5e4f"/>
+          <rect x="312" y="96" width="82" height="14" rx="4" fill="#f3c699"/>
+          <rect x="312" y="120" width="64" height="10" rx="3" fill="#ffffff" opacity=".8"/>
+          <rect x="312" y="138" width="76" height="10" rx="3" fill="#ffffff" opacity=".55"/>
+          <rect x="312" y="168" width="82" height="22" rx="6" fill="#c47a3b"/>
+          <rect x="86" y="92" width="74" height="48" rx="4" fill="#d9e5de"/>
+          <rect x="176" y="92" width="80" height="92" rx="4" fill="#e9dfd3"/>
+          <line x1="86" y1="160" x2="160" y2="160" stroke="#2c5e4f" stroke-width="3" stroke-linecap="round"/>
+          <line x1="86" y1="176" x2="142" y2="176" stroke="#8ea49a" stroke-width="3" stroke-linecap="round"/>
+          <rect x="66" y="226" width="112" height="86" rx="8" fill="#f8f7f3" stroke="#b9c8c0" stroke-width="1.5"/>
+          <rect x="192" y="226" width="112" height="86" rx="8" fill="#f8f7f3" stroke="#b9c8c0" stroke-width="1.5"/>
+          <rect x="318" y="226" width="96" height="86" rx="8" fill="#f7efe7" stroke="#e2c8b0" stroke-width="1.5"/>
+          <circle cx="94" cy="256" r="12" fill="#2c5e4f" opacity=".2"/>
+          <circle cx="220" cy="256" r="12" fill="#c47a3b" opacity=".25"/>
+          <path d="M342 276l14-24 14 24z" fill="#c47a3b" opacity=".7"/>
+          <rect x="82" y="280" width="78" height="8" rx="3" fill="#b9c8c0"/>
+          <rect x="208" y="280" width="78" height="8" rx="3" fill="#b9c8c0"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="service">
+      <div class="eyebrow">SERVICE</div>
+      <h2>3つの対応分野</h2>
+      <p class="sec-lead">ご予算や営業スケジュールに合わせ、必要な範囲だけを無駄なく整える計画をご提案します。</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c5e4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10l9-6 9 6"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/>
+            </svg>
+          </div>
+          <h3>小規模店舗の内装設計</h3>
+          <p>カフェ・美容室・物販店など、限られた坪数でも導線と居心地を両立したレイアウトを設計します。</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c5e4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/>
+            </svg>
+          </div>
+          <h3>オフィスの空間改善</h3>
+          <p>防音ブースの増設や照明計画の見直しなど、少人数チームが働きやすい執務環境へ整えます。</p>
+        </div>
+        <div class="card">
+          <div class="icon-box" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c5e4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"/><path d="M6 15V7l6-3 6 3v8"/><path d="M10 15v-4h4v4"/>
+            </svg>
+          </div>
+          <h3>住まいの部分リフォーム</h3>
+          <p>キッチン・造作収納・床材の張り替えなど、暮らしの不便を解消する部分改修に対応します。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="eyebrow">WORKS</div>
+      <h2>施工事例（WordPress投稿一覧の想定）</h2>
+      <p class="sec-lead">管理画面から写真・工期・カテゴリーを追加できる構成を想定しています（数値・事例はすべて架空です）。</p>
+      <div class="grid-3">
+        <article class="works-card">
+          <div class="works-thumb" aria-hidden="true">
+            <svg viewBox="0 0 360 200">
+              <rect width="360" height="200" fill="#e6ece8"/>
+              <rect x="34" y="34" width="292" height="132" rx="10" fill="#fff"/>
+              <rect x="54" y="106" width="150" height="44" rx="6" fill="#c47a3b" opacity=".82"/>
+              <circle cx="96" cy="72" r="16" fill="#2c5e4f" opacity=".2"/>
+              <circle cx="152" cy="72" r="16" fill="#2c5e4f" opacity=".35"/>
+              <rect x="224" y="56" width="82" height="94" rx="6" fill="#2c5e4f"/>
+              <rect x="240" y="74" width="50" height="10" rx="3" fill="#f3c699"/>
+              <rect x="240" y="94" width="42" height="8" rx="3" fill="#fff" opacity=".75"/>
+            </svg>
+          </div>
+          <div class="works-body">
+            <div class="works-meta"><span class="works-cat">店舗内装</span><span class="works-spec">14坪・工期3週間</span></div>
+            <h3>焼き菓子店 カウンター新設（架空）</h3>
+            <p>無垢材の対面カウンターと動線整理で、省スペースながら回遊しやすい売場へ改修しました。</p>
+          </div>
+        </article>
+
+        <article class="works-card">
+          <div class="works-thumb" aria-hidden="true">
+            <svg viewBox="0 0 360 200">
+              <rect width="360" height="200" fill="#eae8e1"/>
+              <rect x="34" y="34" width="292" height="132" rx="10" fill="#fff"/>
+              <rect x="54" y="56" width="110" height="88" rx="6" fill="#eef3f0" stroke="#2c5e4f" stroke-width="1.5"/>
+              <rect x="180" y="56" width="126" height="40" rx="6" fill="#2c5e4f" opacity=".85"/>
+              <rect x="180" y="106" width="126" height="38" rx="6" fill="#f7efe7" stroke="#c47a3b" stroke-width="1.5"/>
+              <rect x="72" y="78" width="74" height="12" rx="3" fill="#2c5e4f" opacity=".35"/>
+              <rect x="72" y="102" width="54" height="12" rx="3" fill="#2c5e4f" opacity=".2"/>
+            </svg>
+          </div>
+          <div class="works-body">
+            <div class="works-meta"><span class="works-cat">オフィス改修</span><span class="works-spec">22坪・工期2週間</span></div>
+            <h3>会計事務所 打ち合わせ室増設（架空）</h3>
+            <p>遮音パーテーションと温白色の照明計画で、来客スペースと執務エリアを明確に分けました。</p>
+          </div>
+        </article>
+
+        <article class="works-card">
+          <div class="works-thumb" aria-hidden="true">
+            <svg viewBox="0 0 360 200">
+              <rect width="360" height="200" fill="#e8ecea"/>
+              <rect x="34" y="34" width="292" height="132" rx="10" fill="#fff"/>
+              <rect x="56" y="64" width="248" height="26" rx="5" fill="#d9e5de"/>
+              <rect x="56" y="102" width="116" height="44" rx="5" fill="#e9dfd3"/>
+              <rect x="184" y="102" width="120" height="44" rx="5" fill="#2c5e4f" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="works-body">
+            <div class="works-meta"><span class="works-cat">部分リフォーム</span><span class="works-spec">LDK・工期10日</span></div>
+            <h3>戸建て 壁面造作収納と床張替え（架空）</h3>
+            <p>既存の柱を活かした壁面収納を造作し、生活感を抑えた明るいリビングへ整えました。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="eyebrow">NEWS &amp; COMPANY</div>
+      <h2>お知らせ・会社概要</h2>
+      <p class="sec-lead">更新頻度の高いお知らせ欄と、事業者の基本情報を1画面で確認できる構成です。</p>
+      <div class="two-col">
+        <div>
+          <div class="news-list">
+            <div class="news-item">
+              <time datetime="2026-12-18">2026.12.18</time>
+              <span class="news-badge">お知らせ</span>
+              <span class="title">冬季休業および1月の現地調査受付について（見本）</span>
+            </div>
+            <div class="news-item">
+              <time datetime="2026-11-29">2026.11.29</time>
+              <span class="news-badge">施工事例</span>
+              <span class="title">小規模店舗のカウンター改修事例を公開しました（見本）</span>
+            </div>
+            <div class="news-item">
+              <time datetime="2026-10-14">2026.10.14</time>
+              <span class="news-badge">コラム</span>
+              <span class="title">15坪前後の店舗改装で失敗しない予算配分の目安（見本）</span>
+            </div>
+          </div>
+          <div class="sitemap-note">
+            <b>下層ページの想定構成（WordPress導入時）</b>
+            トップページ ／ 事業内容（固定ページ） ／ 施工事例一覧・詳細（カスタム投稿） ／ お知らせ一覧・詳細（投稿） ／ 会社概要 ／ お問い合わせ
+          </div>
+        </div>
+
+        <div class="company-box">
+          <h3>事業者情報（架空）</h3>
+          <table class="info">
+            <tr><th>屋号</th><td>ハルモ内装設計（架空）</td></tr>
+            <tr><th>事業内容</th><td>小規模店舗・オフィスの内装設計、部分リフォーム</td></tr>
+            <tr><th>対応エリア</th><td>架空市および近隣エリア</td></tr>
+            <tr><th>営業時間</th><td>平日 9:00〜18:00（土日祝休）</td></tr>
+            <tr><th>更新機能</th><td>WordPress管理画面からお知らせ・事例を更新想定</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-wrap">
+        <div class="contact-side">
+          <div class="eyebrow">CONTACT</div>
+          <h2>無料相談・お見積り</h2>
+          <p>「まずは予算感を知りたい」「図面がまだ無い」といった段階からご相談いただけます。送信ボタンを押すと画面上で入力確認の動作をお試しいただけます（外部送信は行いません）。</p>
+          <div class="step-mini">
+            <div><b>01</b>フォームよりご相談内容を入力</div>
+            <div><b>02</b>2営業日以内に日程候補をご案内</div>
+            <div><b>03</b>現地確認のうえ概算見積りをご提示</div>
+          </div>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">お名前（必須）</label>
+            <input id="name" name="name" type="text" placeholder="例：見本 太郎" autocomplete="name">
+            <div class="err" id="err-name"></div>
+          </div>
+          <div class="field">
+            <label for="email">メールアドレス（必須）</label>
+            <input id="email" name="email" type="email" placeholder="example@example.com" autocomplete="email">
+            <div class="err" id="err-email"></div>
+          </div>
+          <div class="field">
+            <label for="type">ご相談内容（必須）</label>
+            <select id="type" name="type">
+              <option value="">選択してください</option>
+              <option value="shop">小規模店舗の内装設計について</option>
+              <option value="office">オフィスの空間改善について</option>
+              <option value="home">住まいの部分リフォームについて</option>
+              <option value="other">その他のお問い合わせ</option>
+            </select>
+            <div class="err" id="err-type"></div>
+          </div>
+          <div class="field">
+            <label for="msg">ご要望・広さの目安（任意）</label>
+            <textarea id="msg" name="msg" rows="3" placeholder="例：15坪ほどの店舗改修を検討しています"></textarea>
+          </div>
+          <button class="btn" type="submit">入力内容を確認する（見本）</button>
+          <div class="done" id="done" hidden>お問い合わせ内容を確認しました（見本のため外部への送信は行われません）。</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ハルモ内装設計（架空の事業者）</p>
+    <p class="sample-note">このページは自主制作の見本です。社名・施工事例・数値はすべて架空であり、実在の企業・団体とは関係ありません。</p>
+  </footer>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var name = document.getElementById('name').value.trim();
+  var email = document.getElementById('email').value.trim();
+  var type = document.getElementById('type').value;
+  var ok = true;
+
+  var setErr = function(id, msg) {
+    document.getElementById(id).textContent = msg;
+    if (msg) ok = false;
+  };
+  setErr('err-name', name ? '' : 'お名前を入力してください。');
+  setErr('err-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : '正しいメールアドレスを入力してください。');
+  setErr('err-type', type ? '' : 'ご相談内容を選択してください。');
+
+  document.getElementById('done').hidden = !ok;
+});
+</script>
+</body>
+</html>
