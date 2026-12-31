@@ -8,29 +8,30 @@
 <meta name="description" content="公開されている新着情報の一覧を、利用規約と robots.txt を確かめたうえで CSV にする自主制作見本です。">
 <link rel="stylesheet" href="../assets/sample.css">
 <style>
-:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--blue:#2563eb;--soft:#f8fafc;--ok:#15803d}
+:root{--ink:#1d1d1f;--muted:#52525b;--line:rgba(15,23,42,0.10);--blue:#1d4ed8;--soft:#f5f5f7;--card:#ffffff;--ok:#15803d}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
-.wrap{width:min(1100px,100% - 32px);margin-inline:auto;padding:28px 0 60px}
-h1{font-size:clamp(24px,3.4vw,34px);line-height:1.35;margin:0 0 10px}
+body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.7 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto;padding:32px 0 64px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.32;letter-spacing:-0.015em;margin:0 0 12px}
 .lead{color:var(--muted)}
-h2{font-size:20px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.box{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--soft)}
-.box b{display:block;margin-bottom:4px}
+h2{font-size:20px;letter-spacing:-0.01em;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.box{border-radius:16px;padding:20px;background:var(--card);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),inset 0 0 0 1px var(--line),0 4px 14px rgba(15,23,42,0.04)}
+.box b{display:block;margin-bottom:6px}
 .box p{margin:0;font-size:14px;color:var(--muted)}
 .ok{color:var(--ok);font-weight:800}
-.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
-th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tablebox{overflow-x:auto;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 4px 14px rgba(15,23,42,0.03);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 th{background:#f1f5f9;white-space:nowrap}
 td.d{white-space:nowrap}
 td a{color:var(--blue);word-break:break-all}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:800;margin:4px 8px 4px 0}
-.btn.sub{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:var(--blue);color:#fff;text-decoration:none;border-radius:12px;padding:10px 20px;font-weight:700;margin:4px 8px 4px 0;transition:transform 180ms cubic-bezier(0.32,0.72,0,1)}
+.btn:active{transform:scale(0.97)}
+.btn.sub{background:var(--card);color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 ul.checks{padding-left:1.2em}
-.src{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:12px}
-pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:14px;font:12px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
+.src{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:16px}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px;font:12px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 </style>
 </head>

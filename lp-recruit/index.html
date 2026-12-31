@@ -8,16 +8,17 @@
 <meta name="description" content="採用ランディングページの自主制作見本です。会社・給与・社員の声はすべて架空です。">
 <link rel="stylesheet" href="../assets/sample.css">
 <style>
-:root{--ink:#14213d;--muted:#5b6478;--blue:#1d4ed8;--blue-l:#e8efff;--sun:#ffb703;--bg:#ffffff;--soft:#f5f7fb;--line:#e3e8f0}
+:root{--ink:#14213d;--muted:#4b5568;--blue:#1d4ed8;--blue-l:#e8efff;--sun:#ffb703;--bg:#ffffff;--soft:#f5f7fb;--line:#e3e8f0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
 a{color:inherit}
 .wrap{width:min(1100px,100% - 40px);margin-inline:auto}
 header.site{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;font-size:18px;white-space:nowrap}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
-nav a{text-decoration:none}nav a:hover{color:var(--blue)}
-.btn{display:inline-block;white-space:nowrap;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;padding:13px 28px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;padding:11px 28px;border-radius:12px;border:0;cursor:pointer;font-size:15px;transition:transform 180ms cubic-bezier(0.32,0.72,0,1)}
+.btn:active{transform:scale(0.97)}
 .btn.sun{background:var(--sun);color:var(--ink)}
 .hero{background:linear-gradient(135deg,#eef3ff 0%,#fff7e0 100%);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-bottom:20px}
 .hero .pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;color:var(--blue)}
@@ -48,7 +49,7 @@ table.req th{background:var(--soft);width:9em;font-weight:700}
 .entry{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .entry p{color:#c9d2e3}
 form label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-form input,form select{width:100%;padding:12px;border-radius:10px;border:1px solid #33415c;background:#0d1730;color:#fff;font-size:15px;margin-bottom:6px}
+form input,form select{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid #33415c;background:#0d1730;color:#fff;font-size:15px;margin-bottom:6px}
 .err{color:#fecaca;font-size:13px;min-height:1.3em;margin-bottom:8px}
 .ok{background:#16325c;border:1px solid #7aa2ff;border-radius:12px;padding:14px;margin-top:8px}
 footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
@@ -59,7 +60,7 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center}
   .people{grid-template-columns:1fr}
   section{padding:52px 0}
 }
-@media (max-width:480px){.logo{font-size:15px;gap:6px}header.site .btn{padding:10px 16px}.hero h1{font-size:clamp(22px,6.6vw,28px)}.day{grid-template-columns:1fr}.points{grid-template-columns:1fr}}
+@media (max-width:480px){.logo{font-size:15px;gap:6px}header.site .btn{min-height:44px;padding:10px 16px}.hero h1{font-size:clamp(22px,6.6vw,28px)}.day{grid-template-columns:1fr}.points{grid-template-columns:1fr}}
 </style>
 </head>
 <body>

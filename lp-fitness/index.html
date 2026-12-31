@@ -10,26 +10,28 @@
 <style>
 :root{--bg:#0f1720;--bg2:#16212d;--ink:#e8eef4;--muted:#9fb0c0;--lime:#c6f432;--teal:#2dd4bf;--line:#253446}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
 header.site{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
 .logo{font-weight:900;font-size:22px;letter-spacing:.08em;text-decoration:none}
 .logo span{color:var(--lime)}
 nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
-nav a{text-decoration:none}nav a:hover{color:var(--lime)}
-.btn{display:inline-block;white-space:nowrap;background:var(--lime);color:#0f1720;font-weight:800;text-decoration:none;padding:13px 26px;border-radius:12px;border:0;cursor:pointer;font-size:15px}
-.btn:hover{filter:brightness(1.08)}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;white-space:nowrap;background:var(--lime);color:#0f1720;font-weight:800;text-decoration:none;padding:11px 26px;border-radius:12px;border:0;cursor:pointer;font-size:15px;transition:transform 180ms cubic-bezier(0.32,0.72,0,1),filter 180ms cubic-bezier(0.32,0.72,0,1)}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(0.97)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(232,238,244,0.28)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:36px 0 80px}
 .tag{display:inline-block;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700;margin-bottom:18px}
 .hero h1{font-size:clamp(32px,5vw,60px);line-height:1.2;margin:0 0 18px;font-weight:900;letter-spacing:.02em}
 .hero h1 em{font-style:normal;color:var(--lime)}
 .hero p{color:var(--muted);font-size:17px;margin:0 0 28px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .stats{display:flex;gap:28px;margin-top:30px;flex-wrap:wrap}
 .stats b{display:block;font-size:30px;color:var(--teal);line-height:1.2}
 .stats span{font-size:12px;color:var(--muted)}
-.hero-art{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:16px}
+.hero-art{background:var(--bg2);border-radius:28px;padding:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),inset 0 0 0 1px var(--line)}
 section{padding:76px 0;border-top:1px solid var(--line)}
 .kicker{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:.25em}
 h2{font-size:clamp(26px,3.2vw,38px);margin:6px 0 30px;line-height:1.35}
@@ -53,9 +55,9 @@ h2{font-size:clamp(26px,3.2vw,38px);margin:6px 0 30px;line-height:1.35}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{color:var(--muted);margin:10px 0 0}
 .trial{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-form.box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px}
+form.box{background:var(--bg2);border-radius:24px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.07),inset 0 0 0 1px var(--line)}
 label{display:block;font-size:14px;margin:0 0 6px;font-weight:700}
-input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b121a;color:var(--ink);font-size:15px;margin-bottom:16px}
+input,select{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b121a;color:var(--ink);font-size:15px;margin-bottom:16px}
 .err{color:#fca5a5;font-size:13px;min-height:1.2em;margin:-10px 0 10px}
 .done{background:#123a2a;border:1px solid var(--teal);border-radius:12px;padding:14px;margin-top:6px}
 footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
@@ -83,13 +85,13 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center;b
       <span class="tag">完全個室のパーソナルジム（架空）</span>
       <h1>週2回・50分で、<br><em>続けられる体</em>をつくる。</h1>
       <p>食事を我慢しすぎない栄養の記録と、自宅でもできる10分の宿題。忙しい人が3か月続けられる仕組みを、専属トレーナーと一緒に組み立てます。</p>
-      <a class="btn" href="#trial">無料体験を申し込む</a> <a class="btn line" href="#price">料金を見る</a>
+      <div class="hero-actions"><a class="btn" href="#trial">無料体験を申し込む</a><a class="btn line" href="#price">料金を見る</a></div>
       <div class="stats"><div><b>50分</b><span>1回のトレーニング</span></div><div><b>完全個室</b><span>他の人の目を気にしない</span></div><div><b>6:30〜23:00</b><span>出勤前・仕事帰りに</span></div></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 480 420">
         <defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b3a"/><stop offset="1" stop-color="#0f1720"/></linearGradient></defs>
-        <rect width="480" height="420" rx="20" fill="url(#fg)"/>
+        <rect width="480" height="420" rx="16" fill="url(#fg)"/>
         <g stroke="#253446" stroke-width="1">
           <path d="M40 360h400M40 300h400M40 240h400M40 180h400M40 120h400"/>
         </g>
